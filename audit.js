@@ -2,7 +2,7 @@
    One ＋ Insert menu, one grouped Settings screen, a Gestures sheet, a short first-run tour,
    Undo for every delete, a safe importer, storage-full handling and lock hardening.
    Nothing is removed — features are only reached through fewer, more consistent doors. */
-const APP_VERSION = 'v21fq';   // v21fq: Title / Decision on Pros / Cons (v21fp: Clear board; v21fo: PDF clips, Make note, sticky → To-Do, Pros / Cons)
+const APP_VERSION = 'v21fr';   // v21fr: template scroll + Duplicate/Rename, Idea Board lasso for cards/frames, page-jump pill, Duplicate quote, panel scroll (v21fq: Title / Decision on Pros / Cons; v21fp: Clear board)
 
 /* ---------- import sanitizer: hostile backups must not inject markup ----------
    Rendering escapes free text, but ids/enums/colors are interpolated into attributes, so they are
