@@ -407,8 +407,13 @@
     if (pts.length === 1) {
       ctx.beginPath(); ctx.arc(pts[0][0] + x, pts[0][1] + y, (s.width || 2) / 2, 0, Math.PI * 2); ctx.fill();
     } else {
+      // v21fs: smooth quadratic through segment midpoints (same curve the live layer draws), then the last point
       ctx.beginPath(); ctx.moveTo(pts[0][0] + x, pts[0][1] + y);
-      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0] + x, pts[i][1] + y);
+      for (let i = 1; i < pts.length; i++) {
+        const a = pts[i - 1], b = pts[i];
+        ctx.quadraticCurveTo(a[0] + x, a[1] + y, (a[0] + b[0]) / 2 + x, (a[1] + b[1]) / 2 + y);
+      }
+      ctx.lineTo(pts[pts.length - 1][0] + x, pts[pts.length - 1][1] + y);
       ctx.stroke();
     }
     ctx.restore();
@@ -708,6 +713,28 @@
     drawStroke(ctx, s, ox, oy);
     ctx.restore();
   }
+  // v21fs: draw only the new part of the stroke (no full clear + redraw per Pencil move)
+  function paintLiveDelta(g) {
+    const ctx = liveCtx(); if (!ctx) return;
+    const s = g.stroke, pts = s.points, n = pts.length; if (n < 2 || (g.drawn || 0) >= n - 1) return;
+    const v = ST.view, ox = g.origin[0], oy = g.origin[1];
+    ctx.save();
+    ctx.translate(-v.x * v.s, -v.y * v.s);
+    ctx.scale(v.s, v.s);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.strokeStyle = s.color || '#1d1d1f';
+    ctx.lineWidth = s.width || 2.2;
+    ctx.beginPath();
+    for (let i = Math.max(1, (g.drawn || 0) + 1); i < n; i++) {
+      const a = pts[i - 1], b = pts[i];
+      const st = i === 1 ? a : [(pts[i - 2][0] + a[0]) / 2, (pts[i - 2][1] + a[1]) / 2];
+      ctx.moveTo(st[0] + ox, st[1] + oy);
+      ctx.quadraticCurveTo(a[0] + ox, a[1] + oy, (a[0] + b[0]) / 2 + ox, (a[1] + b[1]) / 2 + oy);
+    }
+    ctx.stroke();
+    ctx.restore();
+    g.drawn = n - 1;
+  }
   function paintLasso(poly, closed) {
     const ctx = liveCtx(); if (!ctx) return;
     const st = stageEl();
@@ -913,7 +940,8 @@
     const lx = wx - origin[0], ly = wy - origin[1];
     const pr = e.pressure || 0.5;
     const s = { id: newId('s'), tool: 'pen', color: ST.penColor, width: ST.penWidth, points: [[+lx.toFixed(1), +ly.toFixed(1), +pr.toFixed(2)]] };
-    ST.g = { typ: 'ink', pid: e.pointerId, stroke: s, note: n, frame: extra && extra.frame, origin, last: [wx, wy] };
+    const stg = stageEl(), sr = stg ? stg.getBoundingClientRect() : { left: 0, top: 0 };
+    ST.g = { typ: 'ink', pid: e.pointerId, stroke: s, note: n, frame: extra && extra.frame, origin, last: [wx, wy], rect: [sr.left, sr.top], drawn: 0 };
     paintLiveStroke(s, origin);
   }
   function startErase(e, wx, wy) {
@@ -992,20 +1020,15 @@
       e.preventDefault();
       return;
     }
-    const [wx, wy] = screenToWorld(e.clientX, e.clientY);
-    if (g.typ === 'pending') {
-      if (Math.hypot(e.clientX - g.cx, e.clientY - g.cy) > HOLD_SLOP) {
-        clearTimeout(g.timer);
-        // Finger moved — do not pan with one finger. Cancel.
-        ST.g = null;
-      }
-      return;
-    }
     if (g.typ === 'ink') {
+      // v21fs: one stage rect per stroke (no layout read per Pencil sample) and incremental live drawing
       const raw = (e.getCoalescedEvents && e.getCoalescedEvents()) || [];
       const evs = raw.length ? raw : [e];
+      // one stage rect per pointer event (not per coalesced sample) — still exact if the drawer is sliding in
+      { const stg = stageEl(); if (stg) { const r = stg.getBoundingClientRect(); g.rect[0] = r.left; g.rect[1] = r.top; } }
+      const v = ST.view, rl = g.rect[0], rt = g.rect[1];
       for (const ev of evs) {
-        const [x, y] = screenToWorld(ev.clientX, ev.clientY);
+        const x = (ev.clientX - rl) / v.s + v.x, y = (ev.clientY - rt) / v.s + v.y;
         const lx = x - g.origin[0], ly = y - g.origin[1];
         const last = g.stroke.points[g.stroke.points.length - 1];
         if (Math.hypot(lx - last[0], ly - last[1]) < 0.55) continue;
@@ -1013,8 +1036,17 @@
         g.stroke.points.push([+lx.toFixed(1), +ly.toFixed(1), +pr.toFixed(2)]);
       }
       g.stroke.bb = null;
-      paintLiveStroke(g.stroke, g.origin);
+      paintLiveDelta(g);
       e.preventDefault();
+      return;
+    }
+    const [wx, wy] = screenToWorld(e.clientX, e.clientY);
+    if (g.typ === 'pending') {
+      if (Math.hypot(e.clientX - g.cx, e.clientY - g.cy) > HOLD_SLOP) {
+        clearTimeout(g.timer);
+        // Finger moved — do not pan with one finger. Cancel.
+        ST.g = null;
+      }
       return;
     }
     if (g.typ === 'erase') {
