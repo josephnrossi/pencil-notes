@@ -1,0 +1,24 @@
+/* v21ft — calculator history hidden · Forward unfinished · All Notes */
+/* 1. Calculator: no list of earlier calculations (still stored in st.history; the element stays as the Board-pane anchor) */
+#fhCalc .fh-calc-hist, .fh-page-calc .fh-calc-hist, .fh-calc-hist { display: none !important; }
+
+/* 2. Forward unfinished */
+.page .overlay .ft-ui { position: absolute; pointer-events: auto; z-index: 4; touch-action: manipulation; -webkit-user-select: none; user-select: none; white-space: nowrap; font: 600 14px -apple-system, system-ui, sans-serif; cursor: pointer; }
+.page .overlay .ft-fwd { height: 36px; padding: 0 14px 0 16px; border-radius: 18px 0 0 18px; border: 1.5px solid var(--accent); background: var(--accent-soft, rgba(74,108,247,.12)); color: var(--accent); transform: translateY(-50%); }
+.page .overlay .ft-fwdpick { height: 36px; width: 34px; padding: 0; border-radius: 0 18px 18px 0; border: 1.5px solid var(--accent); background: var(--accent-soft, rgba(74,108,247,.12)); color: var(--accent); transform: translateY(-50%); font-size: 15px; }
+.page .overlay .ft-fwd.idle, .page .overlay .ft-fwdpick.idle { opacity: .55; }
+.page .overlay .ft-fwd:active, .page .overlay .ft-fwdpick:active { transform: translateY(-50%) scale(.97); }
+.page .overlay .ft-chip { height: 26px; line-height: 24px; padding: 0 11px; border-radius: 13px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: 12.5px; transform: translate(-100%, -50%); }
+.page .overlay .ft-wash { position: absolute; pointer-events: none; z-index: 2; border-radius: 8px; background: rgba(120,120,140,.16); }
+.ft-pick .pick-item.sel { border-color: var(--accent); background: var(--accent-soft, rgba(74,108,247,.12)); }
+.ft-pick .pick-item.sel::after { content: '✓'; position: absolute; right: 14px; color: var(--accent); font-weight: 800; }
+.ft-pick .pick-item { position: relative; }
+
+/* 3. All Notes */
+#notebookList .ft-allrow { display: flex; align-items: center; gap: 10px; min-height: 46px; margin: 2px 0 8px; padding: 0 14px; border-radius: 12px; border: 1.5px solid var(--accent); background: var(--accent-soft, rgba(74,108,247,.1)); color: var(--text); font-weight: 700; cursor: pointer; -webkit-user-select: none; user-select: none; }
+#notebookList .ft-allrow.active { background: var(--accent); color: #fff; }
+#notebookList .ft-allrow .ft-nm { flex: 1; font-size: 16px; }
+#notebookList .ft-allrow .ft-ct { font-size: 12px; font-weight: 600; opacity: .75; }
+#notebookList .ft-allrow .ft-ic { font-size: 18px; }
+.page .overlay .ft-link { height: 28px; line-height: 26px; padding: 0 12px; border-radius: 14px; border: 1px solid var(--accent); background: var(--surface); color: var(--accent); font-size: 12.5px; transform: translateX(-100%); }
+#lassoMenu #lassoAllNotes { white-space: nowrap; }
