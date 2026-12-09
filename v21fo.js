@@ -620,13 +620,13 @@
   function sameDay(ts) { return ts && dayKey(new Date(ts)) === dayKey(); }
   function findTodayTodo() {
     const today = dayKey();
-    const cands = userNotes().filter(n => n.pages.some(p => p.todo) && (n.foTodoDay === today || sameDay(n.createdAt)));
+    const cands = userNotes().filter(n => n.pages.some(p => p.todo || p.todo2) && (n.foTodoDay === today || sameDay(n.createdAt)));
     cands.sort((a, b) => (b.foTodoDay === today) - (a.foTodoDay === today) || b.updatedAt - a.updatedAt);
     return cands[0] || null;
   }
   function createTodayTodo() {
     const n = newUserNote('Daily To-Do – ' + shortDate()); if (!n) return null;
-    const p = n.pages[0]; p.paper = 'blank'; p.todo = newTodo(); n.foTodoDay = dayKey();
+    const p = n.pages[0]; p.paper = 'blank'; if (window.V21fu && V21fu.freshPage) p.todo2 = V21fu.freshPage().todo2; else p.todo = newTodo(); n.foTodoDay = dayKey();
     saveNote(n, true); return n;
   }
   function bandEmpty(pg, r) {
@@ -640,6 +640,7 @@
     for (const t of pg.texts || []) if (t.y + (t.size || 20) * 0.6 >= y0) t.y += dy;
   }
   function freeRow(note) {
+    if (window.V21fu && V21fu.freeRow && note.pages.some(p => p.todo2)) return V21fu.freeRow(note);
     for (let pi = note.pages.length - 1; pi >= 0; pi--) {
       const pg = note.pages[pi]; if (!pg.todo) continue;
       const L = layoutTodo(pg.todo);

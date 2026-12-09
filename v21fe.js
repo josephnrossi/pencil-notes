@@ -23,7 +23,7 @@
     if (!n || !n.pages || !n.pages.length) return n && n.paper ? n.paper : 'lined';
     for (const p of n.pages) {
       if (!p) continue;
-      if (p.todo) return 'todo';
+      if (p.todo || p.todo2) return 'todo';
       if (p.qsheet) return 'qsheet';
       if (p.bg && p.bg.name) return p.bg.name;
       if (p.paper && p.paper !== 'blank' && p.paper !== 'lined') return p.paper;

@@ -68,7 +68,14 @@
       const n = typeof curNote === 'function' && curNote(); if (!n || !window.V21ff || typeof V21ff.layoutTodo !== 'function') return out;
       const sc = (typeof S !== 'undefined' && S.scale) || 1;
       (typeof pageEls !== 'undefined' ? pageEls : []).forEach((rec, i) => {
-        const pg = n.pages[i]; if (!rec || !rec.el || !pg || !pg.todo) return;
+        const pg = n.pages[i]; if (!rec || !rec.el || !pg) return;
+        if (pg.todo2 && window.V21fu && V21fu.layoutPage) {
+          const r2 = rec.el.getBoundingClientRect(); if (r2.bottom < 0 || r2.top > innerHeight) return;
+          let L2 = null; try { L2 = V21fu.layoutPage(n, i); } catch (_) {}
+          const f = L2 && L2.notes; if (f && f.w) out.push({ left: r2.left + f.x * sc, top: r2.top + f.y * sc, right: r2.left + (f.x + f.w) * sc, bottom: r2.top + (f.y + f.h) * sc });
+          return;
+        }
+        if (!pg.todo) return;
         const r = rec.el.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
         let L = null; try { L = V21ff.layoutTodo(pg.todo); } catch (_) {}
         if (!L) return;

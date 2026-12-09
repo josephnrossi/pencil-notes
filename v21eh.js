@@ -35,7 +35,7 @@
       const pg = n.pages && n.pages[0]; if (!pg || !(pg.texts || []).some(t => /^Welcome to Pencil Notes/.test(t.text || ''))) continue;
       pg.texts = pg.texts.filter(t => !isSeedText(t));
       pg.tasks = (pg.tasks || []).filter(t => !(t.kind === 'typed' && SEED_TASKS.includes(t.text) && !(t.strokes && t.strokes.length)));
-      const empty = n.pages.every(p => !(p.strokes || []).length && !(p.texts || []).length && !(p.tasks || []).length && !(p.images || []).length && !(p.sections || []).length && !p.bg && !p.qsheet && !p.todo);
+      const empty = n.pages.every(p => !(p.strokes || []).length && !(p.texts || []).length && !(p.tasks || []).length && !(p.images || []).length && !(p.sections || []).length && !p.bg && !p.qsheet && !p.todo && !p.todo2);
       if (empty) n.title = 'Untitled note';
       saveNote(n, true); changed++;
     }

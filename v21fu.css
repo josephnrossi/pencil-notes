@@ -1,0 +1,18 @@
+/* v21fu — combined Daily To-Do controls (all .fu-*; the older .td-* layers never see them) */
+.page .overlay .fu-ui { position: absolute; pointer-events: auto; z-index: 4; touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.page .overlay .fu-check { width: 44px; height: 44px; transform: translate(-50%, -50%); border: 0; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center;
+  color: #fff; font: 900 calc(var(--box) * .72) system-ui; isolation: isolate; }
+.page .overlay .fu-check::before { content: ''; position: absolute; left: 50%; top: 50%; width: var(--box); height: var(--box); transform: translate(-50%, -50%); border-radius: 22%; z-index: -1; }
+.page .overlay .fu-check.on::before { background: #22a55a; }
+.page .overlay .fu-strike { height: 2px; background: rgba(34,165,90,.55); pointer-events: none; border-radius: 1px; z-index: 3; }
+.page .overlay .fu-pill { transform: translateX(-100%); font: 600 13px -apple-system, system-ui, sans-serif; white-space: nowrap; height: 44px; line-height: 42px; padding: 0 12px; min-width: 44px;
+  border: 0; background: transparent; color: var(--accent, #4f46e5); isolation: isolate; }
+.page .overlay .fu-pill::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 30px; transform: translateY(-50%); z-index: -1; box-sizing: border-box; border-radius: 15px;
+  border: 1px solid color-mix(in srgb, var(--accent, #4f46e5) 35%, var(--line, #ccc)); background: var(--surface, #fff); }
+.page .overlay .fu-pill:active::before { background: var(--accent-soft, #eef2ff); }
+.page .overlay .fu-rmnotes { width: 34px; padding: 0; font-size: 17px; color: var(--muted, #6b6b76); border-color: var(--line, #ccc); }
+.page .overlay .fu-del { width: 44px; height: 44px; transform: translate(calc(-100% + 8px), -50%); padding: 0; border: 0; background: transparent; font-size: 0; box-shadow: none; }
+.page .overlay .fu-del::before { content: '−'; display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; margin: auto; border-radius: 50%; border: 1px solid var(--line, #ccc); background: var(--surface, #fff); color: var(--muted, #6b6b76); font: 700 16px/1 -apple-system, system-ui, sans-serif; opacity: .8; }
+/* v21fu: the plain “This page is now a Daily To-Do” toast is moved under the top bar (v21fn) on the new To-Do, where the ➜ Forward unfinished button sits.
+   It is only a notice, so let taps pass through it to the button underneath. The Undo toast (#undoToast) keeps its own taps. */
+#toast { pointer-events: none; }

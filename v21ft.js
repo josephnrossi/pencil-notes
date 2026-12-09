@@ -25,8 +25,9 @@
   const monthLabel = at => new Date(at).toLocaleDateString([], { month: 'long', year: 'numeric' });
   const dayShort = d => d.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
   const sealed = n => !n || (typeof isSealed === 'function' && isSealed(n));
-  const isTodoPage = p => !!(p && p.todo);
-  const isTodoNote = n => !!n && !n.system && n.id !== AN_ID && Array.isArray(n.pages) && n.pages.some(isTodoPage);
+  const isTodoPage = p => !!(p && p.todo2);                                                       // v21fu: one combined list (old pages are migrated on open)
+  const FU = () => window.V21fu;
+  const isTodoNote = n => !!n && !n.system && n.id !== AN_ID && Array.isArray(n.pages) && n.pages.some(p => isTodoPage(p) || (p && p.todo));
   const dark = () => { try { return typeof isDark === 'function' ? !!isDark() : false; } catch (_) { return false; } };
   const tick = ms => new Promise(r => setTimeout(r, ms));
 
@@ -42,22 +43,12 @@
     const word = key === dayKey(t0) ? 'Today' : key === dayKey(tmr) ? 'Tomorrow' : dayShort(d);
     return { date: d, key, note: hit, title, word };
   }
-  function entriesOf(pg) {
-    const D = E().TD, t = pg.todo, L = E().tdLayout(t), out = [];
-    L.priRows.forEach((R, i) => out.push({ kind: 'pri', i, item: t.pri[i], R }));
-    L.rows.forEach((R, i) => out.push({ kind: 'row', i, item: t.rows[i], R }));
-    out.forEach(e => { e.band = { x: D.X, y: e.R.y, w: D.W, h: D.ROW }; });
-    return out;
-  }
-  const cen = s => { const b = s.bb || bbox(s.points); return [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]; };
-  const inBand = (b, x, y) => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h;
-  function inkIn(pg, band) {
-    return { strokes: (pg.strokes || []).filter(s => s.points && s.points.length && inBand(band, ...cen(s))),
-      texts: (pg.texts || []).filter(t => inBand(band, t.x + 4, t.y + 10)) };
-  }
-  const hasInk = k => k.strokes.length + k.texts.length > 0;
-  const eligible = (pg, e) => !!e.item && !e.item.done && !e.item.fwd && hasInk(inkIn(pg, e.band));
-  function unfinished(pg, onlyId) { return entriesOf(pg).filter(e => (!onlyId || e.item.id === onlyId) && eligible(pg, e)); }
+  /* rows of the whole To-Do chain (all of its pages) the page `pi` belongs to */
+  function entriesOf(pi, note) { note = note || curNote(); return note && FU() ? FU().rowEntries(note, pi) : []; }
+  const hasInk = k => FU().hasInk(k);
+  const inkIn = (pg, band) => FU().inkInBand(pg, band);
+  const eligible = e => !!e.item && !e.item.done && !e.item.fwd && hasInk(inkIn(e.pg, e.band));
+  function unfinished(pi, onlyId, note) { return entriesOf(pi, note).filter(e => (!onlyId || e.item.id === onlyId) && eligible(e)); }
 
   async function createTodoNoteFor(date, fromNote) {
     const nb = fromNote.notebookId;
@@ -68,25 +59,17 @@
     saveNote(n, true);
     return n;
   }
-  function freeEntry(tpg, kind) {
-    return entriesOf(tpg).find(e => e.kind === kind && !e.item.done && !e.item.fwd && !hasInk(inkIn(tpg, e.band)));
-  }
-  function shiftBelow(tpg, y0, dy) {
-    for (const s of tpg.strokes) if (cen(s)[1] > y0) { s.points = s.points.map(p => { const q = p.slice(); q[1] = +(q[1] + dy).toFixed(1); return q; }); s.bb = bbox(s.points); }
-    for (const t of tpg.texts) if (t.y + 10 > y0) t.y += dy;
-  }
+  const headIndex = T => T.pages.findIndex(p => isTodoPage(p) && p.todo2.head && !p.qsheet);
+  const freeEntry = (T, tpi) => entriesOf(tpi, T).find(e => !e.item.done && !e.item.fwd && !hasInk(inkIn(e.pg, e.band)));
   function cloneInto(tpg, ink, dy) {
     for (const s of ink.strokes) { const c = JSON.parse(JSON.stringify(s)); c.id = uid('s'); c.points = c.points.map(p => { const q = p.slice(); q[1] = +(q[1] + dy).toFixed(1); return q; }); c.bb = bbox(c.points); tpg.strokes.push(c); }
     for (const t of ink.texts) { const c = JSON.parse(JSON.stringify(t)); c.id = uid('x'); c.y = +(c.y + dy).toFixed(1); tpg.texts.push(c); }
   }
-  function placeOne(tpg, spg, se) {
-    const t = tpg.todo; let ent = freeEntry(tpg, se.kind === 'pri' ? 'pri' : 'row') || (se.kind === 'pri' ? freeEntry(tpg, 'row') : null);
-    if (!ent) {                                                                                   // no empty row left: add one, page permitting
-      const y0 = E().tdLayout(t).rowsBottom; t.rows.push({ id: uid('tr'), done: false });
-      if (E().tdLayout(t).bottom > PAGE_H - 24) { t.rows.pop(); return false; }
-      shiftBelow(tpg, y0 - 1, E().TD.ROW); ent = entriesOf(tpg).filter(e => e.kind === 'row').pop();
-    }
-    cloneInto(tpg, inkIn(spg, se.band), ent.R.y - se.R.y);
+  function placeOne(T, tpi, se) {
+    let ent = freeEntry(T, tpi);
+    if (!ent) { FU().addRowsRaw(T, tpi, 1); const all = entriesOf(tpi, T); ent = all[all.length - 1]; }      // no empty row left: the list simply grows (and flows onto a new page when needed)
+    if (!ent) return false;
+    cloneInto(ent.pg, inkIn(se.pg, se.band), ent.R.y - se.R.y);
     return true;
   }
   /* The one entry point: copy → mark → one undo step spanning both pages. */
@@ -94,7 +77,7 @@
     const src = curNote(), spg = src && src.pages[pi];
     if (!spg || !isTodoPage(spg)) return { count: 0, reason: 'not-todo' };
     if (sealed(src)) return { count: 0, reason: 'sealed' };
-    const items = unfinished(spg, opts.only);
+    const items = unfinished(pi, opts.only);
     if (!items.length) { toast(opts.only ? 'That item is empty, done or already forwarded' : 'Nothing to forward — every item is checked, empty or already forwarded', 2400); return { count: 0, reason: 'none' }; }
     let T = null, created = false;
     const info = nextDayInfo(src);
@@ -103,15 +86,16 @@
     if (T && sealed(T)) { toast('🔒 Unlock that To-Do first'); return { count: 0, reason: 'sealed' }; }
     const srcId = src.id, scroll = PAGES.scrollTop;
     if (!T) { T = await createTodoNoteFor(info.date, src); created = true; if (!T) return { count: 0, reason: 'create' }; if (S.cur !== srcId) { openNote(srcId); await tick(30); PAGES.scrollTop = scroll; } }
-    let tpg = T.pages.find(p => isTodoPage(p) && !p.qsheet);
-    if (!tpg) { toast('That note has no To-Do page'); return { count: 0, reason: 'no-page' }; }
+    try { if (T.pages.some(p => p && p.todo)) FU().migrateNote(T); } catch (_) {}
+    const tpi = headIndex(T);
+    if (tpi < 0) { toast('That note has no To-Do page'); return { count: 0, reason: 'no-page' }; }
     if (S.cur !== srcId) { openNote(srcId); await tick(30); }
     pushHistoryMulti([T.id]);
     const mark = { to: T.id, title: T.title, at: Date.now() }; let done = 0, left = 0;
-    for (const se of items) { if (placeOne(tpg, spg, se)) { se.item.fwd = mark; done++; } else left++; }
-    if (!done) { try { S.undo.pop(); updateUndo(); } catch (_) {} toast('That To-Do page is full', 2400); return { count: 0, reason: 'full' }; }
+    for (const se of items) { if (placeOne(T, headIndex(T), se)) { se.item.fwd = mark; done++; } else left++; }
+    if (!done) { try { S.undo.pop(); updateUndo(); } catch (_) {} toast('Could not place those items', 2400); return { count: 0, reason: 'full' }; }
     saveNote(src, true); saveNote(T, true);
-    ensureAlive(pi); renderOverlay(pi);
+    { const cb = FU().chainBounds(src, pi) || [pi, pi]; for (let k = cb[0]; k <= cb[1]; k++) { try { ensureAlive(k); renderOverlay(k); } catch (_) {} } }
     const msg = '➜ Forwarded ' + done + (done === 1 ? ' item' : ' items') + ' to “' + T.title + '”' + (created ? ' (new page)' : '') + (left ? ' · ' + left + ' did not fit' : '');
     actionToast(msg, 'Undo', () => { try { $q('#undoBtn').click(); } catch (_) {} }, 7000);
     return { count: done, left, noteId: T.id, created, title: T.title };
@@ -140,16 +124,16 @@
   }
   async function forwardChoose(pi, only) {
     const src = curNote(), spg = src && src.pages[pi]; if (!spg) return;
-    const items = unfinished(spg, only);
+    const items = unfinished(pi, only);
     if (!items.length) return forward(pi, { only });
     const v = await pickTarget(src, only ? 'Forward this item to…' : 'Forward ' + items.length + (items.length === 1 ? ' unfinished item' : ' unfinished items') + ' to…');
     if (v) return forward(pi, { only, target: v });
   }
   function itemMenu(pi, itemId) {
     const src = curNote(), spg = src && src.pages[pi]; if (!spg) return;
-    const e = entriesOf(spg).find(x => x.item.id === itemId); if (!e) return;
+    const e = entriesOf(pi).find(x => x.item.id === itemId); if (!e) return;
     if (e.item.fwd) return chipMenu(pi, itemId);
-    if (!eligible(spg, e)) return toast(e.item.done ? 'That item is already done' : 'Write the item first, then hold the box to forward it', 2200);
+    if (!eligible(e)) return toast(e.item.done ? 'That item is already done' : 'Write the item first, then hold the box to forward it', 2200);
     const info = nextDayInfo(src);
     actionSheet('Forward this item', [
       { label: '➜ ' + info.word + ' · ' + info.title, sub: info.note ? 'Add to that page' : 'Creates that page for you', fn: () => forward(pi, { only: itemId }) },
@@ -157,24 +141,27 @@
   }
   function chipMenu(pi, itemId) {
     const src = curNote(), spg = src && src.pages[pi]; if (!spg) return;
-    const e = entriesOf(spg).find(x => x.item.id === itemId); if (!e || !e.item.fwd) return;
+    const e = entriesOf(pi).find(x => x.item.id === itemId); if (!e || !e.item.fwd) return;
     const f = e.item.fwd, tgt = S.notes.find(n => n.id === f.to);
     actionSheet('Forwarded', [
       ...(tgt ? [{ label: 'Open “' + tgt.title + '”', fn: () => openNote(tgt.id) }] : []),
-      { label: '↺ Clear the forwarded mark', sub: 'Keeps the copy on the other page', fn: () => { pushHistory(); delete e.item.fwd; saveNote(src, true); renderOverlay(pi); } }]);
+      { label: '↺ Clear the forwarded mark', sub: 'Keeps the copy on the other page', fn: () => { pushHistory(); delete e.item.fwd; saveNote(src, true); renderOverlay(e.pi); } }]);
   }
 
   function addTodoUI(pi) {
     const rec = pageEls[pi], note = curNote(); if (!rec || !rec.ov) return;
     rec.ov.querySelectorAll('.ft-ui, .ft-wash').forEach(x => x.remove());
     const pg = note && note.pages[pi]; if (!pg || !isTodoPage(pg) || pg.qsheet || sealed(note)) return;
+    const isHead = !!pg.todo2.head;
     const s = S.scale, mk = (cls, txt, x, y, extra) => { const b = document.createElement('button'); b.className = 'ft-ui ' + cls; b.type = 'button'; b.textContent = txt; b.style.left = x * s + 'px'; b.style.top = y * s + 'px'; if (extra) Object.assign(b.style, extra); rec.ov.append(b); return b; };
-    const open = unfinished(pg).length;
-    const f = mk('ft-fwd' + (open ? '' : ' idle'), '➜ Forward unfinished' + (open ? ' · ' + open : ''), 296, 40);
-    f.dataset.act = 'fwd'; f.setAttribute('aria-label', 'Forward unfinished items to tomorrow');
-    const p = mk('ft-fwdpick' + (open ? '' : ' idle'), '▾', 296, 40); p.dataset.act = 'pick'; p.setAttribute('aria-label', 'Choose which To-Do to forward to');
-    requestAnimationFrame(() => { p.style.left = (f.offsetLeft + f.offsetWidth - 1) + 'px'; });
-    for (const e of entriesOf(pg)) if (e.item.fwd) {
+    const open = unfinished(pi).length;
+    if (isHead) {
+      const f = mk('ft-fwd' + (open ? '' : ' idle'), '➜ Forward unfinished' + (open ? ' · ' + open : ''), 296, 40);
+      f.dataset.act = 'fwd'; f.setAttribute('aria-label', 'Forward unfinished items to tomorrow');
+      const p = mk('ft-fwdpick' + (open ? '' : ' idle'), '▾', 296, 40); p.dataset.act = 'pick'; p.setAttribute('aria-label', 'Choose which To-Do to forward to');
+      requestAnimationFrame(() => { p.style.left = (f.offsetLeft + f.offsetWidth - 1) + 'px'; });
+    }
+    for (const e of entriesOf(pi)) if (e.item.fwd && e.pi === pi) {
       const w = document.createElement('div'); w.className = 'ft-wash'; Object.assign(w.style, { left: (e.band.x + 56) * s + 'px', top: (e.band.y + 2) * s + 'px', width: (e.band.w - 56) * s + 'px', height: (e.band.h - 4) * s + 'px' }); rec.ov.append(w);
       const tgt = S.notes.find(n => n.id === e.item.fwd.to), d = tgt ? noteDate(tgt) : new Date(e.item.fwd.at);
       const c = mk('ft-chip', '➜ ' + d.toLocaleDateString([], { month: 'short', day: 'numeric' }), e.band.x + e.band.w - 8, e.band.y + e.band.h / 2); c.dataset.act = 'chip'; c.dataset.id = e.item.id;
@@ -196,13 +183,13 @@
   { let hold = null;
     const cancel = () => { if (hold) { clearTimeout(hold.t); hold = null; } };
     PAGES.addEventListener('pointerdown', e => {
-      const c = e.target.closest && e.target.closest('.td-check'); if (!c || e.button) return;
+      const c = e.target.closest && e.target.closest('.fu-check'); if (!c || e.button) return;
       const pg = c.closest('.page'), pi = pg ? pageEls.findIndex(r => r && r.el === pg) : -1; if (pi < 0) return;
-      hold = { x: e.clientX, y: e.clientY, t: setTimeout(() => { hold = null; swallow = Date.now() + 700; c.dataset.ftHeld = '1'; itemMenu(pi, c.dataset.id || c.getAttribute('data-id')); }, 520) };
+      hold = { x: e.clientX, y: e.clientY, t: setTimeout(() => { hold = null; swallow = Date.now() + 700; c.dataset.ftHeld = '1'; itemMenu(pi, c.dataset.id); }, 520) };
     }, true);
     PAGES.addEventListener('pointermove', e => { if (hold && Math.hypot(e.clientX - hold.x, e.clientY - hold.y) > 10) cancel(); }, true);
     PAGES.addEventListener('pointerup', cancel, true); PAGES.addEventListener('pointercancel', cancel, true);
-    PAGES.addEventListener('click', e => { const c = e.target.closest && e.target.closest('.td-check'); if (c && Date.now() < swallow) { e.stopPropagation(); e.preventDefault(); } }, true);
+    PAGES.addEventListener('click', e => { const c = e.target.closest && e.target.closest('.fu-check'); if (c && Date.now() < swallow) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
   }
 
   /* ========================= 3. 📥 All Notes ========================= */
