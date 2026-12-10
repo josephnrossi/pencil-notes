@@ -2,7 +2,7 @@
    One ＋ Insert menu, one grouped Settings screen, a Gestures sheet, a short first-run tour,
    Undo for every delete, a safe importer, storage-full handling and lock hardening.
    Nothing is removed — features are only reached through fewer, more consistent doors. */
-const APP_VERSION = 'v21fv';   // v21fv: Pencil-only page buttons, larger template fields, resizable All Notes clips, faster lasso, simple Idea Board (v21fu: one combined Daily To-Do list, bigger Notes, no Tomorrow, extra pages (v21ft: calculator without history, Forward unfinished To-Do items, 📥 All Notes (v21fs: smoother, faster Pencil ink on templates + Idea Board (v21fr: template scroll + Duplicate/Rename, Idea Board lasso for cards/frames, page-jump pill, Duplicate quote, panel scroll (v21fq: Title / Decision on Pros / Cons; v21fp: Clear board)))
+const APP_VERSION = 'v21fw';   // v21fw: green completed-row line on To-Do lists (v21fv: Pencil-only page buttons, larger template fields, resizable All Notes clips, faster lasso, simple Idea Board (v21fu: one combined Daily To-Do list, bigger Notes, no Tomorrow, extra pages (v21ft: calculator without history, Forward unfinished To-Do items, 📥 All Notes (v21fs: smoother, faster Pencil ink on templates + Idea Board (v21fr: template scroll + Duplicate/Rename, Idea Board lasso for cards/frames, page-jump pill, Duplicate quote, panel scroll (v21fq: Title / Decision on Pros / Cons; v21fp: Clear board)))
 
 /* ---------- import sanitizer: hostile backups must not inject markup ----------
    Rendering escapes free text, but ids/enums/colors are interpolated into attributes, so they are

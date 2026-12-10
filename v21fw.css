@@ -1,0 +1,16 @@
+/* v21fw — the completed-row line on To-Do lists is clearly green, the same green as the ticked checkbox (#22a55a).
+   Why it looked dark: the Daily To-Do line (v21fu) is a <button>, so the browser's own 2px outset button border was drawn
+   on top of a half-transparent green fill — black edges in the light theme, white edges in the dark theme, 6px tall. */
+.page .overlay .fu-ui.fu-strike,
+.page .overlay .td-strike,
+.page .overlay .ff-strike {
+  -webkit-appearance: none; appearance: none;
+  border: 0; outline: 0; padding: 0; margin: 0; box-shadow: none;
+  height: 3px; border-radius: 1.5px;
+  background: #22a55a; background-color: #22a55a;
+}
+:root[data-theme="dark"] .page .overlay .fu-ui.fu-strike,
+:root[data-theme="dark"] .page .overlay .td-strike,
+:root[data-theme="dark"] .page .overlay .ff-strike {
+  background: #34c46f; background-color: #34c46f;   /* same hue, a step lighter so it stands out on the dark page (#1f1f23) */
+}
