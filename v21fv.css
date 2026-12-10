@@ -1,0 +1,31 @@
+/* v21fv — All Notes clip size controls, Idea Board ＋ Sticky, faster lasso drop */
+.page .overlay .fv-zoom { position: absolute; pointer-events: auto; z-index: 4; display: flex; align-items: center; transform: translateX(-100%); gap: 0;
+  font: 600 13px -apple-system, system-ui, sans-serif; color: var(--muted, #6b6b76); -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+.page .overlay .fv-zbtn { width: 44px; height: 44px; border: 0; background: transparent; padding: 0; font: 700 18px -apple-system, system-ui, sans-serif; color: var(--accent, #4f46e5); position: relative; isolation: isolate; }
+.page .overlay .fv-zbtn::before { content: ''; position: absolute; left: 7px; right: 7px; top: 7px; bottom: 7px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--accent, #4f46e5) 35%, var(--line, #ccc)); background: var(--surface, #fff); z-index: -1; }
+.page .overlay .fv-zpct { min-width: 44px; text-align: center; }
+.page .overlay .fv-rsz { position: absolute; pointer-events: auto; z-index: 4; width: 44px; height: 44px; transform: translate(-100%, -100%); touch-action: none; cursor: nwse-resize; }
+.page .overlay .fv-rsz::after { content: ''; position: absolute; right: 8px; bottom: 8px; width: 16px; height: 16px; border-right: 3px solid var(--accent, #4f46e5); border-bottom: 3px solid var(--accent, #4f46e5); border-radius: 0 0 5px 0; opacity: .75; }
+.page .overlay .fv-rsz-ghost { position: absolute; pointer-events: none; z-index: 5; border: 2px dashed var(--accent, #4f46e5); border-radius: 14px; background: color-mix(in srgb, var(--accent, #4f46e5) 6%, transparent); }
+.page .overlay .fv-rsz-ghost::after { content: attr(data-pct); position: absolute; right: 10px; bottom: 8px; font: 700 15px -apple-system, system-ui, sans-serif; color: var(--accent, #4f46e5); }
+/* Idea Board: one big ＋ Sticky button (finger or Pencil) */
+.fv-fab { position: absolute; right: 18px; bottom: 22px; z-index: 30; display: flex; align-items: center; gap: 8px; height: 60px; padding: 0 24px 0 18px; border: 0; border-radius: 30px;
+  background: #ffd84d; color: #3a2f10; font: 700 19px -apple-system, system-ui, sans-serif; box-shadow: 0 6px 18px rgba(0,0,0,.22); touch-action: manipulation; }
+.fv-fab b { font-size: 30px; font-weight: 600; line-height: 1; }
+.fv-fab:active { transform: scale(.97); }
+.fm-root .fm-fit { bottom: 96px !important; }
+.fm-tools .fv-ic { font-style: normal; font-size: 18px; line-height: 1; }
+/* PDF viewer on the board: reading only (no clip / text cards) */
+.fo-selbtn { display: none !important; }
+/* lasso: quicker drop bounce (v7 settle is 230 ms) */
+#dragGhost.lift.drop .ghost-inner { animation-duration: .22s; }
+#dragGhost.lift { will-change: transform; }
+
+/* v21fv cleanup */
+.fv-gone { display: none !important; }
+#ffPicker .fv-paper { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 4px 12px 10px; padding: 10px 12px; border-radius: 12px; background: var(--chip, rgba(120,120,128,.12)); }
+#ffPicker .fv-paper > span { font-weight: 600; font-size: 15px; }
+#ffPicker .fv-paper-seg { display: flex; gap: 4px; }
+#ffPicker .fv-paper-seg button { min-height: 40px; min-width: 64px; border-radius: 10px; border: 1px solid var(--line, #d0d0d6); background: var(--bg, #fff); color: inherit; font-size: 15px; }
+#ffPicker .fv-paper-seg button.on { background: var(--accent, #4f46e5); color: #fff; border-color: transparent; }
+#panel .fv-remind { display: block; margin: 8px 14px 4px; width: calc(100% - 28px); min-height: 40px; }

@@ -24,6 +24,10 @@
 
   /* ------------------------------------------------------------------ constants / helpers */
   const K = { X: 40, W: 920, TOP: 104, CTOP: 80, HEAD: 36, ROW: 48, ADD: 36, GAP: 16, NLH: 40, NHEAD: 36, NPAD: 12, BOX: 26, DEF_ROWS: 10, DEF_NOTES: 14, STEP: 4, MINN: 4 };
+  /* v21fv: row geometry is stored per To-Do (todo2.g). g:2 = larger writing rows / note lines and more room between the checkbox and the writing.
+     Pages made before v21fv keep g:1 so their handwriting stays exactly on its lines. */
+  const G1 = { g: 1, ROW: 48, NLH: 40, BOX: 26, WX: 62, DEF_NOTES: 14 }, G2 = { g: 2, ROW: 56, NLH: 44, BOX: 28, WX: 74, DEF_NOTES: 12 };
+  const MET = t => (t && t.g === 2 ? G2 : G1);
   const LIMIT = () => PAGE_H - 24;
   const $q = (s, r) => (r || document).querySelector(s);
   const FONTF = () => (typeof FONT === 'string' ? FONT : '-apple-system, system-ui, sans-serif');
@@ -52,21 +56,21 @@
     return [a, b];
   }
   function layoutOne(pg, f) {
-    const t = pg.todo2, L = { pg, pi: f.pi, head: !!t.head, rows: [], list: null, notes: null, lines: [], isLastList: !!f.isLastList, firstNotes: !!f.firstNotes, lastNotes: !!f.lastNotes, rowOff: f.rowOff, lineOff: f.lineOff, marks: [] };
+    const t = pg.todo2, M = MET(t), L = { pg, pi: f.pi, M, head: !!t.head, rows: [], list: null, notes: null, lines: [], isLastList: !!f.isLastList, firstNotes: !!f.firstNotes, lastNotes: !!f.lastNotes, rowOff: f.rowOff, lineOff: f.lineOff, marks: [] };
     let y = t.head ? K.TOP : K.CTOP;
     L.date = t.head ? { x: K.X + K.W - 330, y: 26, w: 330, h: 58 } : null;
     if (t.rows.length) {
-      const list = { key: 'list', label: 'To-Do', x: K.X, y, w: K.W, h: K.HEAD + t.rows.length * K.ROW + K.ADD };
+      const list = { key: 'list', label: 'To-Do', x: K.X, y, w: K.W, h: K.HEAD + t.rows.length * M.ROW + K.ADD };
       L.list = list;
-      L.rows = t.rows.map((r, i) => ({ i, gi: f.rowOff + i, id: r.id, item: r, y: list.y + K.HEAD + i * K.ROW, h: K.ROW,
-        check: { x: list.x + 22, y: list.y + K.HEAD + i * K.ROW + (K.ROW - K.BOX) / 2 }, write: { x: list.x + 62, y: list.y + K.HEAD + i * K.ROW, w: list.w - 74, h: K.ROW } }));
-      L.add = { x: list.x + 14, y: list.y + K.HEAD + t.rows.length * K.ROW };
+      L.rows = t.rows.map((r, i) => ({ i, gi: f.rowOff + i, id: r.id, item: r, y: list.y + K.HEAD + i * M.ROW, h: M.ROW,
+        check: { x: list.x + 22, y: list.y + K.HEAD + i * M.ROW + (M.ROW - M.BOX) / 2 }, write: { x: list.x + M.WX, y: list.y + K.HEAD + i * M.ROW, w: list.w - M.WX - 12, h: M.ROW } }));
+      L.add = { x: list.x + 14, y: list.y + K.HEAD + t.rows.length * M.ROW };
       y = list.y + list.h + K.GAP;
     }
     if ((t.nl | 0) > 0) {
-      const box = { key: 'notes', label: f.firstNotes ? 'Notes' : 'Notes (continued)', x: K.X, y, w: K.W, h: K.NHEAD + t.nl * K.NLH + K.NPAD };
+      const box = { key: 'notes', label: f.firstNotes ? 'Notes' : 'Notes (continued)', x: K.X, y, w: K.W, h: K.NHEAD + t.nl * M.NLH + K.NPAD };
       L.notes = box;
-      for (let j = 0; j < t.nl; j++) L.lines.push({ j, gi: f.lineOff + j, y: box.y + K.NHEAD + j * K.NLH, h: K.NLH });
+      for (let j = 0; j < t.nl; j++) L.lines.push({ j, gi: f.lineOff + j, y: box.y + K.NHEAD + j * M.NLH, h: M.NLH });
       y = box.y + box.h;
     }
     L.bottom = y;
@@ -85,13 +89,13 @@
     return out;
   }
   function layoutPage(n, pi) { const cb = chainBounds(n, pi); if (!cb) return null; return layoutChain(n, cb[0], cb[1]).find(L => L.pi === pi) || null; }
-  const rowBands = L => L.rows.map((R, i) => ({ id: R.id, y: R.y, y0: i === 0 ? L.list.y : R.y, y1: i === L.rows.length - 1 ? L.list.y + L.list.h : R.y + K.ROW }));
-  const lineBands = L => L.lines.map((ln, j) => ({ gi: ln.gi, y: ln.y, y0: j === 0 ? L.notes.y : ln.y, y1: j === L.lines.length - 1 ? L.notes.y + L.notes.h : ln.y + K.NLH }));
+  const rowBands = L => L.rows.map((R, i) => ({ id: R.id, y: R.y, y0: i === 0 ? L.list.y : R.y, y1: i === L.rows.length - 1 ? L.list.y + L.list.h : R.y + R.h }));
+  const lineBands = L => L.lines.map((ln, j) => ({ gi: ln.gi, y: ln.y, y0: j === 0 ? L.notes.y : ln.y, y1: j === L.lines.length - 1 ? L.notes.y + L.notes.h : ln.y + ln.h }));
   /* all rows of a chain, flat, with their page + band (used by Forward unfinished and the sticky → To-Do helper) */
   function rowEntries(n, pi) {
     const cb = chainBounds(n, pi); if (!cb) return [];
     const out = [];
-    for (const L of layoutChain(n, cb[0], cb[1])) for (const R of L.rows) out.push({ pi: L.pi, pg: L.pg, gi: R.gi, item: R.item, R, L, band: { x: 0, y: R.y, w: PAGE_W, h: K.ROW } });
+    for (const L of layoutChain(n, cb[0], cb[1])) for (const R of L.rows) out.push({ pi: L.pi, pg: L.pg, gi: R.gi, item: R.item, R, L, band: { x: 0, y: R.y, w: PAGE_W, h: R.h } });
     return out;
   }
   function inkInBand(pg, band) {
@@ -100,16 +104,16 @@
   }
 
   /* ------------------------------------------------------------------ flow engine (rows + notes lines → pages, ink travels with its row / line) */
-  function planPages(nRows, nl) {
+  function planPages(nRows, nl, M = G1) {
     const out = [], lim = LIMIT(); let ri = 0, li = 0, first = true;
     do {
       let y = first ? K.TOP : K.CTOP; const pl = { r0: ri, r1: ri, nl: 0 };
       if (ri < nRows) {
-        const k = Math.min(nRows - ri, Math.max(1, Math.floor((lim - y - K.HEAD - K.ADD) / K.ROW)));
-        pl.r1 = ri + k; ri += k; y += K.HEAD + k * K.ROW + K.ADD + K.GAP;
+        const k = Math.min(nRows - ri, Math.max(1, Math.floor((lim - y - K.HEAD - K.ADD) / M.ROW)));
+        pl.r1 = ri + k; ri += k; y += K.HEAD + k * M.ROW + K.ADD + K.GAP;
       }
       if (ri >= nRows && li < nl) {
-        const lines = Math.floor((lim - y - K.NHEAD - K.NPAD) / K.NLH), empty = pl.r1 === pl.r0;
+        const lines = Math.floor((lim - y - K.NHEAD - K.NPAD) / M.NLH), empty = pl.r1 === pl.r0;
         if (lines >= K.MINN || (empty && lines >= 1)) { let c = Math.min(lines, nl - li);
           const rest = nl - li - c;
           if (rest > 0 && rest < K.MINN) c = (nl - li) - K.MINN;                                 // never leave a 1–3 line stub on the next page
@@ -140,17 +144,17 @@
   const hasContent = pg => !!((pg.strokes || []).length || (pg.texts || []).length || (pg.images || []).length || (pg.tasks || []).length || (pg.sections || []).length || (pg.labels || []).length || pg.bg || pg.qsheet);
   /* lay rows + nl onto pages a.. (existing chain pages are reused, extra pages are made, empty leftovers are dropped) and put the ink back */
   function applyFlow(n, a, b, rows, nl, marks, snap) {
-    const P = n.pages, plan = planPages(rows.length, nl), old = P.slice(a, b + 1);
+    const P = n.pages, M = MET(P[a] && P[a].todo2), old = P.slice(a, b + 1), plan = planPages(rows.length, nl, M), gx = M === G2 ? { g: 2 } : {};
     plan.forEach((pl, i) => {
       let pg = old[i];
       if (!pg) { pg = newPage(); pg.paper = 'blank'; P.splice(a + i, 0, pg); }
       pg.paper = 'blank';
-      pg.todo2 = { v: 2, head: i === 0, rows: rows.slice(pl.r0, pl.r1), nl: pl.nl };
+      pg.todo2 = Object.assign({ v: 2, head: i === 0, rows: rows.slice(pl.r0, pl.r1), nl: pl.nl }, gx);
       if (i === 0 && marks && marks.length) pg.todo2.marks = marks;
     });
     for (let i = plan.length; i < old.length; i++) {
       const pg = old[i];
-      if (hasContent(pg)) pg.todo2 = { v: 2, head: false, rows: [], nl: 0 };                       // never drop a page that still has anything on it
+      if (hasContent(pg)) pg.todo2 = Object.assign({ v: 2, head: false, rows: [], nl: 0 }, gx);                       // never drop a page that still has anything on it
       else { const ix = P.indexOf(pg); if (ix >= 0) P.splice(ix, 1); }
     }
     let b2 = a; while (b2 + 1 < P.length && isPage(P[b2 + 1]) && !P[b2 + 1].todo2.head) b2++;
@@ -186,7 +190,7 @@
     return applyFlow(n, a, b, g.rows, nl, g.marks.filter(m => m.line < nl), snap);
   }
   function freshRows() { return Array.from({ length: K.DEF_ROWS }, newRow); }
-  function freshPage() { const pg = newPage(); pg.paper = 'blank'; pg.todo2 = { v: 2, head: true, rows: freshRows(), nl: K.DEF_NOTES }; return pg; }
+  function freshPage() { const pg = newPage(); pg.paper = 'blank'; pg.todo2 = { v: 2, g: 2, head: true, rows: freshRows(), nl: G2.DEF_NOTES }; return pg; }   // v21fv: new To-Dos use the larger rows
 
   /* ------------------------------------------------------------------ user actions (one Undo step each) */
   const toastMsg = (m, ms) => { try { toast(m, ms); } catch (_) {} };
@@ -253,14 +257,14 @@
     if (L.list) {
       box(L.list, c.block); lab(ctx, c, L.list.label, L.list.x + 14, L.list.y + 23, 13);
       for (const R of L.rows) {
-        rr(ctx, R.check.x, R.check.y, K.BOX, K.BOX, 6); ctx.strokeStyle = c.gray; ctx.lineWidth = 2; ctx.stroke();
-        ctx.strokeStyle = c.rule; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(R.write.x, R.y + K.ROW - 10); ctx.lineTo(R.write.x + R.write.w, R.y + K.ROW - 10); ctx.stroke();
+        rr(ctx, R.check.x, R.check.y, L.M.BOX, L.M.BOX, 6); ctx.strokeStyle = c.gray; ctx.lineWidth = 2; ctx.stroke();
+        ctx.strokeStyle = c.rule; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(R.write.x, R.y + R.h - 10); ctx.lineTo(R.write.x + R.write.w, R.y + R.h - 10); ctx.stroke();
       }
     }
     if (L.notes) {
       box(L.notes); lab(ctx, c, L.notes.label, L.notes.x + 14, L.notes.y + 23, 13);
       ctx.strokeStyle = c.rule; ctx.lineWidth = 1.2; ctx.beginPath();
-      for (const ln of L.lines) { const yy = ln.y + K.NLH - 6; ctx.moveTo(L.notes.x + 14, yy); ctx.lineTo(L.notes.x + L.notes.w - 14, yy); }
+      for (const ln of L.lines) { const yy = ln.y + ln.h - 6; ctx.moveTo(L.notes.x + 14, yy); ctx.lineTo(L.notes.x + L.notes.w - 14, yy); }
       ctx.stroke();
       for (const m of L.marks) {                                                                   // “Moved from Tomorrow”: its own line, so it never sits on handwriting
         ctx.save(); ctx.fillStyle = c.accent; ctx.globalAlpha = .9; ctx.font = '700 12px ' + f; if ('letterSpacing' in ctx) ctx.letterSpacing = '1px';
@@ -298,9 +302,9 @@
     if (_doe) drawOverlaysForExport = function (ctx, pg, note) {
       const r = _doe.apply(this, arguments);
       try { if (pg && pg.todo2 && note) { const pi = note.pages.indexOf(pg), L = pi >= 0 ? layoutPage(note, pi) : null;
-        if (L) for (const R of L.rows) if (R.item.done) { ctx.save(); rr(ctx, R.check.x, R.check.y, K.BOX, K.BOX, 6); ctx.fillStyle = '#22a55a'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 3.4; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        if (L) for (const R of L.rows) if (R.item.done) { ctx.save(); rr(ctx, R.check.x, R.check.y, L.M.BOX, L.M.BOX, 6); ctx.fillStyle = '#22a55a'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 3.4; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
           ctx.beginPath(); ctx.moveTo(R.check.x + 6, R.check.y + 13); ctx.lineTo(R.check.x + 11, R.check.y + 19); ctx.lineTo(R.check.x + 20, R.check.y + 7); ctx.stroke();
-          ctx.strokeStyle = 'rgba(34,165,90,.55)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(R.write.x, R.y + K.ROW * 0.62); ctx.lineTo(R.write.x + R.write.w, R.y + K.ROW * 0.62); ctx.stroke(); ctx.restore(); } } } catch (e) { console.warn('v21fu export', e); }
+          ctx.strokeStyle = 'rgba(34,165,90,.55)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(R.write.x, R.y + R.h * 0.62); ctx.lineTo(R.write.x + R.write.w, R.y + R.h * 0.62); ctx.stroke(); ctx.restore(); } } } catch (e) { console.warn('v21fu export', e); }
       return r; }; }
 
   /* ------------------------------------------------------------------ on-page controls (DOM, never ink) */
@@ -313,10 +317,10 @@
     const mk = (cls, txt, x, y, attrs) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'fu-ui ' + cls; b.style.left = x * s + 'px'; b.style.top = y * s + 'px'; if (txt != null) b.textContent = txt; for (const k in attrs || {}) b.setAttribute(k, attrs[k]); rec.ov.append(b); return b; };
     for (const R of L.rows) {
       const done = !!R.item.done;
-      const c = mk('fu-check' + (done ? ' on' : ''), done ? '✓' : '', R.check.x + K.BOX / 2, R.check.y + K.BOX / 2, { 'data-act': 'check', 'data-id': R.id, role: 'checkbox', 'aria-checked': String(done), 'aria-label': 'Task ' + (R.gi + 1) });
-      c.style.setProperty('--box', K.BOX * s + 'px');
-      if (done) { const st = mk('fu-strike', null, R.write.x, R.y + K.ROW * 0.62, {}); st.style.width = R.write.w * s + 'px'; st.setAttribute('aria-hidden', 'true'); st.tabIndex = -1; }
-      if (total > 1) mk('fu-del', '−', 50, R.y + K.ROW / 2, { 'data-act': 'del', 'data-id': R.id, title: 'Remove this line', 'aria-label': 'Remove task line ' + (R.gi + 1) });
+      const c = mk('fu-check' + (done ? ' on' : ''), done ? '✓' : '', R.check.x + L.M.BOX / 2, R.check.y + L.M.BOX / 2, { 'data-act': 'check', 'data-id': R.id, role: 'checkbox', 'aria-checked': String(done), 'aria-label': 'Task ' + (R.gi + 1) });
+      c.style.setProperty('--box', L.M.BOX * s + 'px');
+      if (done) { const st = mk('fu-strike', null, R.write.x, R.y + R.h * 0.62, {}); st.style.width = R.write.w * s + 'px'; st.setAttribute('aria-hidden', 'true'); st.tabIndex = -1; }
+      if (total > 1) mk('fu-del', '−', 50, R.y + R.h / 2, { 'data-act': 'del', 'data-id': R.id, title: 'Remove this line', 'aria-label': 'Remove task line ' + (R.gi + 1) });
     }
     if (L.list && L.isLastList) mk('fu-pill fu-addtask', '＋ Task', L.list.x + L.list.w - 12, L.list.y + 6, { 'data-act': 'addtask', title: 'Add a task line', 'aria-label': 'Add a task line' });
     if (L.notes && L.lastNotes) {
@@ -395,7 +399,7 @@
         const pristine = !anyDone && !rowsB.some(r => hasInk(r.ink)) && !notesB.some(hasInk) && !tomB.some(hasInk) && !segs.some(legacyInkOnPage);
         let rows, nl, marks = [];
         const snap = { rowInk: new Map(), lineInk: new Map() };
-        if (pristine) { rows = freshRows(); nl = K.DEF_NOTES; }
+        if (pristine) { rows = freshRows(); nl = G2.DEF_NOTES; }
         else {
           const kept = rowsB.filter(r => r.item.done || r.item.fwd || hasInk(r.ink));
           rows = kept.map(r => { snap.rowInk.set(r.item.id, r.ink); return r.item; });
@@ -404,12 +408,12 @@
           // It is kept, untouched, in the per-note backup (n.fuBackup) — nothing is deleted from storage.
           const lines = notesB;
           lines.forEach((k, gi) => { snap.lineInk.set(gi, k); });
-          nl = Math.max(K.DEF_NOTES, lines.length + 1);
+          nl = Math.max(G2.DEF_NOTES, lines.length + 1);
         }
         // put the chain's pages together, right after the origin, as the new flow
         const idx = P.indexOf(O); for (const c of conts) { const ix = P.indexOf(c); if (ix >= 0) P.splice(ix, 1); } P.splice(idx + 1, 0, ...conts);
         delete O.todo; for (const c of conts) delete c.todoCont; delete O.todoCont;
-        O.paper = 'blank'; O.todo2 = { v: 2, head: true, rows: [], nl: 0 }; for (const c of conts) { c.paper = 'blank'; c.todo2 = { v: 2, head: false, rows: [], nl: 0 }; }
+        O.paper = 'blank'; O.todo2 = { v: 2, g: 2, head: true, rows: [], nl: 0 }; for (const c of conts) { c.paper = 'blank'; c.todo2 = { v: 2, g: 2, head: false, rows: [], nl: 0 }; }   // v21fv: a page migrated now gets the larger rows (its ink is placed by row)
         for (const k of [...snap.rowInk.values(), ...snap.lineInk.values()]) if (!k.pg) k.pg = O;
         applyFlow(n, idx, idx + conts.length, rows, nl, marks, snap);
         (n.fuBackup = n.fuBackup || []).push(backup);
@@ -454,16 +458,16 @@
     for (let pi = note.pages.length - 1; pi >= 0; pi--) {
       if (!isPage(note.pages[pi])) continue;
       const found = rowEntries(note, pi).find(e => !e.item.done && !e.item.fwd && bandEmpty(e.pg, e.band));
-      if (found) return { pi: found.pi, pg: found.pg, r: { y: found.R.y, h: K.ROW, write: found.R.write } };
+      if (found) return { pi: found.pi, pg: found.pg, r: { y: found.R.y, h: found.R.h, write: found.R.write } };
       addRowsRaw(note, pi, 1);
       const ents = rowEntries(note, pi), last = ents[ents.length - 1];
-      return { pi: last.pi, pg: last.pg, r: { y: last.R.y, h: K.ROW, write: last.R.write } };
+      return { pi: last.pi, pg: last.pg, r: { y: last.R.y, h: last.R.h, write: last.R.write } };
     }
     const pg = freshPage(); note.pages.push(pg);
     const L = layoutPage(note, note.pages.length - 1), R = L.rows[0];
-    return { pi: note.pages.length - 1, pg, r: { y: R.y, h: K.ROW, write: R.write } };
+    return { pi: note.pages.length - 1, pg, r: { y: R.y, h: R.h, write: R.write } };
   }
 
-  Object.assign(window.V21fu, { K, isPage, chainBounds, layoutChain, layoutPage, rowEntries, inkInBand, addRowsRaw, removeRowRaw, setNotesRaw, applyFlow, planPages, freshPage, freshRows,
+  Object.assign(window.V21fu, { K, G1, G2, MET, isPage, chainBounds, layoutChain, layoutPage, rowEntries, inkInBand, addRowsRaw, removeRowRaw, setNotesRaw, applyFlow, planPages, freshPage, freshRows,
     addTask, removeTask, addNotes, removeNotes, toggle, migrateNote, sanitize, freeRow, hasInk, drawBg });
 })();

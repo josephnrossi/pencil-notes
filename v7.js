@@ -295,11 +295,11 @@ function holdFor(e, fn, ms) {
 function taskHoldStart(e, note, pi, taskId) { holdFor(e, (x, y, pid) => startCarry(x, y, pid, { kind: 'task', note, pi, taskId })); }
 window.addEventListener('pointermove', e => {
   if (hold && e.pointerId === hold.pid) { if (Math.hypot(e.clientX - hold.x, e.clientY - hold.y) > hold.tol) { clearTimeout(hold.timer); hold = null; } else { hold.lx = e.clientX; hold.ly = e.clientY; } }
-  if (carry && e.pointerId === carry.pid) { carry.x = e.clientX; carry.y = e.clientY; carryMove(); }
+  if (carry && e.pointerId === carry.pid) { carry.x = e.clientX; carry.y = e.clientY; carryGhost(); }   // v21fv: only the ghost moves per event; the drop target is found once per frame (carryLoop)
   if (selX && e.pointerId === selX.pid) selXMove(e);
   if (txtDrag && e.pointerId === txtDrag.pid) txtDragMove(e);
 }, { passive: true });
-window.addEventListener('pointerup', e => { if (hold && e.pointerId === hold.pid) { clearTimeout(hold.timer); hold = null; } if (carry && e.pointerId === carry.pid) carryDrop(e.type); if (selX && e.pointerId === selX.pid) selXEnd(); if (txtDrag && e.pointerId === txtDrag.pid) txtDragEnd(); });
+window.addEventListener('pointerup', e => { if (hold && e.pointerId === hold.pid) { clearTimeout(hold.timer); hold = null; } if (carry && e.pointerId === carry.pid) { carry.x = e.clientX; carry.y = e.clientY; carryMove(); carryDrop(e.type); } if (selX && e.pointerId === selX.pid) selXEnd(); if (txtDrag && e.pointerId === txtDrag.pid) txtDragEnd(); });
 window.addEventListener('pointercancel', e => { if (hold && e.pointerId === hold.pid) { clearTimeout(hold.timer); hold = null; } if (carry && e.pointerId === carry.pid) carryDrop('pointercancel'); if (selX && e.pointerId === selX.pid) selXEnd(); if (txtDrag && e.pointerId === txtDrag.pid) txtDragEnd(); });
 document.addEventListener('touchmove', e => { if ((carry || imgDrag || selX || txtDrag) && e.cancelable) e.preventDefault(); }, { passive: false });
 document.addEventListener('click', e => { if (taskDragSuppress) { e.stopPropagation(); e.preventDefault(); taskDragSuppress = false; } }, true);
@@ -440,7 +440,7 @@ function startCarry(x, y, pid, P) {
   c.list = P.kind === 'task' ? taskList(pg, pi, P.taskId) : P.kind === 'section' ? sectionList(pg, pi, P.id) : null;
   const extra = emptyG(); if (c.list) for (const m of c.list.members) if (m !== c.list.me) { extra.strokes.push(...m.G.strokes); extra.images.push(...m.G.images); }
   if (c.list) { c.list.off = c.list.me.top - bb[1]; buildTiles(c.list); c.lastK = c.list.members.indexOf(c.list.me); }
-  setLiftHide(pi, P.G, extra);
+  requestAnimationFrame(() => { if (carry === c) setLiftHide(pi, P.G, extra); });   // v21fv: page re-render off the pointerdown path
   document.body.classList.add('carrying');
   requestAnimationFrame(() => g.classList.add('up'));
   try { navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive) && navigator.vibrate(8); } catch (_) {}
@@ -455,6 +455,10 @@ function carryLoop() {
   carry.raf = requestAnimationFrame(carryLoop);
 }
 function clearSlotHL() { document.querySelectorAll('.slot-hl').forEach(e => e.remove()); }
+function carryGhost() {   // v21fv: cheap per-event update (compositor transform only)
+  const c = carry; if (!c) return; const P = c.payload, s = S.scale;
+  $('#dragGhost').style.transform = `translate(${c.x - P.grab[0] * s}px, ${c.y - P.grab[1] * s}px)`;
+}
 function carryMove() {
   const c = carry; if (!c) return;
   const P = c.payload, s = S.scale, g = $('#dragGhost'), st = $('#sendTarget');
@@ -538,10 +542,10 @@ let settling = null;
 function settle(P, [pi, o], moved) {
   const n = curNote(), g = $('#dragGhost');
   if (liftHide) liftHide.pg = n.pages[pi].id;
-  if (P.kind === 'section' || P.G.sections.length) rerenderOverlays(); else for (const i of new Set([P.pi, pi])) { renderPageInk(i); renderOverlay(i); }
-  if (liftHide) for (const i of new Set([P.pi, pi])) { renderPageInk(i); applyLiftHide(i); }
+  if (P.kind === 'section' || P.G.sections.length) { rerenderOverlays(); for (const i of new Set([P.pi, pi])) { renderPageInk(i); if (liftHide) applyLiftHide(i); } }
+  else for (const i of new Set([P.pi, pi])) { renderPageInk(i); renderOverlay(i); if (liftHide) applyLiftHide(i); }   // v21fv: the page is drawn once (was twice)
   const r = pageEls[pi].el.getBoundingClientRect(), s = S.scale;
-  g.style.transition = 'transform .16s cubic-bezier(.2,.8,.3,1)';
+  g.style.transition = 'transform .12s cubic-bezier(.2,.8,.3,1)';   // v21fv: .16s → .12s
   g.style.transform = `translate(${r.left + o[0] * s}px, ${r.top + o[1] * s}px)`;
   g.classList.remove('up'); g.classList.add('drop');
   const finish = () => {
@@ -552,7 +556,7 @@ function settle(P, [pi, o], moved) {
     else if (P.kind === 'text') { txtSel = { pi, id: P.id }; renderOverlay(pi); }
     if (moved && (P.kind === 'task')) renderAll();
   };
-  settling = { t: setTimeout(finish, 330), finish };
+  settling = { t: setTimeout(finish, 230), finish };   // v21fv: 330 → 230 ms (bounce .22s in v21fv.css)
 }
 function flushSettle() { if (settling) { clearTimeout(settling.t); settling.finish(); } }
 function rerenderOverlays() { for (let i = 0; i < pageEls.length; i++) if (pageEls[i].alive) { renderPageInk(i); renderOverlay(i); } }
@@ -613,8 +617,8 @@ function hitImage(pi, p) { const imgs = curNote().pages[pi].images || []; for (l
 function v7LassoDown(e, pi) {
   const rec = pageEls[pi], r = rec.el.getBoundingClientRect(), p = [(e.clientX - r.left) / S.scale, (e.clientY - r.top) / S.scale];
   if (selection && selection.pi === pi) {
-    const [x0, y0, x1, y1] = selection.bb;
-    if (p[0] >= x0 && p[0] <= x1 && p[1] >= y0 && p[1] <= y1) { e.preventDefault(); startCarry(e.clientX, e.clientY, e.pointerId, { kind: 'sel', note: curNote(), pi, G: selGroup(selection) }); return true; }
+    const [x0, y0, x1, y1] = selection.bb, gp = (e.pointerType === 'pen' ? 22 : 10) / S.scale;   // v21fv: forgiving grab margin (screen px)
+    if (p[0] >= x0 - gp && p[0] <= x1 + gp && p[1] >= y0 - gp && p[1] <= y1 + gp) { e.preventDefault(); startCarry(e.clientX, e.clientY, e.pointerId, { kind: 'sel', note: curNote(), pi, G: selGroup(selection) }); return true; }
   }
   const im = hitImage(pi, p);
   if (im) { e.preventDefault(); hideLasso(); selectImage(pi, im.id); startImgDrag(e, pi, im, 'move', p); return true; }

@@ -244,6 +244,23 @@
   function addMediaNote(kind, media, w, h, at) {
     const fm = FM(); if (!fm || !fm.isOpen()) return null;
     fm.pushUndo();
+    /* v21fv: photos, PDFs and links live only inside sticky notes. Attach to the chosen sticky, or make a new sticky that holds it. */
+    const A = EXT.attachTo; EXT.attachTo = null;
+    const tgt = A && Date.now() - A.at < 180000 && typeof fm.noteById === 'function' ? fm.noteById(A.id) : null;
+    const mh = Math.min(Math.round(h), 300), mw = Math.min(Math.round(w), 340);
+    if (tgt && !fm.isMedia(tgt)) {
+      tgt.kind = kind; tgt.media = media; tgt.fvSticky = true; if (!fm.COLORS[tgt.color]) tgt.color = 'yellow';
+      tgt.w = Math.max(tgt.w, mw + 16); tgt.h = Math.max(tgt.h, mh + 16 + 44);
+      fm.invalidateNote(tgt.id); fm.select(tgt.id); fm.paintAll(); fm.scheduleSave();
+      return tgt;
+    }
+    if (EXT.simpleBoard) {
+      const pos2 = at || centerSpot(mw + 16, mh + 60);
+      const s2 = fm.addNote({ x: pos2.x, y: pos2.y, w: mw + 16, h: mh + 60, title: '' });
+      s2.kind = kind; s2.media = media; s2.fvSticky = true;
+      fm.invalidateNote(s2.id); fm.select(s2.id); fm.paintAll(); fm.scheduleSave();
+      return s2;
+    }
     const pos = at || centerSpot(w, h);
     const n = fm.addNote({ x: pos.x, y: pos.y, w: Math.round(w), h: Math.round(h), color: 'yellow', title: '' });
     n.kind = kind; n.media = media; n.color = 'none';
@@ -630,8 +647,8 @@
       const secs = _ss.apply(this, arguments).map(sec => {
         if (sec.id === 'quotes') return Object.assign({}, sec, {
           h: 'Idea Board',
-          note: 'Tap 💡 Idea Board in the top bar. Write anywhere with Apple Pencil, tap Note for a sticky note, link notes with Arrow and group them with Frame. Insert adds photos, PDFs and links. Hold a note with a finger to move it; tap it to resize or delete. Quotes live on your note pages: ＋ Insert → 🧾 Quote sheet.',
-          rows: (sec.rows || []).map(r => /Open the Idea Board/.test(r.label || '') ? Object.assign({}, r, { sub: 'Pencil canvas · notes, arrows, frames, photos, PDFs and links' }) : r)
+          note: 'Tap 💡 Idea Board in the top bar. It is a plain whiteboard: write anywhere with Apple Pencil, tap the big ＋ Sticky button for a sticky note, link stickies with Arrow, and ⚖️ Pros/Cons adds a two-column board. Select a sticky to put a 📷 photo, 📄 PDF or 🔗 link inside it. Hold a sticky with a finger to move it. Quotes live on your note pages: ＋ Insert → 🧾 Quote sheet.',
+          rows: (sec.rows || []).map(r => /Open the Idea Board/.test(r.label || '') ? Object.assign({}, r, { sub: 'Whiteboard · Pencil, sticky notes, arrows, Pros/Cons' }) : r)
         });
         if (sec.id === 'storage') {
           const keep = (sec.rows || []).filter(r => !/Back up now|Export backup|Back up to Files/i.test(r.label || ''));

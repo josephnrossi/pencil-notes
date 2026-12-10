@@ -445,6 +445,18 @@
   }
   // v21fo: one painter for the live bitmap and for exported images (Make note / Add to To-Do)
   function drawNoteBody(ctx, n, w, h, extra) {
+    if (isMedia(n) && n.fvSticky && typeof EXT.paintMedia === 'function') {   // v21fv: a photo / PDF / link lives inside a sticky note
+      const c = COLORS[n.color] || COLORS.yellow, STRIP = 44;
+      roundRect(ctx, 0.5, 0.5, w - 1, h - 1, 8); ctx.fillStyle = c.fill; ctx.fill(); ctx.strokeStyle = c.edge; ctx.lineWidth = 1.2; ctx.stroke();
+      const iw = Math.max(20, w - 16), ih = Math.max(20, h - 16 - STRIP);
+      ctx.save(); ctx.translate(8, 8); ctx.beginPath(); ctx.rect(0, 0, iw, ih); ctx.clip();
+      try { EXT.paintMedia(ctx, n, iw, ih); } catch (err) { console.warn('paintMedia', err); }
+      ctx.restore();
+      ctx.strokeStyle = c.edge; ctx.globalAlpha = .7; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(12, h - 14); ctx.lineTo(w - 12, h - 14); ctx.stroke(); ctx.globalAlpha = 1;
+      (n.strokes || []).forEach(s => drawStroke(ctx, s, 0, 8));
+      if (extra && typeof EXT.paintNoteExtra === 'function') try { EXT.paintNoteExtra(ctx, n, w, h); } catch (_) {}
+      return 8;
+    }
     if (isMedia(n) && typeof EXT.paintMedia === 'function') {
       try { EXT.paintMedia(ctx, n, w, h); } catch (err) { console.warn('paintMedia', err); }
       (n.strokes || []).forEach(s => drawStroke(ctx, s, 0, 8));
@@ -915,7 +927,7 @@
     if (tool === 'frame') { startFrame(e, wx, wy); return; }
     if (tool === 'lasso') { startLasso(e, wx, wy); return; }
     if (tool === 'eraser') { startErase(e, wx, wy); return; }
-    const hit = frameHitAt(wx, wy);
+    const hit = !(window.V21fv && V21fv.blockTouch(e)) && frameHitAt(wx, wy);   // v21fv: board buttons answer Apple Pencil only (palm / finger ignored)
     if (hit) { ST.g = { typ: 'pending', pid: e.pointerId, x: wx, y: wy, cx: e.clientX, cy: e.clientY, t0: Date.now(), hit }; return; }
     const n = noteAt(wx, wy);
     const f = frameAt(wx, wy);
@@ -1197,7 +1209,7 @@
       const n = g.note, a = g.arrow, f = g.frame;
       ST.g = null;
       if (g.hit) { if (Math.hypot(e.clientX - g.cx, e.clientY - g.cy) < 10 && typeof EXT.frameHit === 'function') EXT.frameHit(g.hit.f, g.hit.act); paintAll(); return; }
-      if (e.pointerType !== 'pen' && Math.hypot(e.clientX - g.cx, e.clientY - g.cy) < 8 && typeof EXT.tapAt === 'function' && EXT.tapAt(wx, wy)) return;
+      if (e.pointerType !== 'pen' && !(window.V21fv && V21fv.blockTouch(e)) && Math.hypot(e.clientX - g.cx, e.clientY - g.cy) < 8 && typeof EXT.tapAt === 'function' && EXT.tapAt(wx, wy)) return;
       if (a && Math.hypot(e.clientX - g.cx, e.clientY - g.cy) < 8) {
         pushUndo();
         const fm = model();

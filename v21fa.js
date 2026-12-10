@@ -165,6 +165,14 @@
       if (nb) meta.append(tag);
     });
   }
+  // v21fv: search results can be re-rendered after the sidebar render (async matches / thumbnails) — decorate those too
+  try {
+    const sb = document.getElementById('sidebar') || document.body;
+    new MutationObserver(() => {
+      const r = document.getElementById('hwResults'); if (!r || r.hidden) return;
+      for (const b of r.querySelectorAll('.hw-res')) if (!b.querySelector('.fa-pgi')) { decorateResults(); break; }
+    }).observe(sb, { childList: true, subtree: true });
+  } catch (_) {}
   let renders = 0;
   const _rs = renderSidebar;
   renderSidebar = function () {

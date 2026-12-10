@@ -355,9 +355,13 @@ window.addEventListener('pointermove', e => {
       else { const c = rec.lctx; c.save(); c.lineCap = 'round'; c.strokeStyle = inkColor(drawing.stroke.color); drawPenSeg(c, drawing.stroke, pts.length - 1); c.restore(); }
     } else if (S.tool === 'eraser' && drawing.tool === 'eraser') {
       eraseAt(drawing.pi, p);
-    } else if (drawing.lasso) {
-      drawing.lasso.push(p); clearLive(rec); drawLassoPath(rec.lctx, drawing.lasso);
+    } else if (drawing.lasso) {   // v21fv: keep samples ≥1.5 units apart and draw the loop once per frame (was: full redraw per sample)
+      const L = drawing.lasso, q = L[L.length - 1];
+      if (Math.hypot(p[0] - q[0], p[1] - q[1]) >= 1.5) { L.push(p); drawing.lassoDirty = true; }
     }
+  }
+  if (drawing && drawing.lassoDirty && !drawing.lassoRaf) {
+    const d = drawing; d.lassoRaf = requestAnimationFrame(() => { d.lassoRaf = 0; if (drawing !== d || !d.lassoDirty) return; d.lassoDirty = false; const r = pageEls[d.pi]; if (r) { clearLive(r); drawLassoPath(r.lctx, d.lasso); } });
   }
 }, { passive: true });
 
@@ -478,7 +482,9 @@ function inPoly(p, poly) { let c = false; for (let i = 0, j = poly.length - 1; i
 function finishLasso(pi, poly) {
   if (poly.length < 5) return;
   const pg = curNote().pages[pi];
-  const ids = new Set(pg.strokes.filter(st => { let n = 0; for (const p of st.points) if (inPoly(p, poly)) n++; return n / st.points.length >= 0.6; }).map(s => s.id));
+  let px0 = Infinity, py0 = Infinity, px1 = -Infinity, py1 = -Infinity; for (const q of poly) { if (q[0] < px0) px0 = q[0]; if (q[0] > px1) px1 = q[0]; if (q[1] < py0) py0 = q[1]; if (q[1] > py1) py1 = q[1]; }
+  const outside = st => { const b = st.bb || (st.bb = bbox(st.points)); return b[2] < px0 || b[0] > px1 || b[3] < py0 || b[1] > py1; };   // v21fv: a stroke wholly outside the loop's box can't be 60% inside it
+  const ids = new Set(pg.strokes.filter(st => { if (!st.points.length || outside(st)) return false; let n = 0; for (const p of st.points) if (inPoly(p, poly)) n++; return n / st.points.length >= 0.6; }).map(s => s.id));
   const G = { strokes: [], tasks: [], texts: [], images: [], sections: [] };
   for (const t of pg.tasks) {            // a selection that touches an anchored task carries the task (and its reminder)
     if (t.kind === 'ink') { if (t.strokeIds.some(id => ids.has(id))) { G.tasks.push(t.id); t.strokeIds.forEach(id => ids.add(id)); } }

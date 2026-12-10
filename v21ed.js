@@ -79,18 +79,23 @@
      An existing quote is widened only when none of its handwriting sits where a column divider would move, so old ink is never split. */
   const CW_OLD = [.44, .22, .12, .22], CW_WIDE = [.36, .32, .12, .20];
   const colsOf = q => COLS.map(([k, l], i) => [k, l, (q && Array.isArray(q.cw) && q.cw.length === 4 ? q.cw : CW_OLD)[i]]);
-  const nH = q => NOTES + NOTE_LH * Math.max(0, q.nlines || 0);   // v21eg: ＋ note line adds NOTE_LH to the Notes box
-  const qH = q => BAND + PARTY + 8 + THEAD + LINE * q.lines + ADD + nH(q) + PAD;
+  /* v21fv: larger writing fields for quotes made from v21fv on (q.g = 2): taller product lines, note lines and Distributor/Customer boxes,
+     and a taller "＋ line" row so the buttons sit further from the writing. Older quotes keep g1 so their ink stays in its boxes. */
+  const QG1 = { LINE, NOTE_LH, PARTY, ADD, NOTES }, QG2 = { LINE: 64, NOTE_LH: 48, PARTY: 84, ADD: 44, NOTES: 124 };
+  const GQ = q => (q && q.g === 2 ? QG2 : QG1);
+  const nH = q => GQ(q).NOTES + GQ(q).NOTE_LH * Math.max(0, q.nlines || 0);   // v21eg: ＋ note line adds NOTE_LH to the Notes box
+  const qH = q => BAND + GQ(q).PARTY + 8 + THEAD + GQ(q).LINE * q.lines + GQ(q).ADD + nH(q) + PAD;
+  const maxL = q => Math.floor((LIMIT - TOP - qH(Object.assign({}, q, { lines: 0 }))) / GQ(q).LINE);
   const MAXL = Math.floor((LIMIT - TOP - qH({ lines: 0 })) / LINE);
   /** Every box of one quote block, in page units. */
   function qLayout(q) {
-    const y = q.y, x = X + 12, w = BW - 24, half = (w - 12) / 2;
-    const party = [{ key: 'distributor', label: 'Distributor', x, y: y + BAND, w: half, h: PARTY }, { key: 'customer', label: 'Customer', x: x + half + 12, y: y + BAND, w: half, h: PARTY }];
-    const ty = y + BAND + PARTY + 8, rows = [];
+    const y = q.y, x = X + 12, w = BW - 24, half = (w - 12) / 2, M = GQ(q), LINE = M.LINE;
+    const party = [{ key: 'distributor', label: 'Distributor', x, y: y + BAND, w: half, h: M.PARTY }, { key: 'customer', label: 'Customer', x: x + half + 12, y: y + BAND, w: half, h: M.PARTY }];
+    const ty = y + BAND + M.PARTY + 8, rows = [];
     for (let r = 0; r < q.lines; r++) { let cx = x; rows.push(colsOf(q).map(([k, l, f]) => { const c = { key: k, label: l, row: r, x: cx, y: ty + THEAD + r * LINE, w: w * f, h: LINE }; cx += w * f; return c; })); }
     const rowsBottom = ty + THEAD + q.lines * LINE;
-    return { x: X, y, w: BW, h: qH(q), party, table: { x, y: ty, w, h: THEAD + q.lines * LINE }, rows, rowsBottom, add: { x, y: rowsBottom, h: ADD },
-      notes: { key: 'notes', label: 'Notes', x, y: rowsBottom + ADD, w, h: nH(q) } };
+    return { x: X, y, w: BW, h: qH(q), M, party, table: { x, y: ty, w, h: THEAD + q.lines * LINE }, rows, rowsBottom, add: { x, y: rowsBottom, h: M.ADD },
+      notes: { key: 'notes', label: 'Notes', x, y: rowsBottom + M.ADD, w, h: nH(q) } };
   }
   const rr = (ctx, x, y, w, h, r) => { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); };
   function pal() {
@@ -116,7 +121,7 @@
         rr(ctx, f.x, f.y, f.w, f.h, 8); ctx.fillStyle = c.box; ctx.fill(); ctx.strokeStyle = c.edge; ctx.lineWidth = 1; ctx.stroke();
         lab(ctx, c, f.label, f.x + 12, f.y + 20);
         ctx.strokeStyle = c.rule; ctx.lineWidth = 1.2; ctx.beginPath();
-        if (f.key === 'notes') for (let k = 1; k <= 2 + Math.max(0, q.nlines || 0); k++) { const yy = f.y + 22 + k * NOTE_LH - 4; ctx.moveTo(f.x + 12, yy); ctx.lineTo(f.x + f.w - 12, yy); }
+        if (f.key === 'notes') for (let k = 1; k <= 2 + Math.max(0, q.nlines || 0); k++) { const yy = f.y + 22 + k * L.M.NOTE_LH - 4; ctx.moveTo(f.x + 12, yy); ctx.lineTo(f.x + f.w - 12, yy); }
         else { ctx.moveTo(f.x + 12, f.y + f.h - 16); ctx.lineTo(f.x + f.w - 12, f.y + f.h - 16); }
         ctx.stroke();
       }
@@ -125,7 +130,7 @@
       ctx.strokeStyle = c.edge; ctx.beginPath(); ctx.moveTo(T.x, T.y + THEAD); ctx.lineTo(T.x + T.w, T.y + THEAD); ctx.stroke();
       let cx = T.x; colsOf(q).forEach(([, l, f], k) => { lab(ctx, c, l, cx + 12, T.y + 17); cx += T.w * f; if (k < COLS.length - 1) { ctx.strokeStyle = c.rule; ctx.beginPath(); ctx.moveTo(cx, T.y + 4); ctx.lineTo(cx, T.y + T.h - 4); ctx.stroke(); } });
       ctx.strokeStyle = c.rule; ctx.lineWidth = 1; ctx.beginPath();
-      for (let r = 1; r < q.lines; r++) { const yy = T.y + THEAD + r * LINE; ctx.moveTo(T.x + 8, yy); ctx.lineTo(T.x + T.w - 8, yy); }
+      for (let r = 1; r < q.lines; r++) { const yy = T.y + THEAD + r * L.M.LINE; ctx.moveTo(T.x + 8, yy); ctx.lineTo(T.x + T.w - 8, yy); }
       ctx.stroke();
     });
     ctx.restore();
@@ -165,7 +170,7 @@
   }
   const lastBottom = pg => { const Q = pg.qsheet.quotes; return Q.length ? Q[Q.length - 1].y + qH(Q[Q.length - 1]) : TOP - GAP; };
   const isBlank = pg => !pg.qsheet && !pg.bg && !(pg.strokes || []).length && !(pg.texts || []).length && !(pg.tasks || []).length && !(pg.images || []).length && !(pg.sections || []).length && !(pg.quoteForms || []).length;
-  const newQ = y => ({ id: uid('q'), y, lines: DEF_LINES, cw: CW_WIDE.slice() });
+  const newQ = y => ({ id: uid('q'), y, lines: DEF_LINES, cw: CW_WIDE.slice(), g: 2 });   // v21fv: larger fields
   function sheetPage(n, likePi) {
     const p = newPage(); p.paper = 'blank'; p.qsheet = { v: 2, quotes: [] };
     let y = TOP; for (let i = 0; i < DEF_QUOTES; i++) { p.qsheet.quotes.push(newQ(y)); y += qH(p.qsheet.quotes[i]) + GAP; }
@@ -221,7 +226,8 @@
   function addLine(pi, id) {
     const n = guard(); if (!n) return false; const pg = n.pages[pi], qi = findQ(pg, id); if (qi < 0) return false;
     const q = pg.qsheet.quotes[qi];
-    if (q.lines >= MAXL) { toast('This quote already fills a page — add another quote to continue'); return false; }
+    const LINE = GQ(q).LINE;
+    if (q.lines >= maxL(q)) { toast('This quote already fills a page — add another quote to continue'); return false; }
     pushHistory();
     const y0 = qLayout(q).rowsBottom; q.lines++;
     pg.qsheet.quotes.slice(qi + 1).forEach(o => { o.y += LINE; }); shiftBelow(pg, y0, LINE);
@@ -233,7 +239,7 @@
   function removeLine(pi, id, r, force) {
     const n = guard(); if (!n) return false; const pg = n.pages[pi], qi = findQ(pg, id); if (qi < 0) return false;
     const q = pg.qsheet.quotes[qi]; if (q.lines <= 1) { toast('A quote keeps at least one line'); return false; }
-    const L = qLayout(q), row = { x: L.table.x, y: L.rows[r][0].y, w: L.table.w, h: LINE }, G = inkIn(pg, row);
+    const L = qLayout(q), LINE = L.M.LINE, row = { x: L.table.x, y: L.rows[r][0].y, w: L.table.w, h: LINE }, G = inkIn(pg, row);
     if ((G.strokes.length || G.texts.length) && !force) {
       actionSheet('This line has handwriting', [{ label: '🗑 Remove the line and its handwriting', danger: true, fn: () => removeLine(pi, id, r, true) }]);
       return false;
@@ -247,7 +253,7 @@
   /* v21eg: ＋ / － note lines in the Notes box (same pattern as product lines: quotes + ink below shift, overflow to next sheet) */
   function addNoteLine(pi, id) {
     const n = guard(); if (!n) return false; const pg = n.pages[pi], qi = findQ(pg, id); if (qi < 0) return false;
-    const q = pg.qsheet.quotes[qi], y0 = qLayout(q).notes.y + qLayout(q).notes.h;
+    const q = pg.qsheet.quotes[qi], y0 = qLayout(q).notes.y + qLayout(q).notes.h, NOTE_LH = GQ(q).NOTE_LH;
     if (q.y + qH(q) + NOTE_LH > LIMIT && qi === 0) { toast('This quote already fills a page — add another quote to continue'); return false; }
     pushHistory();
     q.nlines = (q.nlines || 0) + 1;
@@ -259,7 +265,7 @@
   function removeNoteLine(pi, id, force) {
     const n = guard(); if (!n) return false; const pg = n.pages[pi], qi = findQ(pg, id); if (qi < 0) return false;
     const q = pg.qsheet.quotes[qi]; if (!(q.nlines > 0)) { toast('Notes keep their first two lines'); return false; }
-    const N = qLayout(q).notes, row = { x: N.x, y: N.y + N.h - NOTE_LH, w: N.w, h: NOTE_LH }, G = inkIn(pg, row);
+    const NOTE_LH = GQ(q).NOTE_LH, N = qLayout(q).notes, row = { x: N.x, y: N.y + N.h - NOTE_LH, w: N.w, h: NOTE_LH }, G = inkIn(pg, row);
     if ((G.strokes.length || G.texts.length) && !force) {
       actionSheet('The last note line has handwriting', [{ label: '🗑 Remove the line and its handwriting', danger: true, fn: () => removeNoteLine(pi, id, true) }]);
       return false;
@@ -306,7 +312,7 @@
       el('qs-delq', L.x + L.w - 12, L.y + 4, '🗑', { 'data-q': q.id, title: 'Delete this quote', 'aria-label': `Delete quote ${i + 1}` });
       el('qs-addnote', L.notes.x + 86, L.notes.y + 5, '＋ line', { 'data-q': q.id, title: 'Add another note line', 'aria-label': `Add a note line to quote ${i + 1}` });
       if (q.nlines > 0) el('qs-delnote', L.notes.x + 156, L.notes.y + 5, '－', { 'data-q': q.id, title: 'Remove the last note line', 'aria-label': `Remove a note line from quote ${i + 1}` });
-      if (q.lines > 1) L.rows.forEach((row, r) => el('qs-delrow', L.x - 5, row[0].y + LINE / 2, '－', { 'data-q': q.id, 'data-row': r, title: 'Remove this line', 'aria-label': `Remove line ${r + 1} of quote ${i + 1}` }));
+      if (q.lines > 1) L.rows.forEach((row, r) => el('qs-delrow', L.x - 5, row[0].y + L.M.LINE / 2, '－', { 'data-q': q.id, 'data-row': r, title: 'Remove this line', 'aria-label': `Remove line ${r + 1} of quote ${i + 1}` }));
     });
     const lb = lastBottom(pg), room = lb + GAP + 44 <= PAGE_H - 8;
     el('qs-addq' + (room ? '' : ' top'), room ? X + BW / 2 : X + BW, room ? lb + GAP : 30, '＋ Quote', { title: 'Add another quote below', 'aria-label': 'Add another quote' });
@@ -337,5 +343,5 @@
 
   if (curNote()) { try { buildPages(); } catch (_) {} }
   try { renderSidebar(); } catch (_) {}
-  window.V21ed = { version: 'v21ed', insertSheet, addLine, removeLine, addNoteLine, removeNoteLine, NOTE_LH, addQuote, deleteQuote, qLayout, qH, MAXL, TOP, GAP, LIMIT, LINE, CW_OLD, CW_WIDE, widenSize };
+  window.V21ed = { version: 'v21ed', insertSheet, addLine, removeLine, addNoteLine, removeNoteLine, NOTE_LH, addQuote, deleteQuote, qLayout, qH, MAXL, maxL, GQ, QG1, QG2, TOP, GAP, LIMIT, LINE, CW_OLD, CW_WIDE, widenSize };
 })();
