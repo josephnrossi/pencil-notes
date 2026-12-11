@@ -1,0 +1,11 @@
+/* v21fx — calculators */
+.page .overlay .fh-page-calc,
+.page .overlay .fh-page-calc * { pointer-events: auto; }          /* the page overlay lets taps through; the Calculator block must catch them */
+.fh-calc-keys, .fh-calc-keys button, .fh-calc button { touch-action: manipulation; }
+.fh-calc-keys button { -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+.fh-calc-keys button.fx-press { filter: brightness(1.55); transform: scale(.96); }
+.fh-calc-keys button.eq.fx-press, .fh-calc-keys button.op.fx-press { filter: brightness(1.35); }
+/* the resize grip: a small corner that no longer covers the "=" key */
+/* the grip acts only through a 22px triangle in the very corner; the rest of it lets taps reach the key below */
+.fh-calc-resize { width: 22px; height: 22px; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+.fh-calc-resize::before { right: 5px; bottom: 5px; width: 10px; height: 10px; }

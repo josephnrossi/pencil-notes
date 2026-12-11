@@ -37,6 +37,7 @@
   function ctrlOf(t) {
     if (!t || !t.closest) return null;
     const c = t.closest(CTRL); if (!c) return null;
+    if (c.closest('.fh-calc')) return null;                       // v21fx: calculator keys are a keypad — finger and Pencil both press them
     if (c.closest('#pages .page')) return c;                        // anything on a note page
     if (c.closest('#ibHost .fm-sel-bar')) return c;                 // Idea Board buttons that pop up next to the writing
     return null;
