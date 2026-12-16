@@ -1,0 +1,16 @@
+/* v21fy — Idea Board: cached picture used while fingers pan / zoom / drag, bigger sticky resize handle */
+.fm-stage canvas.fy-nav {
+  position: absolute; display: block; pointer-events: none; z-index: 3;
+  will-change: transform;
+}
+.fm-stage canvas.fy-nav[hidden] { display: none; }
+/* ready copy kept rendered behind the board canvas so the first pan frame does not pay for uploading it */
+.fm-stage canvas.fm-base { z-index: 1; }
+.fm-stage canvas.fm-live { z-index: 4; }
+.fm-stage canvas.fy-nav { z-index: 3; }
+.fm-stage canvas.fy-nav.fy-warm { display: block; z-index: 0; }
+/* corner resize handle: 36 → 48px touch area, bigger knob */
+#ibHost .fm-resize { width: 48px; height: 48px; }
+#ibHost .fm-resize::before { left: 11px; top: 11px; width: 26px; height: 26px; border-width: 3px; }
+/* while the Pencil writes or erases, the ready pan copy is not rendered (keeps ink frames cheap); it returns shortly after */
+.fm-stage.fy-inking canvas.fy-nav.fy-warm { display: none; }

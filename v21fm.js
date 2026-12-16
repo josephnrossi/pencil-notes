@@ -35,6 +35,9 @@
     sel: null, lasso: null, overflow: false,
     stroke: false, resizePending: false
   };
+  const BMP_CAP = 16e6, BMP_SIDE = 8192;
+  // v21fy navigation cache: while fingers pan / zoom, a picture of the board (with a margin) is slid and scaled on the GPU.
+  const NAV = { on: false, pad: 0, cv: null, view: null, sw: 0, sh: 0, raf: 0, dirty: true, sharpT: 0, sharpRaf: 0 };
   const caches = { notes: new Map(), tiles: new Map(), dirtyTiles: new Set(), dirtyNotes: new Set() };
   let saveTimer = 0, savePending = null, mounted = false, sceneRaf = 0, liveDirty = false;
   const undo = { stack: [], redo: [], locked: false };
@@ -294,6 +297,7 @@
     undo.locked = true;
     const cmd = undo.stack.pop();
     applyCmd(cmd, 'undo');
+    if (window.V21fy && V21fy.afterUndoRedo) { try { V21fy.afterUndoRedo(cmd, 'undo'); } catch (_) {} }   // v21fy: a sticky that grew goes back with its content
     undo.redo.push(cmd);
     undo.locked = false;
     syncUndoBtns();
@@ -303,6 +307,7 @@
     undo.locked = true;
     const cmd = undo.redo.pop();
     applyCmd(cmd, 'redo');
+    if (window.V21fy && V21fy.afterUndoRedo) { try { V21fy.afterUndoRedo(cmd, 'redo'); } catch (_) {} }
     undo.stack.push(cmd);
     undo.locked = false;
     syncUndoBtns();
@@ -330,8 +335,8 @@
   }
   function viewBox() {
     const st = stageEl(); if (!st) return { x: 0, y: 0, w: 1, h: 1 };
-    const v = ST.view;
-    return { x: v.x, y: v.y, w: st.clientWidth / v.s, h: st.clientHeight / v.s };
+    const v = ST.view, pd = NAV.pad / v.s;   // v21fy: the navigation cache paints a margin around the screen
+    return { x: v.x - pd, y: v.y - pd, w: (st.clientWidth + 2 * NAV.pad) / v.s, h: (st.clientHeight + 2 * NAV.pad) / v.s };
   }
   function vis(x, y, w, h, pad) {
     const b = viewBox(), p = pad || 24;
@@ -435,10 +440,14 @@
       rec = { canvas: document.createElement('canvas'), w, h, dpr };
       caches.notes.set(n.id, rec);
     }
-    const cv = rec.canvas, pw = Math.max(1, Math.round(w * dpr)), ph = Math.max(1, Math.round(h * dpr));
+    const cv = rec.canvas;
+    // v21fy: stickies can be any size; keep each sticky picture within ~16 MP (softer only when a sticky is huge)
+    const k = Math.min(dpr, Math.sqrt(BMP_CAP / (w * h)), BMP_SIDE / w, BMP_SIDE / h);
+    rec.k = k;
+    const pw = Math.max(1, Math.round(w * k)), ph = Math.max(1, Math.round(h * k));
     if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; }
     const ctx = cv.getContext('2d');
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.setTransform(k, 0, 0, k, 0, 0);
     ctx.clearRect(0, 0, w, h);
     rec.y0 = drawNoteBody(ctx, n, w, h, true);
     return rec;
@@ -472,7 +481,10 @@
     ctx.fillStyle = c.edge; ctx.globalAlpha = .45; ctx.fill(); ctx.globalAlpha = 1;
     if (n.title) {
       ctx.fillStyle = c.ink; ctx.font = '700 14px -apple-system, system-ui, sans-serif';
-      ctx.fillText(n.title.slice(0, 28), 10, 20);
+      if (n.fyFit) {   // v21fy: a grown sticky shows its whole title
+        ctx.save(); ctx.beginPath(); ctx.rect(0, 0, w - 20, 26); ctx.clip();
+        ctx.fillText(n.title, 10, 20); ctx.restore();
+      } else ctx.fillText(n.title.slice(0, 28), 10, 20);
     }
     const y0 = n.title || (n.titleInk && n.titleInk.length) ? 28 : 8;
     if (n.titleInk && n.titleInk.length) n.titleInk.forEach(s => drawStroke(ctx, s, 0, 4));
@@ -545,22 +557,30 @@
     if (sceneRaf) return;
     sceneRaf = requestAnimationFrame(() => { sceneRaf = 0; paintScene(); paintMap(); });
   }
-  function paintScene() {
-    const cv = baseCv(), st = stageEl(); if (!cv || !st || !mounted) return;
-    const w = st.clientWidth, h = st.clientHeight;
-    if (!strokeActive()) ensureCanvasSize(cv, w, h);
-    const live = liveCv(); if (live && !strokeActive()) ensureCanvasSize(live, w, h);
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
+  function paintScene(target) {
+    const cv = target || baseCv(), st = stageEl(); if (!cv || !st || !mounted) return;
+    if (!target && !NAV.on && !strokeActive()) { NAV.warmView = null; warmSchedule(); }   // content or view may have changed
+    const pd = target ? NAV.pad : 0;
+    const w = st.clientWidth + 2 * pd, h = st.clientHeight + 2 * pd;
+    if (!target) {
+      if (!strokeActive()) ensureCanvasSize(cv, w, h);
+      const live = liveCv(); if (live && !strokeActive()) ensureCanvasSize(live, w, h);
+    }
+    const dpr = (target && NAV.cv && target === NAV.cv && NAV.dprUsed) ? NAV.dprUsed : Math.min(2, window.devicePixelRatio || 1);   // v21fy: the moving copy can be a lower-resolution picture
     const ctx = cv.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
+    if (target) {   // v21fy: the moving copy is opaque (same paper colour), so the board canvas underneath can stay as it is
+      ctx.fillStyle = getComputedStyle(st).backgroundColor || '#f6f3ec'; ctx.fillRect(0, 0, w, h);
+    }
     const v = ST.view;
     ctx.save();
-    ctx.translate(-v.x * v.s, -v.y * v.s);
+    ctx.translate(pd - v.x * v.s, pd - v.y * v.s);
     ctx.scale(v.s, v.s);
     const fm = model();
     // frames under notes
     for (const f of fm.frames) {
+      if (NAV.skipFrame && NAV.skipFrame === f.id) continue;
       if (!vis(f.x, f.y, f.w, f.h, 40)) continue;
       ctx.save();
       roundRect(ctx, f.x, f.y, f.w, f.h, 14);
@@ -592,6 +612,7 @@
     }
     // notes (cached bitmaps)
     for (const n of fm.notes) {
+      if (NAV.skip && NAV.skip.has(n.id)) continue;            // v21fy: dragged stickies are drawn on the live layer
       if (!vis(n.x, n.y, n.w, n.h, 8)) continue;
       if (caches.dirtyNotes.has(n.id) || !caches.notes.has(n.id)) { paintNoteBmp(n); caches.dirtyNotes.delete(n.id); }
       const rec = caches.notes.get(n.id);
@@ -603,11 +624,13 @@
     }
     // arrows on top
     for (const a of fm.arrows) {
+      if (NAV.skip && (NAV.skip.has(a.from) || NAV.skip.has(a.to))) continue;
       const pts = arrowPts(a); if (!pts) continue;
-      drawArrow(ctx, pts[0], pts[1], pts[2], pts[3], a.color || '#4f46e5', 2.2 / v.s);
+      drawArrow(ctx, pts[0], pts[1], pts[2], pts[3], a.color || '#4f46e5', 2.2 / v.s, v.s);
     }
     ctx.restore();
-    if (!strokeActive()) placeSelChrome();
+    if (target && NAV.skip) dragDrawMoving(ctx, pd);
+    if (!target && !strokeActive()) placeSelChrome();
   }
   /* v21fn: selection bar (Open · Delete) and a corner resize handle for the selected note */
   function placeSelChrome() {
@@ -664,7 +687,7 @@
   }
   function resizeNote(n, w, h) {
     const minW = isMedia(n) ? 120 : 140, minH = isMedia(n) ? 90 : 110;
-    n.w = Math.round(clamp(w, minW, 1600)); n.h = Math.round(clamp(h, minH, 1600));
+    n.w = Math.round(Math.max(minW, w)); n.h = Math.round(Math.max(minH, h));   // v21fy: no maximum size
     invalidateNote(n.id);
   }
   function frameOf(n) {
@@ -685,17 +708,23 @@
     }
     return changed;
   }
-  function drawArrow(ctx, x1, y1, x2, y2, color, lw) {
+  // v21fy: every arrow (old boards too) ends in a clear arrowhead: 22 board px long, and never smaller than 15 screen px.
+  function arrowHeadLen(len, s) {
+    const px = Math.max(22 * (s || 1), 15);
+    return Math.min(px / (s || 1), Math.max(6, len * 0.6));
+  }
+  function drawArrow(ctx, x1, y1, x2, y2, color, lw, s) {
     const ang = Math.atan2(y2 - y1, x2 - x1), len = Math.hypot(x2 - x1, y2 - y1);
     if (len < 4) return;
-    const head = 12;
+    const head = arrowHeadLen(len, s || ((lw && lw < 1) || lw > 1 ? 2.2 / lw : 1)), a = 0.46;
+    const bx = x2 - Math.cos(ang) * head * Math.cos(a), by = y2 - Math.sin(ang) * head * Math.cos(a);
     ctx.save();
-    ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw || 2; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - Math.cos(ang) * 8, y2 - Math.sin(ang) * 8); ctx.stroke();
+    ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = Math.max(lw || 2, (s ? 2.6 / s : 0)); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(bx, by); ctx.stroke();
     ctx.beginPath();
     ctx.moveTo(x2, y2);
-    ctx.lineTo(x2 - Math.cos(ang - 0.4) * head, y2 - Math.sin(ang - 0.4) * head);
-    ctx.lineTo(x2 - Math.cos(ang + 0.4) * head, y2 - Math.sin(ang + 0.4) * head);
+    ctx.lineTo(x2 - Math.cos(ang - a) * head, y2 - Math.sin(ang - a) * head);
+    ctx.lineTo(x2 - Math.cos(ang + a) * head, y2 - Math.sin(ang + a) * head);
     ctx.closePath(); ctx.fill();
     ctx.restore();
   }
@@ -893,13 +922,217 @@
     return false;
   }
 
+  /* ---------- v21fy: smooth pan / zoom ----------
+     Before v21fy the board could only be moved with two fingers, and every sticky drag / resize repainted the whole
+     screen on each move. Now one finger pans, and while fingers pan, zoom, drag or resize, the board is shown by sliding /
+     scaling a cached picture (one GPU blit per frame). The sharp picture is painted once the fingers rest. */
+  const PALM_PX = 40;          // a touch this wide is a palm, not a finger
+  const isPalm = e => e.pointerType === 'touch' && Math.max(e.width || 0, e.height || 0) >= PALM_PX;
+  const fingers = () => [...ST.ptrs.values()].filter(p => !p.palm);
+  function dragIds() {
+    const g = ST.g; if (!g) return null;
+    if (g.typ === 'moveNote' && g.note) return new Set([g.note.id]);
+    if (g.typ === 'resize' && g.note) return new Set([g.note.id]);
+    if (g.typ === 'moveFrame' && g.frame) return new Set([...(g.frame.members || [])]);
+    return null;
+  }
+  // dragged stickies + their arrows (+ the dragged Pros / Cons frame), in world transform of the cache canvas
+  function dragDrawMoving(ctx, pd) {
+    const g = ST.g, fm = model(), v = ST.view, ids = NAV.skip;
+    ctx.save();
+    ctx.translate(pd - v.x * v.s, pd - v.y * v.s);
+    ctx.scale(v.s, v.s);
+    if (g && g.typ === 'moveFrame' && g.frame) {
+      const f = g.frame;
+      ctx.save(); roundRect(ctx, f.x, f.y, f.w, f.h, 14);
+      ctx.fillStyle = 'rgba(79,70,229,.04)'; ctx.fill();
+      ctx.setLineDash([8, 6]); ctx.strokeStyle = 'rgba(79,70,229,.7)'; ctx.lineWidth = 1.6 / v.s; ctx.stroke(); ctx.restore();
+    }
+    for (const n of fm.notes) {
+      if (!ids.has(n.id)) continue;
+      if (caches.dirtyNotes.has(n.id) || !caches.notes.has(n.id)) { paintNoteBmp(n); caches.dirtyNotes.delete(n.id); }
+      const rec = caches.notes.get(n.id);
+      if (rec) ctx.drawImage(rec.canvas, n.x, n.y, n.w, n.h);
+      if (ST.sel && ST.sel.id === n.id && ST.sel.kind === 'note') { ctx.strokeStyle = '#4f46e5'; ctx.lineWidth = 2 / v.s; roundRect(ctx, n.x - 3, n.y - 3, n.w + 6, n.h + 6, 10); ctx.stroke(); }
+    }
+    for (const a of fm.arrows) {
+      if (!(ids.has(a.from) || ids.has(a.to))) continue;
+      const pts = arrowPts(a); if (!pts) continue;
+      drawArrow(ctx, pts[0], pts[1], pts[2], pts[3], a.color || '#4f46e5', 2.2 / v.s, v.s);
+    }
+    ctx.restore();
+  }
+  // during a drag / resize: repaint only the moving stickies on the live layer (the cached board underneath is untouched)
+  function dragPaintLive() {
+    const live = liveCv(), st = stageEl(); if (!live || !st || !NAV.skip) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (live.width !== Math.round(st.clientWidth * dpr) || live.height !== Math.round(st.clientHeight * dpr)) { live.width = Math.round(st.clientWidth * dpr); live.height = Math.round(st.clientHeight * dpr); }
+    const ctx = live.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, st.clientWidth, st.clientHeight);
+    dragDrawMoving(ctx, 0);
+  }
+  NAV.skip = null; NAV.drag = false;
+  function dragBegin() {
+    const ids = dragIds(); if (!ids) return false;
+    navCancelSharp();
+    NAV.on = true; NAV.drag = true; NAV.skip = ids;
+    NAV.skipFrame = ST.g && ST.g.typ === 'moveFrame' && ST.g.frame ? ST.g.frame.id : null;
+    navPaintCache();
+    NAV.skip = null;
+    const st = stageEl(), base = baseCv(), live = liveCv();
+    NAV.cv.hidden = false; NAV.cv.style.transform = '';
+    if (live) live.style.visibility = '';
+    st.classList.add('fy-moving');
+    const hs = host(); if (hs) hs.querySelectorAll('.fm-sel-bar').forEach(x => { x.hidden = true; });
+    dragPaintLive();
+    return true;
+  }
+  function dragSchedule() {
+    if (NAV.raf) return;
+    NAV.raf = requestAnimationFrame(() => { NAV.raf = 0; if (NAV.drag) dragPaintLive(); else navApply(); });
+  }
+  function dragEnd() {
+    if (!NAV.drag) return;
+    NAV.drag = false; NAV.skip = null; NAV.skipFrame = null; NAV.warmImg = null; NAV.warmView = null;
+    if (NAV.raf) { cancelAnimationFrame(NAV.raf); NAV.raf = 0; }
+    clearLive();
+    navEnd(0);
+  }
+  // v21fy: keep a ready copy of the board picture (screen + margin) so a pan / pinch starts without a repaint hitch.
+  NAV.warmT = 0; NAV.warmIdle = 0; NAV.warmImg = null; NAV.warmView = null; NAV.warmSize = null; NAV.warmCv = null;
+  const sameView = (a, b) => a && b && Math.abs(a.x - b.x) < 0.01 && Math.abs(a.y - b.y) < 0.01 && Math.abs(a.s - b.s) < 1e-6;
+  function warmReady() {
+    const st = stageEl(); if (!st) return false;
+    return !!(NAV.warmView && sameView(NAV.warmView, ST.view) && NAV.warmSize && NAV.warmSize[0] === st.clientWidth && NAV.warmSize[1] === st.clientHeight);
+  }
+  function warmCancel() { if (NAV.warmT) { clearTimeout(NAV.warmT); NAV.warmT = 0; } if (NAV.warmIdle) { (window.cancelIdleCallback || clearTimeout)(NAV.warmIdle); NAV.warmIdle = 0; } }
+  function warmSchedule(delay) {
+    warmCancel();
+    NAV.warmT = setTimeout(() => {
+      NAV.warmT = 0;
+      const run = () => { NAV.warmIdle = 0; try { warmBuild(); } catch (err) { console.warn('v21fy warm', err); } };
+      NAV.warmIdle = window.requestIdleCallback ? requestIdleCallback(run, { timeout: 400 }) : setTimeout(run, 0);
+    }, delay == null ? 220 : delay);
+  }
+  function warmBuild() {
+    if (!mounted || NAV.on || strokeActive() || warmReady()) return;
+    const st = stageEl(); if (!st || !st.clientWidth) return;
+    const cv = navCanvas();
+    navPaintCache();                       // paints the cache canvas for the current view
+    cv.classList.add('fy-warm');
+    NAV.warmCv = cv; NAV.warmView = { x: ST.view.x, y: ST.view.y, s: ST.view.s }; NAV.warmSize = [st.clientWidth, st.clientHeight];
+    NAV.warmImg = null;
+    // (no PNG snapshot: encoding the big copy cost CPU for nothing)
+  }
+  function inkLayer(on) {
+    const st = stageEl(); if (!st) return;
+    if (NAV.inkT) { clearTimeout(NAV.inkT); NAV.inkT = 0; }
+    if (on) st.classList.add('fy-inking');
+    else NAV.inkT = setTimeout(() => { NAV.inkT = 0; if (!strokeActive()) st.classList.remove('fy-inking'); }, 400);
+  }
+  function navCanvas() {
+    if (!NAV.cv) { NAV.cv = document.createElement('canvas'); NAV.cv.className = 'fy-nav'; NAV.cv.setAttribute('aria-hidden', 'true'); }
+    const st = stageEl();
+    if (st && NAV.cv.parentNode !== st) st.appendChild(NAV.cv);
+    return NAV.cv;
+  }
+  function navPaintCache() {
+    const st = stageEl(); if (!st) return;
+    const cv = navCanvas(), sw = st.clientWidth, sh = st.clientHeight;
+    NAV.pad = Math.round(Math.min(sw, sh) * 0.5);
+    const dpr = NAV.dprUsed = NAV.dpr || Math.min(1, window.devicePixelRatio || 1), w = sw + 2 * NAV.pad, h = sh + 2 * NAV.pad;
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+    cv.style.width = w + 'px'; cv.style.height = h + 'px';
+    cv.style.left = -NAV.pad + 'px'; cv.style.top = -NAV.pad + 'px';
+    cv.style.transformOrigin = NAV.pad + 'px ' + NAV.pad + 'px';
+    paintScene(cv);
+    NAV.view = { x: ST.view.x, y: ST.view.y, s: ST.view.s }; NAV.sw = sw; NAV.sh = sh; NAV.dirty = false;
+  }
+  function navBegin() {
+    if (NAV.on) return;
+    const st = stageEl(), base = baseCv(), live = liveCv(); if (!st || !base) return;
+    navCancelSharp();
+    NAV.on = true;
+    warmCancel();
+    if (warmReady() && NAV.cv) {
+      NAV.view = { x: ST.view.x, y: ST.view.y, s: ST.view.s }; NAV.dirty = false;
+    } else navPaintCache();
+    NAV.cv.hidden = false; NAV.cv.classList.remove('fy-warm');
+    if (live) live.style.visibility = 'hidden';
+    st.classList.add('fy-moving');
+    navApply();
+  }
+  function navTransform() {
+    const c = NAV.view, v = ST.view, pd = NAV.pad;
+    const k = v.s / c.s;
+    // screen position of cache point: pd + k * (pd + (w - c.x) * c.s) + tx  ==  pd + (w - v.x) * v.s
+    // v21fy: the cache sits at (-pd, -pd) with its transform origin at (pd, pd), i.e. the stage origin, so the
+    // translation is simply the pan in screen px (the old pd*(k-1) term shifted the board while pinching)
+    const tx = (c.x - v.x) * v.s;
+    const ty = (c.y - v.y) * v.s;
+    return { k, tx, ty };
+  }
+  function navCovered() {
+    const { k, tx, ty } = navTransform(), pd = NAV.pad, sw = NAV.sw, sh = NAV.sh;
+    // cache covers stage coords [-pd, sw+pd] x [-pd, sh+pd] mapped by k*(u) + t (origin = stage origin)
+    const l = k * (-pd) + tx, t = k * (-pd) + ty, r = k * (sw + pd) + tx, b = k * (sh + pd) + ty;
+    return l <= 0.5 && t <= 0.5 && r >= sw - 0.5 && b >= sh - 0.5;
+  }
+  function navApply() {
+    if (!NAV.on) return;
+    const st = stageEl(); if (!st) return;
+    if (NAV.sw !== st.clientWidth || NAV.sh !== st.clientHeight) navPaintCache();
+    if (NAV.dirty || !navCovered()) navPaintCache();
+    const { k, tx, ty } = navTransform();
+    NAV.cv.style.transform = 'translate(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px) scale(' + k.toFixed(5) + ')';
+    const c = NAV.view, v = ST.view;
+  }
+  function navSchedule() {
+    if (NAV.drag) return dragSchedule();
+    if (NAV.raf) return;
+    NAV.raf = requestAnimationFrame(() => { NAV.raf = 0; navApply(); });
+  }
+  function navCancelSharp() { if (NAV.sharpT) { clearTimeout(NAV.sharpT); NAV.sharpT = 0; } if (NAV.sharpRaf) { cancelAnimationFrame(NAV.sharpRaf); NAV.sharpRaf = 0; } }
+  function navEnd(delay) {
+    if (!NAV.on) return;
+    navCancelSharp();
+    const fin = () => {
+      NAV.sharpT = 0; NAV.sharpRaf = 0;
+      if (!NAV.on) return;
+      if (ST.g && /^(pan|pinch|moveNote|moveFrame|resize)$/.test(ST.g.typ)) return;   // fingers are moving again
+      NAV.on = false;
+      paintScene();
+      const base = baseCv(), live = liveCv(), st = stageEl();
+      if (NAV.raf) { cancelAnimationFrame(NAV.raf); NAV.raf = 0; }
+      if (live) live.style.visibility = '';
+      if (NAV.cv) { NAV.cv.style.transform = ''; NAV.cv.classList.add('fy-warm'); }   // keep it rendered behind the board for the next pan
+      if (st) st.classList.remove('fy-moving');
+      placeSelChrome(); paintMap();
+    };
+    if (delay) NAV.sharpT = setTimeout(() => { NAV.sharpT = 0; NAV.sharpRaf = requestAnimationFrame(fin); }, delay);
+    else fin();
+  }
+  function navTouch() { if (NAV.on) navSchedule(); }
+
   /* ---------- pointer ---------- */
   function onDown(e) {
     if (!mounted || !isIdeasOpen()) return;
     if (e.target && e.target.closest && e.target.closest('.fm-tools, .fm-overflow, .fm-lasso-menu, .fm-fit, .fm-map, .fm-sel-bar, .fm-resize, .fn-insert-pop')) return;
     const stage = stageEl(); if (!stage) return;
-    ST.ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY, typ: e.pointerType, t: Date.now() });
-    if (ST.ptrs.size === 2 && e.pointerType !== 'pen' && !(ST.g && ST.g.typ === 'ink')) {
+    const palm = isPalm(e);
+    ST.ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY, typ: e.pointerType, t: Date.now(), palm });
+    if (palm) {   // v21fy: a resting palm is not a finger — it never starts a pinch or stops the finger that is moving the board
+      if (!(ST.g && /^(ink|erase)$/.test(ST.g.typ))) { e.preventDefault(); e.stopPropagation(); }
+      return;
+    }
+    if (e.pointerType !== 'pen' && ST.g && ST.g.typ === 'pan1') {   // v21fy: a finger carried on after a pinch → keep panning with it
+      const fg = fingers();
+      if (fg.length >= 2) startPinch();
+      e.preventDefault(); e.stopPropagation();
+      return;
+    }
+    if (fingers().length === 2 && e.pointerType !== 'pen' && !(ST.g && ST.g.typ === 'ink')) {
       startPinch();
       e.preventDefault(); e.stopPropagation();
       return;
@@ -940,9 +1173,23 @@
       if (!ST.g || ST.g.typ !== 'pending') return;
       if (ST.g.note) startMoveNote(ST.g.note, ST.g.x, ST.g.y);
       else if (ST.g.frame) startMoveFrame(ST.g.frame, ST.g.x, ST.g.y);
+      else ST.g.held = true;   // v21fy: held on empty board — the next move pans
     }, HOLD_MS);
+    try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+  }
+  function startPan(g, e) {
+    ST.g = { typ: 'pan', pid: g.pid, sx: g.cx, sy: g.cy, vx: ST.view.x, vy: ST.view.y, s0: ST.view.s, moved: false };
+    panTo(e);
+  }
+  function panTo(e) {
+    const g = ST.g; if (!g || g.typ !== 'pan') return;
+    if (!NAV.on) navBegin();   // before the view moves, so the ready copy of the current view can be reused
+    ST.view.x = g.vx - (e.clientX - g.sx) / g.s0;
+    ST.view.y = g.vy - (e.clientY - g.sy) / g.s0;
+    navSchedule();
   }
   function startInk(e, wx, wy) {
+    inkLayer(true);   // v21fy: the ready pan copy steps aside while the Pencil writes, so ink frames stay as cheap as before
     ST.stroke = true;
     if (ST.sel) { ST.sel = null; const hs = host(); if (hs) hs.querySelectorAll('.fm-sel-bar, .fm-resize').forEach(x => { x.hidden = true; }); }
     const n = noteAt(wx, wy);
@@ -957,12 +1204,14 @@
     paintLiveStroke(s, origin);
   }
   function startErase(e, wx, wy) {
+    inkLayer(true);
     ST.stroke = true;
     ST.g = { typ: 'erase', pid: e.pointerId, erased: false, free: [], notes: {} };
     if (eraseAtWorld(wx, wy, ST.g)) ST.g.erased = true;
     clearLive();
   }
   function startLasso(e, wx, wy) {
+    inkLayer(true);
     hideLassoMenu();
     ST.g = { typ: 'lasso', pid: e.pointerId, poly: [[wx, wy]] };
     ST.lasso = null;
@@ -979,15 +1228,26 @@
     ST.g = { typ: 'moveNote', pid: ST.g && ST.g.pid, note: n, lx: wx, ly: wy, from: { x: n.x, y: n.y } };
     ST.sel = { kind: 'note', id: n.id };
     const st = stageEl(); if (st) st.classList.add('fm-grabbing');
+    dragBegin();
   }
   function startMoveFrame(f, wx, wy) {
     ST.g = { typ: 'moveFrame', pid: ST.g && ST.g.pid, frame: f, lx: wx, ly: wy, from: { x: f.x, y: f.y } };
     const st = stageEl(); if (st) st.classList.add('fm-grabbing');
+    dragBegin();
   }
   function startPinch() {
     if (ST.g && ST.g.timer) clearTimeout(ST.g.timer);
+    if (NAV.drag) {   // v21fy: a second finger during a sticky drag / resize finishes that drag cleanly first
+      const g = ST.g; NAV.drag = false; NAV.skip = null; NAV.skipFrame = null; clearLive();
+      if (g && g.typ === 'moveNote' && g.note) { const memFrom = memSnap(), changed = updateMembership(g.note); pushCmd({ typ: 'moveNote', id: g.note.id, from: g.from, to: { x: g.note.x, y: g.note.y }, memFrom: changed ? memFrom : null, memTo: changed ? memSnap() : null }); }
+      if (g && g.typ === 'resize' && g.note && (g.note.w !== g.from.w || g.note.h !== g.from.h)) pushCmd({ typ: 'resizeNote', id: g.note.id, from: g.from, to: { w: g.note.w, h: g.note.h } });
+      if (g && g.typ === 'resize' && g.note && (g.note.w !== g.from.w || g.note.h !== g.from.h) && window.V21fy && V21fy.afterResize) { try { V21fy.afterResize(g.note.id); } catch (_) {} }
+      if (g && g.typ === 'moveFrame' && g.frame) pushCmd({ typ: 'moveFrame', id: g.frame.id, from: g.from, to: { x: g.frame.x, y: g.frame.y } });
+      const st0 = stageEl(); if (st0) st0.classList.remove('fm-grabbing');
+      scheduleSave();
+    }
     { const hs = host(); if (hs) hs.querySelectorAll('.fm-sel-bar, .fm-resize').forEach(x => { x.hidden = true; }); }
-    const pts = [...ST.ptrs.values()];
+    const pts = fingers();
     if (pts.length < 2) return;
     const dx = pts[1].x - pts[0].x, dy = pts[1].y - pts[0].y;
     ST.g = {
@@ -996,18 +1256,26 @@
       mid: [(pts[0].x + pts[1].x) / 2, (pts[0].y + pts[1].y) / 2],
       view: { x: ST.view.x, y: ST.view.y, s: ST.view.s }
     };
-    const base = baseCv(), live = liveCv();
-    [base, live].forEach(cv => { if (cv) { cv.style.transformOrigin = '0 0'; cv.style.willChange = 'transform'; } });
+    navBegin();
   }
   function onMove(e) {
     if (!mounted) return;
-    if (ST.ptrs.has(e.pointerId)) ST.ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY, typ: e.pointerType, t: Date.now() });
+    if (ST.ptrs.has(e.pointerId)) { const p0 = ST.ptrs.get(e.pointerId); ST.ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY, typ: e.pointerType, t: Date.now(), palm: p0.palm }); if (p0.palm) return; }
     const g = ST.g; if (!g) {
-      if (ST.ptrs.size === 2) startPinch();
+      if (fingers().length === 2) startPinch();
       return;
     }
+    if (g.pid != null && e.pointerId !== g.pid && /^(pending|pan|pan1|moveNote|moveFrame|resize)$/.test(g.typ)) return;   // v21fy: only the finger that started the gesture moves it
+    if (g.typ === 'pan1') {   // v21fy: one finger left after a pinch keeps panning
+      const fg = fingers();
+      if (fg.length >= 2) { startPinch(); return; }
+      ST.view.x = g.vx - (e.clientX - g.sx) / ST.view.s;
+      ST.view.y = g.vy - (e.clientY - g.sy) / ST.view.s;
+      navSchedule(); e.preventDefault(); return;
+    }
+    if (g.typ === 'pan') { panTo(e); e.preventDefault(); return; }
     if (g.typ === 'pinch') {
-      const pts = [...ST.ptrs.values()];
+      const pts = fingers();
       if (pts.length < 2) return;
       const dx = pts[1].x - pts[0].x, dy = pts[1].y - pts[0].y;
       const dist = Math.hypot(dx, dy) || 1;
@@ -1021,14 +1289,8 @@
       ST.view.s = scale;
       ST.view.x = wx - (mid[0] - r.left) / scale;
       ST.view.y = wy - (mid[1] - r.top) / scale;
-      // During the gesture, slide/scale the already-painted bitmap — no scene rebuild.
-      const k = scale / g.view.s;
-      const tx = (g.view.x - ST.view.x) * scale;
-      const ty = (g.view.y - ST.view.y) * scale;
-      const base = baseCv(), live = liveCv();
-      const tf = 'translate(' + tx + 'px,' + ty + 'px) scale(' + k + ')';
-      if (base) base.style.transform = tf;
-      if (live) live.style.transform = tf;
+      // v21fy: slide/scale the cached board picture (with a margin), no scene rebuild.
+      if (!NAV.on) navBegin(); else navSchedule();
       e.preventDefault();
       return;
     }
@@ -1054,10 +1316,12 @@
     }
     const [wx, wy] = screenToWorld(e.clientX, e.clientY);
     if (g.typ === 'pending') {
+      if (g.hit) { if (Math.hypot(e.clientX - g.cx, e.clientY - g.cy) > HOLD_SLOP) { clearTimeout(g.timer); ST.g = null; } return; }
       if (Math.hypot(e.clientX - g.cx, e.clientY - g.cy) > HOLD_SLOP) {
         clearTimeout(g.timer);
-        // Finger moved — do not pan with one finger. Cancel.
-        ST.g = null;
+        // v21fy: a finger that moves straight away pans the board (it used to cancel and do nothing)
+        if (e.pointerType === 'touch' || e.pointerType === 'mouse') startPan(g, e);
+        else ST.g = null;
       }
       return;
     }
@@ -1080,7 +1344,7 @@
         ctx.save(); ctx.translate(-v.x * v.s, -v.y * v.s); ctx.scale(v.s, v.s);
         const A = g.from && noteById(g.from);
         const x1 = A ? A.x + A.w / 2 : g.x, y1 = A ? A.y + A.h / 2 : g.y;
-        drawArrow(ctx, x1, y1, wx, wy, '#4f46e5', 2.2 / v.s);
+        drawArrow(ctx, x1, y1, wx, wy, '#4f46e5', 2.2 / v.s, v.s);
         ctx.restore();
       }
       e.preventDefault();
@@ -1103,28 +1367,31 @@
       const n = g.note, dx = (e.clientX - g.cx) / ST.view.s, dy = (e.clientY - g.cy) / ST.view.s;
       if (g.aspect) { const w = g.from.w + Math.max(dx, dy * g.aspect); resizeNote(n, w, w / g.aspect); if (n.w / n.h !== g.aspect) n.h = Math.round(n.w / g.aspect); }
       else resizeNote(n, g.from.w + dx, g.from.h + dy);
-      paintAll();
+      NAV.dirty = true; if (!NAV.on) navBegin(); else navSchedule();
       e.preventDefault();
       return;
     }
     if (g.typ === 'moveNote' && g.note) {
       const dx = wx - g.lx, dy = wy - g.ly;
       moveNote(g.note, dx, dy); g.lx = wx; g.ly = wy;
-      paintAll();
+      NAV.dirty = true; if (!NAV.on) navBegin(); else navSchedule();
       e.preventDefault();
       return;
     }
     if (g.typ === 'moveFrame' && g.frame) {
       const dx = wx - g.lx, dy = wy - g.ly;
       moveFrame(g.frame, dx, dy); g.lx = wx; g.ly = wy;
-      paintAll();
+      NAV.dirty = true; if (!NAV.on) navBegin(); else navSchedule();
       e.preventDefault();
       return;
     }
   }
   function onUp(e) {
+    if (ST.g && /^(ink|erase|lasso)$/.test(ST.g.typ)) inkLayer(false);   // v21fy: bring the ready pan copy back shortly after the stroke
     if (!mounted) return;
+    const wasPalm = ST.ptrs.has(e.pointerId) && ST.ptrs.get(e.pointerId).palm;
     ST.ptrs.delete(e.pointerId);
+    if (wasPalm) return;                                   // v21fy: lifting a palm changes nothing
     const g = ST.g;
     if (g && g.timer) clearTimeout(g.timer);
     const [wx, wy] = screenToWorld(e.clientX, e.clientY);
@@ -1141,10 +1408,11 @@
         invalidateStroke(s);
       }
       pushCmd({ typ: 'addStroke', noteId: g.note && g.note.id, frameId: g.frame && g.frame.id, stroke: copy(s) });
-      ST.stroke = false; ST.g = null;
+      ST.stroke = false; ST.g = null; inkLayer(false);
       clearLive(); paintAll();
       scheduleSave();
       if (ST.resizePending) { ST.resizePending = false; sizeCanvases(); paintAll(); }
+      if (g.note && window.V21fy && V21fy.growAfterStroke) { try { V21fy.growAfterStroke(g); } catch (err) { console.warn('v21fy grow', err); } }   // v21fy: a sticky grows to fit its handwriting
       return;
     }
     if (g && g.typ === 'erase') {
@@ -1153,7 +1421,7 @@
         const frames = Object.keys(g.frames || {}).map(k => g.frames[k]);
         pushCmd({ typ: 'erase', free: g.free || [], notes, frames });
       }
-      ST.stroke = false; ST.g = null;
+      ST.stroke = false; ST.g = null; inkLayer(false);
       clearLive(); paintAll();
       scheduleSave();
       if (ST.resizePending) { ST.resizePending = false; sizeCanvases(); paintAll(); }
@@ -1190,19 +1458,26 @@
         const memFrom = memSnap(), changed = updateMembership(g.note);
         pushCmd({ typ: 'moveNote', id: g.note.id, from: g.from, to: { x: g.note.x, y: g.note.y }, memFrom: changed ? memFrom : null, memTo: changed ? memSnap() : null });
       }
-      ST.g = null; scheduleSave(); paintAll();
+      ST.g = null; scheduleSave(); if (NAV.drag) dragEnd(); else paintAll();
       return;
     }
     if (g && g.typ === 'resize') {
       ST.g = null;
       if (g.note && (g.note.w !== g.from.w || g.note.h !== g.from.h)) pushCmd({ typ: 'resizeNote', id: g.note.id, from: g.from, to: { w: g.note.w, h: g.note.h } });
-      scheduleSave(); paintAll();
+      if (g.note && (g.note.w !== g.from.w || g.note.h !== g.from.h) && window.V21fy && V21fy.afterResize) { try { V21fy.afterResize(g.note.id); } catch (_) {} }
+      scheduleSave(); if (NAV.drag) dragEnd(); else paintAll();
       return;
     }
     if (g && g.typ === 'moveFrame') {
       const st = stageEl(); if (st) st.classList.remove('fm-grabbing');
       if (g.frame) pushCmd({ typ: 'moveFrame', id: g.frame.id, from: g.from, to: { x: g.frame.x, y: g.frame.y } });
-      ST.g = null; scheduleSave(); paintAll();
+      ST.g = null; scheduleSave(); if (NAV.drag) dragEnd(); else paintAll();
+      return;
+    }
+    if (g && (g.typ === 'pan' || g.typ === 'pan1')) {   // v21fy
+      if (g.pid != null && e.pointerId !== g.pid) return;
+      ST.g = null;
+      navEnd(140);
       return;
     }
     if (g && g.typ === 'pending') {
@@ -1225,11 +1500,14 @@
       return;
     }
     if (g && g.typ === 'pinch') {
-      if (ST.ptrs.size < 2) {
-        ST.g = null;
+      const fg = fingers();
+      if (fg.length < 2) {
         const base = baseCv(), live = liveCv();
         [base, live].forEach(cv => { if (cv) { cv.style.transform = ''; cv.style.willChange = ''; } });
-        paintAll();
+        if (fg.length === 1 && e.type !== 'pointercancel') {   // v21fy: keep panning with the finger that stays down
+          const id = [...ST.ptrs.entries()].find(([, p]) => !p.palm)[0];
+          ST.g = { typ: 'pan1', pid: id, sx: fg[0].x, sy: fg[0].y, vx: ST.view.x, vy: ST.view.y };
+        } else { ST.g = null; navEnd(140); }
       }
       return;
     }
@@ -1482,6 +1760,7 @@
       const aspect = isMedia(n) && (n.kind === 'photo' || n.kind === 'pdf') ? n.w / n.h : 0;
       ST.g = { typ: 'resize', pid: ev.pointerId, note: n, cx: ev.clientX, cy: ev.clientY, from: { w: n.w, h: n.h }, aspect };
       bar.hidden = true;
+      dragBegin();
       try { hd.setPointerCapture(ev.pointerId); } catch (_) {}
     });
     root.querySelector('.fm-fit').addEventListener('click', fitToScreen);
@@ -1510,7 +1789,7 @@
     ov.hidden = !ov.hidden;
     ST.overflow = !ov.hidden;
     if (!ov.hidden) {
-      ov.querySelector('#fmFind').focus();
+      const fi = ov.querySelector('#fmFind'); if (fi) fi.focus();   // v21fy: Find was removed in v21fv — opening More threw an error
       if (typeof EXT.syncOverflow === 'function') try { EXT.syncOverflow(ov); } catch (err) { console.warn('syncOverflow', err); }
     }
   }
@@ -1698,13 +1977,13 @@
   window.V21fm = {
     version: VERSION, isOpen: isIdeasOpen, open: openBoard, migrate, model, view: () => ST.view,
     setTool, tool: () => ST.tool, strokeActive, addNote, addArrow, addFrame, fit: fitToScreen,
-    scheduleSave, flushSave, undo: doUndo, redo: doRedo, paintAll, paintScene,
+    scheduleSave, flushSave, undo: doUndo, redo: doRedo, undoStack: () => undo.stack, paintAll, paintScene,
     screenToWorld, worldToScreen, seedPerfBoard, ST, frameHitAt, renderNoteImage, drawNoteBody, drawStroke, COLORS, COLOR_KEYS, stats,
     find: (q) => { const ov = host() && host().querySelector('.fm-overflow'); if (ov) { ov.hidden = false; const i = ov.querySelector('#fmFind'); i.value = q; renderHits(q); } },
     setNoteColor: (c) => { ST.noteColor = c; },
     setPen: (c, w) => { if (c) ST.penColor = c; if (w) ST.penWidth = w; },
     lassoToNote, hideOverflow, toggleOverflow, snapshotOldBoard, showLassoMenu,
-    clearCaches: () => { caches.notes.clear(); caches.tiles.clear(); caches.dirtyTiles.clear(); caches.dirtyNotes.clear(); },
+    strokeBox: sbb, clearCaches: () => { caches.notes.clear(); caches.tiles.clear(); caches.dirtyTiles.clear(); caches.dirtyNotes.clear(); },
     stageEl, baseCv, liveCv,
     // v21fn
     EXT, isMedia, invalidateNote, pushUndo, pushCmd, noteById, noteAt, viewBox, deleteNote, resizeNote, frameOf,

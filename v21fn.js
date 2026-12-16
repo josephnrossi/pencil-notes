@@ -249,6 +249,7 @@
     const tgt = A && Date.now() - A.at < 180000 && typeof fm.noteById === 'function' ? fm.noteById(A.id) : null;
     const mh = Math.min(Math.round(h), 300), mw = Math.min(Math.round(w), 340);
     if (tgt && !fm.isMedia(tgt)) {
+      if (window.V21fy && V21fy.markAttach) { try { V21fy.markAttach(tgt); } catch (_) {} }   // v21fy: remember the attachment's room before the sticky grows
       tgt.kind = kind; tgt.media = media; tgt.fvSticky = true; if (!fm.COLORS[tgt.color]) tgt.color = 'yellow';
       tgt.w = Math.max(tgt.w, mw + 16); tgt.h = Math.max(tgt.h, mh + 16 + 44);
       fm.invalidateNote(tgt.id); fm.select(tgt.id); fm.paintAll(); fm.scheduleSave();
@@ -257,7 +258,7 @@
     if (EXT.simpleBoard) {
       const pos2 = at || centerSpot(mw + 16, mh + 60);
       const s2 = fm.addNote({ x: pos2.x, y: pos2.y, w: mw + 16, h: mh + 60, title: '' });
-      s2.kind = kind; s2.media = media; s2.fvSticky = true;
+      s2.kind = kind; s2.media = media; s2.fvSticky = true; if (window.V21fy && V21fy.afterAttach) { try { V21fy.afterAttach(s2); } catch (_) {} }
       fm.invalidateNote(s2.id); fm.select(s2.id); fm.paintAll(); fm.scheduleSave();
       return s2;
     }
