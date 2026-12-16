@@ -16,6 +16,7 @@
   const EXT = window.V21fmExt || (window.V21fmExt = {});
   const isMedia = n => !!(n && n.kind && n.kind !== 'note' && n.media);
   const NOTE_W = 220, NOTE_H = 170, TILE = 512, HOLD_MS = 280, HOLD_SLOP = 12, SAVE_MS = 220;
+  const PEN_HOLD_MS = 550, PEN_HOLD_SLOP = 6;   // v21fz
   const COLORS = {
     yellow: { fill: '#ffeaa3', edge: '#e2c46a', ink: '#3a2f10' },
     pink:   { fill: '#ffc6d6', edge: '#e89ab0', ink: '#4a2030' },
@@ -314,7 +315,7 @@
   }
   function syncUndoBtns() {
     const u = document.getElementById('fmUndo'); if (u) u.disabled = !undo.stack.length;
-    const r = document.querySelector('.fm-redo'); if (r) r.disabled = !undo.redo.length;
+    document.querySelectorAll('.fm-redo').forEach(r => { r.disabled = !undo.redo.length; });   // v21fz: Redo is also on the toolbar
   }
 
   /* ---------- view / hit testing ---------- */
@@ -559,6 +560,7 @@
   }
   function paintScene(target) {
     const cv = target || baseCv(), st = stageEl(); if (!cv || !st || !mounted) return;
+    if (!target && NAV.soft) navDropSoft();   // v21fz
     if (!target && !NAV.on && !strokeActive()) { NAV.warmView = null; warmSchedule(); }   // content or view may have changed
     const pd = target ? NAV.pad : 0;
     const w = st.clientWidth + 2 * pd, h = st.clientHeight + 2 * pd;
@@ -627,9 +629,12 @@
       if (NAV.skip && (NAV.skip.has(a.from) || NAV.skip.has(a.to))) continue;
       const pts = arrowPts(a); if (!pts) continue;
       drawArrow(ctx, pts[0], pts[1], pts[2], pts[3], a.color || '#4f46e5', 2.2 / v.s, v.s);
+      if (ST.sel && ST.sel.kind === 'arrow' && ST.sel.id === a.id) {   // v21fz: selected arrow
+        ctx.save(); ctx.globalAlpha = .28; drawArrow(ctx, pts[0], pts[1], pts[2], pts[3], '#4f46e5', 12 / v.s, v.s); ctx.restore();
+      }
     }
     ctx.restore();
-    if (target && NAV.skip) dragDrawMoving(ctx, pd);
+    if (target && NAV.skip && !NAV.drag) dragDrawMoving(ctx, pd);   // v21fz: a drag cache leaves the dragged stickies out (they are drawn on the live layer)
     if (!target && !strokeActive()) placeSelChrome();
   }
   /* v21fn: selection bar (Open · Delete) and a corner resize handle for the selected note */
@@ -639,8 +644,24 @@
     if (!bar || !hd || !st) return;
     const fr = ST.sel && ST.sel.kind === 'frame' ? model().frames.find(x => x.id === ST.sel.id) : null;
     const n = ST.sel && ST.sel.kind === 'note' ? noteById(ST.sel.id) : null;
-    const t = n || fr;
+    const ar = ST.sel && ST.sel.kind === 'arrow' ? model().arrows.find(x => x.id === ST.sel.id) : null;   // v21fz
     const busy = ST.g && /^(pinch|moveNote|moveFrame)$/.test(ST.g.typ);
+    if (ar && !busy) {   // v21fz: a tapped arrow shows a Delete button instead of disappearing
+      const pts = arrowPts(ar), v = ST.view;
+      if (!pts) { bar.hidden = true; hd.hidden = true; ST.sel = null; return; }
+      const key = 'a:' + ar.id;
+      if (bar.dataset.key !== key) { bar.dataset.key = key; bar.innerHTML = '<button type="button" data-sel="delarrow" class="danger">Delete</button>'; }
+      bar.hidden = false; hd.hidden = true;
+      const sw = st.clientWidth, sh = st.clientHeight;
+      const mx = ((pts[0] + pts[2]) / 2 - v.x) * v.s, my = ((pts[1] + pts[3]) / 2 - v.y) * v.s;
+      if (mx < -40 || my < -40 || mx > sw + 40 || my > sh + 40) { bar.hidden = true; return; }
+      const bw = bar.offsetWidth || 90, bh = bar.offsetHeight || 40;
+      const bx = clamp(mx - bw / 2, 6, Math.max(6, sw - bw - 6));
+      let by = my - bh - 16; if (by < 60) by = Math.min(sh - bh - 6, my + 16);
+      bar.style.transform = 'translate(' + Math.round(bx) + 'px,' + Math.round(by) + 'px)';
+      return;
+    }
+    const t = n || fr;
     if (!t || busy) { bar.hidden = true; hd.hidden = true; return; }
     const v = ST.view, sw = st.clientWidth, sh = st.clientHeight;
     const lab = fr ? 26 / v.s : 0;
@@ -648,11 +669,15 @@
     if (x1 < 0 || y1 < 0 || x0 > sw || y0 > sh) { bar.hidden = true; hd.hidden = true; return; }
     const acts = typeof EXT.selActions === 'function' ? EXT.selActions(fr ? 'frame' : 'note', t) : null;
     const list = acts || (fr ? [] : [...(isMedia(n) ? [{ k: 'open', label: n.kind === 'pdf' ? 'Open PDF' : n.kind === 'link' ? 'Open link' : 'View photo' }] : []), { k: 'del', label: 'Delete', cls: 'danger' }]);
-    const key = (fr ? 'f:' : 'n:') + t.id + '|' + list.map(a => a.k + ':' + a.label).join(',');
+    const showColors = !fr && !isMedia(n) && list.length > 0;   // v21fz: Note color on the sticky's pop-up bar
+    const key = (fr ? 'f:' : 'n:') + t.id + '|' + list.map(a => a.k + ':' + a.label).join(',') + (showColors ? '|c:' + (n.color || 'yellow') + '|' + (bar.dataset.fzColors === '1' ? 'o' : '') : '');
     if (!list.length) { bar.hidden = true; hd.hidden = true; return; }
     if (bar.dataset.key !== key) {
       bar.dataset.key = key;
-      bar.innerHTML = list.map(a => '<button type="button" data-sel="' + a.k + '"' + (a.cls ? ' class="' + a.cls + '"' : '') + '>' + a.label + '</button>').join('');
+      bar.innerHTML = list.map(a => '<button type="button" data-sel="' + a.k + '"' + (a.cls ? ' class="' + a.cls + '"' : '') + '>' + a.label + '</button>').join('') +
+        (showColors ? '<button type="button" data-sel="fzcolor" class="fz-colorbtn" aria-label="Note color" title="Note color"><i style="background:' + ((COLORS[n.color] || COLORS.yellow).fill) + '"></i>Color</button>' : '');
+      if (showColors && bar.dataset.fzColors === '1') bar.insertAdjacentHTML('beforeend', '<span class="fz-colors" role="group" aria-label="Note color">' +
+        COLOR_KEYS.map(k => '<button type="button" class="fz-swatch' + ((n.color || 'yellow') === k ? ' on' : '') + '" data-fzcolor="' + k + '" style="background:' + COLORS[k].fill + '" aria-label="' + k + '"></button>').join('') + '</span>');
     }
     bar.hidden = false;
     const bw = bar.offsetWidth || 160, bh = bar.offsetHeight || 40;
@@ -671,6 +696,15 @@
     hd.hidden = !!fr;
     if (fr) return;
     hd.style.transform = 'translate(' + Math.round(x1 - 18) + 'px,' + Math.round(y1 - 18) + 'px)';
+  }
+  function deleteArrow(id) {   // v21fz
+    const fm = model(); if (!fm.arrows.some(a => a.id === id)) return false;
+    pushUndo();
+    fm.arrows = fm.arrows.filter(a => a.id !== id);
+    if (ST.sel && ST.sel.kind === 'arrow' && ST.sel.id === id) ST.sel = null;
+    paintAll(); scheduleSave();
+    if (typeof actionToast === 'function') actionToast('Arrow removed', 'Undo', () => doUndo(), 5000); else toastMsg('Arrow removed', 1600);
+    return true;
   }
   function deleteNote(id) {
     const fm = model(), n = noteById(id); if (!n) return false;
@@ -973,15 +1007,84 @@
     dragDrawMoving(ctx, 0);
   }
   NAV.skip = null; NAV.drag = false;
+  /* v21fz: cheaper drag start — start from the ready copy (full picture) and redraw only the area of the dragged stickies */
+  const stats10 = window.__fzStats || (window.__fzStats = { dragPatch: 0, dragFull: 0, sharpIdle: 0, sharpNow: 0, sharpFlush: 0 });
+  function dragPatchFromWarm(ids) {
+    const st = stageEl(); if (!st || !NAV.cv || !warmReady() || !ids.size) { stats10.dragFull++; return false; }
+    const fm = model(), v = ST.view, pd = NAV.pad;
+    const cv = NAV.cv, dpr = NAV.dprUsed || 1;
+    if (cv.width !== Math.round((st.clientWidth + 2 * pd) * dpr) || NAV.sw !== st.clientWidth || NAV.sh !== st.clientHeight) { stats10.dragFull++; return false; }
+    // area to repaint: the dragged stickies (and a dragged frame) plus every arrow attached to them
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    const add = (x, y, w, h) => { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x + w); y1 = Math.max(y1, y + h); };
+    for (const id of ids) { const n = noteById(id); if (n) add(n.x - 6, n.y - 6, n.w + 12, n.h + 12); }
+    if (NAV.skipFrame) { const f = fm.frames.find(q => q.id === NAV.skipFrame); if (f) add(f.x - 4, f.y - 30, f.w + 8, f.h + 34); }
+    for (const a of fm.arrows) {
+      if (!(ids.has(a.from) || ids.has(a.to))) continue;
+      const pts = arrowPts(a); if (!pts) continue;
+      add(Math.min(pts[0], pts[2]) - 24, Math.min(pts[1], pts[3]) - 24, Math.abs(pts[2] - pts[0]) + 48, Math.abs(pts[3] - pts[1]) + 48);
+    }
+    if (!(x0 < x1)) { stats10.dragFull++; return false; }
+    const W = st.clientWidth + 2 * pd, H = st.clientHeight + 2 * pd;
+    // cache px (CSS) of the world rect
+    let cx0 = Math.floor(pd + (x0 - v.x) * v.s) - 2, cy0 = Math.floor(pd + (y0 - v.y) * v.s) - 2;
+    let cx1 = Math.ceil(pd + (x1 - v.x) * v.s) + 2, cy1 = Math.ceil(pd + (y1 - v.y) * v.s) + 2;
+    cx0 = Math.max(0, cx0); cy0 = Math.max(0, cy0); cx1 = Math.min(W, cx1); cy1 = Math.min(H, cy1);
+    if (cx1 <= cx0 || cy1 <= cy0) { stats10.dragPatch++; return true; }   // dragged things are outside the cached picture
+    if ((cx1 - cx0) * (cy1 - cy0) > 0.7 * W * H) { stats10.dragFull++; return false; }
+    const ctx = cv.getContext('2d');
+    ctx.save();
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.beginPath(); ctx.rect(cx0, cy0, cx1 - cx0, cy1 - cy0); ctx.clip();
+    try { paintScene(cv); } finally { NAV.skip = ids; }   // NAV.skip stays = ids, so the dragged stickies and their arrows are left out   // clipped: only the small area is redrawn, without the dragged stickies
+    ctx.restore();
+    NAV.view = { x: v.x, y: v.y, s: v.s }; NAV.sw = st.clientWidth; NAV.sh = st.clientHeight; NAV.dirty = false;
+    NAV.warmView = null;   // the copy now lacks the dragged stickies
+    stats10.dragPatch++;
+    return true;
+  }
+  /* v21fz: after a pan / pinch / drag, keep showing the cached picture and draw the sharp board when the browser is idle.
+     Any new touch or content change draws it sharp first, so nothing is ever tapped or written on a stale picture. */
+  NAV.soft = false; NAV.softIdle = 0; NAV.softT = 0;
+  function navSoftCancel() { if (NAV.softIdle) { (window.cancelIdleCallback || clearTimeout)(NAV.softIdle); NAV.softIdle = 0; } if (NAV.softT) { clearTimeout(NAV.softT); NAV.softT = 0; } }
+  function navDropSoft() {
+    if (!NAV.soft) return;
+    navSoftCancel(); NAV.soft = false;
+    if (NAV.softLive) { NAV.softLive = false; clearLive(); NAV.skipFrame = null; }
+    const st = stageEl(); if (NAV.cv) { NAV.cv.style.transform = ''; NAV.cv.classList.add('fy-warm'); }
+    if (st) st.classList.remove('fy-moving');
+  }
+  function navSharpSoon() {
+    navSoftCancel();
+    const run = () => {
+      NAV.softIdle = 0; NAV.softT = 0;
+      if (!NAV.soft || !mounted) return;
+      if (ST.g || strokeActive()) { navSharpSoon(); return; }
+      stats10.sharpIdle++;
+      navDropSoft();
+      paintScene(); placeSelChrome(); paintMap();
+    };
+    NAV.softT = setTimeout(() => {
+      NAV.softT = 0;
+      NAV.softIdle = window.requestIdleCallback ? requestIdleCallback(run, { timeout: 700 }) : setTimeout(run, 0);
+    }, 60);
+  }
+  function navFlushSoft() {   // draw sharp right now (a new touch arrived)
+    if (!NAV.soft) return;
+    stats10.sharpFlush++;
+    navDropSoft();
+    paintScene(); placeSelChrome(); paintMap();
+  }
   function dragBegin() {
     const ids = dragIds(); if (!ids) return false;
     navCancelSharp();
+    if (NAV.soft) { navDropSoft(); paintScene(); }   // v21fz: finish the sharp board before a drag
     NAV.on = true; NAV.drag = true; NAV.skip = ids;
     NAV.skipFrame = ST.g && ST.g.typ === 'moveFrame' && ST.g.frame ? ST.g.frame.id : null;
-    navPaintCache();
-    NAV.skip = null;
+    // v21fz: when the ready copy of this view exists, reuse it and paint over only the dragged stickies and their arrows
+    if (!dragPatchFromWarm(ids)) navPaintCache();
     const st = stageEl(), base = baseCv(), live = liveCv();
-    NAV.cv.hidden = false; NAV.cv.style.transform = '';
+    NAV.cv.hidden = false; NAV.cv.style.transform = ''; NAV.cv.classList.remove('fy-warm');   // v21fz: show the drag picture (without the dragged stickies)
     if (live) live.style.visibility = '';
     st.classList.add('fy-moving');
     const hs = host(); if (hs) hs.querySelectorAll('.fm-sel-bar').forEach(x => { x.hidden = true; });
@@ -994,10 +1097,10 @@
   }
   function dragEnd() {
     if (!NAV.drag) return;
+    NAV.dragSkipLast = NAV.skip || NAV.dragIdsLast; NAV.dragSkipFrameLast = NAV.skipFrame;
     NAV.drag = false; NAV.skip = null; NAV.skipFrame = null; NAV.warmImg = null; NAV.warmView = null;
     if (NAV.raf) { cancelAnimationFrame(NAV.raf); NAV.raf = 0; }
-    clearLive();
-    navEnd(0);
+    navEnd(0, true);
   }
   // v21fy: keep a ready copy of the board picture (screen + margin) so a pan / pinch starts without a repaint hitch.
   NAV.warmT = 0; NAV.warmIdle = 0; NAV.warmImg = null; NAV.warmView = null; NAV.warmSize = null; NAV.warmCv = null;
@@ -1016,7 +1119,7 @@
     }, delay == null ? 220 : delay);
   }
   function warmBuild() {
-    if (!mounted || NAV.on || strokeActive() || warmReady()) return;
+    if (!mounted || NAV.on || NAV.soft || strokeActive() || warmReady()) return;   // v21fz: the soft picture on screen must not be repainted
     const st = stageEl(); if (!st || !st.clientWidth) return;
     const cv = navCanvas();
     navPaintCache();                       // paints the cache canvas for the current view
@@ -1053,8 +1156,16 @@
     if (NAV.on) return;
     const st = stageEl(), base = baseCv(), live = liveCv(); if (!st || !base) return;
     navCancelSharp();
-    NAV.on = true;
     warmCancel();
+    if (NAV.soft) {   // v21fz: the cached picture is still on screen — keep sliding it, no repaint
+      navSoftCancel(); NAV.soft = false; NAV.on = true;
+      NAV.cv.hidden = false; NAV.cv.classList.remove('fy-warm');
+      const lv = liveCv(); if (lv) lv.style.visibility = 'hidden';
+      st.classList.add('fy-moving');
+      navApply();
+      return;
+    }
+    NAV.on = true;
     if (warmReady() && NAV.cv) {
       NAV.view = { x: ST.view.x, y: ST.view.y, s: ST.view.s }; NAV.dirty = false;
     } else navPaintCache();
@@ -1094,7 +1205,7 @@
     NAV.raf = requestAnimationFrame(() => { NAV.raf = 0; navApply(); });
   }
   function navCancelSharp() { if (NAV.sharpT) { clearTimeout(NAV.sharpT); NAV.sharpT = 0; } if (NAV.sharpRaf) { cancelAnimationFrame(NAV.sharpRaf); NAV.sharpRaf = 0; } }
-  function navEnd(delay) {
+  function navEnd(delay, keepLive) {
     if (!NAV.on) return;
     navCancelSharp();
     const fin = () => {
@@ -1102,6 +1213,22 @@
       if (!NAV.on) return;
       if (ST.g && /^(pan|pinch|moveNote|moveFrame|resize)$/.test(ST.g.typ)) return;   // fingers are moving again
       NAV.on = false;
+      if (window.V21fzIdleSharp !== false && NAV.cv) {   // v21fz: leave the cached picture on screen; sharp board follows when idle
+        NAV.soft = true;
+        const live = liveCv();
+        if (keepLive) {
+          // after a drag: show the moved stickies sharply on the live layer over the cached picture
+          if (live) live.style.visibility = '';
+          NAV.skip = NAV.dragSkipLast || null; NAV.skipFrame = NAV.dragSkipFrameLast || null;
+          if (NAV.skip) dragPaintLive();
+          NAV.skip = null;
+        } else {
+          NAV.cv.style.transform = NAV.cv.style.transform;   // keep the slid position
+          if (live) live.style.visibility = 'hidden';
+        }
+        navSharpSoon();
+        return;
+      }
       paintScene();
       const base = baseCv(), live = liveCv(), st = stageEl();
       if (NAV.raf) { cancelAnimationFrame(NAV.raf); NAV.raf = 0; }
@@ -1114,6 +1241,7 @@
     else fin();
   }
   function navTouch() { if (NAV.on) navSchedule(); }
+  window.addEventListener('pointerdown', () => { if (NAV.soft) { try { navFlushSoft(); } catch (err) { console.warn('v21fz sharp', err); } } }, true);
 
   /* ---------- pointer ---------- */
   function onDown(e) {
@@ -1202,6 +1330,17 @@
     const stg = stageEl(), sr = stg ? stg.getBoundingClientRect() : { left: 0, top: 0 };
     ST.g = { typ: 'ink', pid: e.pointerId, stroke: s, note: n, frame: extra && extra.frame, origin, last: [wx, wy], rect: [sr.left, sr.top], drawn: 0 };
     paintLiveStroke(s, origin);
+    if (n && !isMedia(n)) {   // v21fz: a Pencil that rests on a sticky without moving selects it
+      const g0 = ST.g; g0.holdC = [e.clientX, e.clientY]; g0.holdFar = 0;
+      g0.holdT = setTimeout(() => { g0.holdT = 0; penHoldSelect(g0); }, PEN_HOLD_MS);
+    }
+  }
+  function penHoldSelect(g) {
+    if (ST.g !== g || g.typ !== 'ink' || !g.note || g.holdFar > PEN_HOLD_SLOP) return;
+    clearLive();
+    g.typ = 'penHeld'; ST.stroke = false; inkLayer(false);
+    ST.sel = { kind: 'note', id: g.note.id };
+    paintAll();
   }
   function startErase(e, wx, wy) {
     inkLayer(true);
@@ -1294,7 +1433,9 @@
       e.preventDefault();
       return;
     }
+    if (g.typ === 'penHeld') { e.preventDefault(); return; }   // v21fz
     if (g.typ === 'ink') {
+      if (g.holdT) { const d = Math.hypot(e.clientX - g.holdC[0], e.clientY - g.holdC[1]); if (d > g.holdFar) g.holdFar = d; if (g.holdFar > PEN_HOLD_SLOP) { clearTimeout(g.holdT); g.holdT = 0; } }
       // v21fs: one stage rect per stroke (no layout read per Pencil sample) and incremental live drawing
       const raw = (e.getCoalescedEvents && e.getCoalescedEvents()) || [];
       const evs = raw.length ? raw : [e];
@@ -1394,7 +1535,9 @@
     if (wasPalm) return;                                   // v21fy: lifting a palm changes nothing
     const g = ST.g;
     if (g && g.timer) clearTimeout(g.timer);
+    if (g && g.holdT) { clearTimeout(g.holdT); g.holdT = 0; }
     const [wx, wy] = screenToWorld(e.clientX, e.clientY);
+    if (g && g.typ === 'penHeld') { ST.g = null; return; }   // v21fz: nothing is written by a hold that selected the sticky
     if (g && g.typ === 'ink') {
       const s = g.stroke; s.bb = null; sbb(s);
       if (g.note) {
@@ -1437,7 +1580,9 @@
     if (g && g.typ === 'arrow') {
       const to = noteAt(wx, wy);
       ST.g = null; clearLive();
-      if (g.from && to && to.id !== g.from) { pushUndo(); addArrow(g.from, to.id); }
+      const made = !!(g.from && to && to.id !== g.from);
+      if (made) { pushUndo(); addArrow(g.from, to.id); }
+      if (made && window.V21fz && V21fz.afterArrow) { try { V21fz.afterArrow(); } catch (_) {} }   // v21fz: back to Pen
       return;
     }
     if (g && g.typ === 'frame') {
@@ -1485,12 +1630,9 @@
       ST.g = null;
       if (g.hit) { if (Math.hypot(e.clientX - g.cx, e.clientY - g.cy) < 10 && typeof EXT.frameHit === 'function') EXT.frameHit(g.hit.f, g.hit.act); paintAll(); return; }
       if (e.pointerType !== 'pen' && !(window.V21fv && V21fv.blockTouch(e)) && Math.hypot(e.clientX - g.cx, e.clientY - g.cy) < 8 && typeof EXT.tapAt === 'function' && EXT.tapAt(wx, wy)) return;
-      if (a && Math.hypot(e.clientX - g.cx, e.clientY - g.cy) < 8) {
-        pushUndo();
-        const fm = model();
-        fm.arrows = fm.arrows.filter(x => x.id !== a.id);
-        paintAll(); scheduleSave();
-        toastMsg('Arrow removed', 1200);
+      if (a && Math.hypot(e.clientX - g.cx, e.clientY - g.cy) < 8) {   // v21fz: tapping an arrow selects it and shows Delete
+        ST.sel = { kind: 'arrow', id: a.id };
+        paintAll();
         return;
       }
       const again = n && isMedia(n) && Math.hypot(e.clientX - g.cx, e.clientY - g.cy) < 8 && ((ST.sel && ST.sel.id === n.id) || (typeof EXT.tapOpens === 'function' && EXT.tapOpens(n)));
@@ -1637,6 +1779,7 @@
       note: '<rect x="5" y="4" width="13" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 9h7M8 13h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
       arrow: '<path d="M5 16L17 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M11 6h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
       frame: '<rect x="4" y="6" width="15" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 2"/>',
+      redo: '<path d="M16 11h3l-4-5M19 11c-2 5-12 6-14 1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
       undo: '<path d="M8 11H5l4-5M5 11c2 5 12 6 14 1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
       more: '<circle cx="6" cy="12" r="1.5" fill="currentColor"/><circle cx="11.5" cy="12" r="1.5" fill="currentColor"/><circle cx="17" cy="12" r="1.5" fill="currentColor"/>',
       insert: '<rect x="4" y="5" width="16" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 9v6M9 12h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
@@ -1661,7 +1804,8 @@
       '<button type="button" class="fm-tb" id="fmInsert" aria-label="Insert photo, PDF or link" title="Insert a photo, PDF or link" aria-haspopup="menu">' + icon('insert') + '<span>Insert</span></button>' +
       '<span class="fm-flex"></span>' +
       '<button type="button" class="fm-tb" id="fmUndo" aria-label="Undo" title="Undo">' + icon('undo') + '<span>Undo</span></button>' +
-      '<button type="button" class="fm-tb" id="fmMore" aria-label="More" title="Color, size and Find notes">' + icon('more') + '<span>More</span></button>' +
+      '<button type="button" class="fm-tb fm-redo fz-redo" aria-label="Redo" title="Redo" disabled>' + icon('redo') + '<span>Redo</span></button>' +
+      '<button type="button" class="fm-tb" id="fmMore" aria-label="More" title="Pen color, pen size and note color">' + icon('more') + '<span>More</span></button>' +
       '</div>';
   }
   function overflowHTML() {
@@ -1740,13 +1884,29 @@
       if (b) setTool(b.dataset.tool);
     });
     root.querySelector('#fmUndo').addEventListener('click', doUndo);
+    { const rz = root.querySelector('.fz-redo'); if (rz) rz.addEventListener('click', doRedo); }   // v21fz
     root.querySelector('#fmMore').addEventListener('click', () => { hideInsert(); toggleOverflow(); });
     const pop = root.querySelector('.fn-insert-pop');
     root.querySelector('#fmInsert').addEventListener('click', () => { hideOverflow(); pop.hidden = !pop.hidden; root.querySelector('#fmInsert').classList.toggle('on', !pop.hidden); });
     pop.addEventListener('click', ev => { const b = ev.target.closest('[data-ins]'); if (!b) return; hideInsert(); if (typeof EXT.insert === 'function') EXT.insert(b.dataset.ins); });
     const bar = root.querySelector('.fm-sel-bar');
     bar.addEventListener('click', ev => {
-      const b = ev.target.closest('[data-sel]'); if (!b || !ST.sel) return;
+      if (!ST.sel) return;
+      if (ST.sel.kind === 'arrow') {   // v21fz
+        if (ev.target.closest('[data-sel="delarrow"]')) deleteArrow(ST.sel.id);
+        return;
+      }
+      const swb = ev.target.closest('[data-fzcolor]');
+      if (swb) {   // v21fz: color the selected sticky (and remember it for new stickies)
+        const n0 = ST.sel.kind === 'note' && noteById(ST.sel.id); if (!n0) return;
+        if ((n0.color || 'yellow') !== swb.dataset.fzcolor) { pushUndo(); n0.color = swb.dataset.fzcolor; invalidateNote(n0.id); scheduleSave(); }
+        ST.noteColor = swb.dataset.fzcolor;
+        const ov0 = root.querySelector('.fm-overflow'); if (ov0) ov0.querySelectorAll('.fm-ncolor').forEach(x => x.classList.toggle('on', x.dataset.n === ST.noteColor));
+        bar.dataset.fzColors = ''; paintAll(); placeSelChrome();
+        return;
+      }
+      if (ev.target.closest('[data-sel="fzcolor"]')) { bar.dataset.fzColors = bar.dataset.fzColors === '1' ? '' : '1'; bar.dataset.key = ''; placeSelChrome(); return; }
+      const b = ev.target.closest('[data-sel]'); if (!b) return;
       if (ST.sel.kind === 'frame') { const fr = model().frames.find(x => x.id === ST.sel.id); if (fr && typeof EXT.selAction === 'function') EXT.selAction(b.dataset.sel, fr, 'frame'); return; }
       const n = noteById(ST.sel.id); if (!n) return;
       if (typeof EXT.selAction === 'function' && EXT.selAction(b.dataset.sel, n, 'note') === true) return;

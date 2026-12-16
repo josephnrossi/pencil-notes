@@ -39,7 +39,7 @@
     const c = t.closest(CTRL); if (!c) return null;
     if (c.closest('.fh-calc')) return null;                       // v21fx: calculator keys are a keypad — finger and Pencil both press them
     if (c.closest('#pages .page')) return c;                        // anything on a note page
-    if (c.closest('#ibHost .fm-sel-bar')) return c;                 // Idea Board buttons that pop up next to the writing
+    // v21fz: a sticky's pop-up bar (Photo, PDF, Link, Color, Delete) answers fingers too
     return null;
   }
   const blockTouch = e => !!(e && e.pointerType === 'touch' && pencilOnly());
@@ -71,8 +71,8 @@
       const secs = _ss.apply(this, arguments);
       try {
         const w = secs.find(s => s.id === 'writing');
-        if (w) w.rows.push({ label: '✏️ Page buttons: ' + (pencilOnly() ? 'Apple Pencil only' : 'Pencil and finger'),
-          sub: pencilOnly() ? 'Your palm can’t press buttons on Quote, To-Do and other pages. Tap to let fingers press them too.' : 'Fingers can press buttons on pages. Tap to make them Apple Pencil only (recommended).',
+        if (w) w.rows.push({ label: '✏️ Page buttons: ' + (pencilOnly() ? 'Apple Pencil only (on)' : 'Pencil and finger (off)'),
+          sub: pencilOnly() ? 'On: buttons on Quote, To-Do and other pages only respond to Apple Pencil. A resting palm or an accidental finger tap won’t press them. Idea Board pop-up buttons and calculator keys still respond to fingers. Tap to turn off and let fingers press page buttons too.' : 'Off: fingers and Apple Pencil can both press buttons on Quote, To-Do and other pages. Tap to turn on, so a resting palm can’t press page buttons (recommended).',
           fn: () => { setPencilOnly(!pencilOnly()); say(pencilOnly() ? '✏️ Page buttons: Apple Pencil only' : '☝️ Page buttons: Pencil and finger'); openSettings('writing'); } });
       } catch (_) {}
       return secs;

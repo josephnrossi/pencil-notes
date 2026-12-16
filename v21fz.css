@@ -1,0 +1,16 @@
+/* v21fz — Idea Board clean-up */
+#ibHost .fm-map { display: none !important; }
+/* Note color on the sticky's pop-up bar */
+#ibHost .fm-sel-bar .fz-colorbtn { display: inline-flex; align-items: center; gap: 6px; }
+#ibHost .fm-sel-bar .fz-colorbtn i { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(0,0,0,.18); display: inline-block; }
+#ibHost .fm-sel-bar .fz-colors { display: inline-flex; align-items: center; gap: 6px; padding: 0 4px; }
+#ibHost .fm-sel-bar button.fz-swatch { width: 30px; height: 30px; min-height: 30px; padding: 0; border-radius: 50%; border: 1px solid rgba(0,0,0,.15); }
+#ibHost .fm-sel-bar button.fz-swatch.on { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #4f46e5; }
+/* one-time pan hint */
+.fm-stage .fz-hint {
+  position: absolute; left: 50%; bottom: 18px; transform: translate(-50%, 8px); z-index: 8;
+  max-width: min(560px, calc(100% - 32px)); padding: 9px 14px; border-radius: 12px;
+  background: rgba(29,29,31,.82); color: #fff; font: 500 13.5px/1.35 -apple-system, system-ui, sans-serif;
+  opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; text-align: center;
+}
+.fm-stage .fz-hint.show { opacity: 1; transform: translate(-50%, 0); }
