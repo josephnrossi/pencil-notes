@@ -43,6 +43,35 @@
   let saveTimer = 0, savePending = null, mounted = false, sceneRaf = 0, liveDirty = false;
   const undo = { stack: [], redo: [], locked: false };
   const stats = { longTasks: 0, midStrokeSaves: 0, midStrokeRebuilds: 0 };
+  /* v21ga: paged Idea Board — one fixed page per screen (no infinite pan / zoom). v21ga.js turns it on (EXT.paged). */
+  const gaStats = window.__gaStats || (window.__gaStats = { mounts: 0, canvasAllocs: 0, fullPaints: 0, inkRedraws: 0, inkAppends: 0, heals: 0, stalePrunes: 0, roFires: 0, resizes: 0 });
+  const PAGED = () => !!EXT.paged;
+  function pageExt() {
+    const fm = model();
+    if (fm.gaPage && fm.gaPage.w > 0 && fm.gaPage.h > 0) return fm.gaPage;
+    const st = stageEl();
+    return { x: 0, y: 0, w: (st && st.clientWidth) || 820, h: (st && st.clientHeight) || 1060 };
+  }
+  // the one view of the page: fit the page into the stage, centred. Only changes when the stage itself changes size.
+  function applyPageView() {
+    if (!PAGED()) return false;
+    const st = stageEl(); if (!st || !st.clientWidth || !st.clientHeight) return false;
+    const e = pageExt(), sw = st.clientWidth, sh = st.clientHeight;
+    const s = Math.min(sw / e.w, sh / e.h);
+    const v = { x: e.x - (sw / s - e.w) / 2, y: e.y - (sh / s - e.h) / 2, s };
+    const changed = Math.abs(v.s - ST.view.s) > 1e-6 || Math.abs(v.x - ST.view.x) > 0.01 || Math.abs(v.y - ST.view.y) > 0.01;
+    ST.view.x = v.x; ST.view.y = v.y; ST.view.s = v.s;
+    return changed;
+  }
+  function clampNote(n) {   // keep a sticky on its page (never smaller than it is; only position / size past the edge)
+    if (!PAGED() || !n) return false;
+    const e = pageExt(); let ch = false;
+    if (n.w > e.w) { n.w = e.w; ch = true; }
+    if (n.h > e.h) { n.h = e.h; ch = true; }
+    const x = clamp(n.x, e.x, e.x + e.w - n.w), y = clamp(n.y, e.y, e.y + e.h - n.h);
+    if (x !== n.x || y !== n.y) { n.x = x; n.y = y; ch = true; }
+    return ch;
+  }
 
   const host = () => document.getElementById('ibHost');
   const ideaN = () => (typeof ideaNote === 'function' ? ideaNote() : (S.notes || []).find(n => n && n.id === 'ideaboard'));
@@ -194,7 +223,7 @@
   function applySnap(s) {
     const fm = model();
     fm.notes = copy(s.notes); fm.arrows = copy(s.arrows); fm.frames = copy(s.frames); fm.strokes = copy(s.strokes);
-    caches.notes.clear(); caches.tiles.clear(); caches.dirtyTiles.clear(); caches.dirtyNotes.clear();
+    caches.notes.clear(); caches.tiles.clear(); caches.inkDirty = true; caches.dirtyTiles.clear(); caches.dirtyNotes.clear();
     paintAll(); scheduleSave();
   }
   function applyCmd(cmd, dir) {
@@ -339,8 +368,10 @@
     const v = ST.view, pd = NAV.pad / v.s;   // v21fy: the navigation cache paints a margin around the screen
     return { x: v.x - pd, y: v.y - pd, w: (st.clientWidth + 2 * NAV.pad) / v.s, h: (st.clientHeight + 2 * NAV.pad) / v.s };
   }
+  let CLIP = null;   // v21ga: world rect being repainted (only what changed is redrawn)
   function vis(x, y, w, h, pad) {
     const b = viewBox(), p = pad || 24;
+    if (CLIP && !(x + w >= CLIP.x - p && y + h >= CLIP.y - p && x <= CLIP.x + CLIP.w + p && y <= CLIP.y + CLIP.h + p)) return false;
     return x + w >= b.x - p && y + h >= b.y - p && x <= b.x + b.w + p && y <= b.y + b.h + p;
   }
   function noteAt(x, y) {
@@ -434,11 +465,13 @@
     return null;
   }
   function paintNoteBmp(n) {
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    gaStats.noteBmps = (gaStats.noteBmps || 0) + 1;
+    let dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (PAGED() && ST.view.s < 1) dpr = Math.max(0.75, Math.round(dpr * ST.view.s * 4) / 4);   // v21ga
     let rec = caches.notes.get(n.id);
     const w = Math.max(8, n.w), h = Math.max(8, n.h);
     if (!rec || rec.w !== w || rec.h !== h || rec.dpr !== dpr) {
-      rec = { canvas: document.createElement('canvas'), w, h, dpr };
+      rec = { canvas: (rec && rec.canvas) || document.createElement('canvas'), w, h, dpr };   // v21ga: reuse the sticky's canvas
       caches.notes.set(n.id, rec);
     }
     const cv = rec.canvas;
@@ -501,7 +534,7 @@
     drawNoteBody(ctx, n, w, h, false);
     return cv;
   }
-  function invalidateNote(id) { caches.dirtyNotes.add(id); caches.notes.delete(id); }
+  function invalidateNote(id) { caches.dirtyNotes.add(id); if (!PAGED()) caches.notes.delete(id); }   // v21ga: paged mode repaints the same canvas
   function tileKey(tx, ty) { return tx + ',' + ty; }
   function tilesForBox(b) {
     const x0 = Math.floor(b[0] / TILE), y0 = Math.floor(b[1] / TILE);
@@ -511,6 +544,7 @@
     return out;
   }
   function invalidateStroke(s) {
+    if (PAGED()) { caches.inkDirty = true; return; }   // v21ga: one page-ink picture, redrawn once
     tilesForBox(sbb(s)).forEach(([tx, ty]) => caches.dirtyTiles.add(tileKey(tx, ty)));
   }
   function paintTile(tx, ty, strokes) {
@@ -550,18 +584,72 @@
     if (cv.width !== pw || cv.height !== ph) {
       cv.width = pw; cv.height = ph;
       cv.style.width = w + 'px'; cv.style.height = h + 'px';
+      gaStats.canvasAllocs++;
       return true;
     }
     return false;
   }
-  function paintAll() {
-    if (sceneRaf) return;
-    sceneRaf = requestAnimationFrame(() => { sceneRaf = 0; paintScene(); paintMap(); });
+  /* v21ga: free Pencil ink on a page lives in ONE picture the size of the screen (no tiles, no margin).
+     A new stroke is added to it; only erase / undo / page switch redraw it. */
+  function paintPageInk(ctx, vb, strokes) {
+    const dpr = Math.min(2, window.devicePixelRatio || 1), v = ST.view;
+    const k = dpr * v.s;
+    const pw = Math.max(1, Math.round(vb.w * k)), ph = Math.max(1, Math.round(vb.h * k));
+    let rec = caches.ink;
+    const key = vb.x.toFixed(2) + ',' + vb.y.toFixed(2) + ',' + k.toFixed(4);
+    if (!rec) { rec = caches.ink = { canvas: document.createElement('canvas'), key: '' }; }
+    const cv = rec.canvas;
+    const app = caches.inkAppend || [];
+    let full = caches.inkDirty || rec.key !== key || rec.arr !== strokes || strokes.length !== rec.len + app.length;   // any other change (erase, undo, page switch) → redraw
+    if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; gaStats.canvasAllocs++; full = true; }
+    const c = cv.getContext('2d');
+    c.setTransform(k, 0, 0, k, -vb.x * k, -vb.y * k);
+    if (full) {
+      c.clearRect(vb.x, vb.y, vb.w, vb.h);
+      for (const s of strokes) drawStroke(c, s, 0, 0);
+      rec.key = key; caches.inkDirty = false; caches.inkAppend = [];
+      rec.arr = strokes; rec.len = strokes.length;
+      gaStats.inkRedraws++;
+    } else if (caches.inkAppend && caches.inkAppend.length) {
+      for (const s of caches.inkAppend) drawStroke(c, s, 0, 0);
+      caches.inkAppend = []; gaStats.inkAppends++; rec.len = strokes.length;
+    }
+    ctx.drawImage(cv, vb.x, vb.y, vb.w, vb.h);
   }
-  function paintScene(target) {
+  let clipQ = null;   // v21ga: 'full' or a world rect waiting to be repainted
+  let selDrawn = null;   // v21ga: the selection ring currently on the canvas
+  const selKey = () => (ST.sel ? ST.sel.kind + ':' + ST.sel.id : null);
+  // a region repaint is only safe when no selection ring elsewhere would be left behind
+  const regionSafe = (ids) => !selDrawn || (ids && selDrawn.startsWith('note:') && ids.has(selDrawn.slice(5)));
+  function paintAll() {
+    clipQ = 'full';
+    if (sceneRaf) return;
+    sceneRaf = requestAnimationFrame(flushScene);
+  }
+  function flushScene() { sceneRaf = 0; const c = clipQ; clipQ = null; paintScene(undefined, c && c !== 'full' ? c : null); paintMap(); }
+  function unionRect(a, b) { if (!a) return b; if (!b) return a; const x = Math.min(a.x, b.x), y = Math.min(a.y, b.y); return { x, y, w: Math.max(a.x + a.w, b.x + b.w) - x, h: Math.max(a.y + a.h, b.y + b.h) - y }; }
+  function paintRegion(r) {   // v21ga: repaint only this world rect (falls back to a full paint off a page)
+    if (!PAGED() || !r || !regionSafe(null)) return paintAll();
+    if (clipQ !== 'full') clipQ = unionRect(clipQ, r);
+    if (sceneRaf) return;
+    sceneRaf = requestAnimationFrame(flushScene);
+  }
+  // world box of some stickies + every arrow touching them (+ arrowheads, selection ring)
+  function regionOf(ids) {
+    const fm = model(); let r = null;
+    for (const n of fm.notes) if (ids.has(n.id)) r = unionRect(r, { x: n.x, y: n.y, w: n.w, h: n.h });
+    for (const a of fm.arrows) if (ids.has(a.from) || ids.has(a.to)) { const p = arrowPts(a); if (p) r = unionRect(r, { x: Math.min(p[0], p[2]), y: Math.min(p[1], p[3]), w: Math.abs(p[2] - p[0]), h: Math.abs(p[3] - p[1]) }); }
+    if (ST.g && ST.g.typ === 'moveFrame' && ST.g.frame) { const f = ST.g.frame; r = unionRect(r, { x: f.x, y: f.y - 30, w: f.w, h: f.h + 30 }); }
+    if (!r) return null;
+    const pad = 24 / ST.view.s;
+    return { x: r.x - pad, y: r.y - pad, w: r.w + 2 * pad, h: r.h + 2 * pad };
+  }
+  function paintScene(target, clip) {
     const cv = target || baseCv(), st = stageEl(); if (!cv || !st || !mounted) return;
     if (!target && NAV.soft) navDropSoft();   // v21fz
-    if (!target && !NAV.on && !strokeActive()) { NAV.warmView = null; warmSchedule(); }   // content or view may have changed
+    if (!target && !NAV.on && !strokeActive() && !PAGED()) { NAV.warmView = null; warmSchedule(); }   // content or view may have changed
+    if (!target) gaStats.fullPaints++;
+    const __t0 = performance.now();
     const pd = target ? NAV.pad : 0;
     const w = st.clientWidth + 2 * pd, h = st.clientHeight + 2 * pd;
     if (!target) {
@@ -571,7 +659,12 @@
     const dpr = (target && NAV.cv && target === NAV.cv && NAV.dprUsed) ? NAV.dprUsed : Math.min(2, window.devicePixelRatio || 1);   // v21fy: the moving copy can be a lower-resolution picture
     const ctx = cv.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, w, h);
+    if (clip && !target) {   // v21ga: repaint one region only
+      const v0 = ST.view, cx = Math.floor((clip.x - v0.x) * v0.s), cy = Math.floor((clip.y - v0.y) * v0.s);
+      const cw = Math.ceil(clip.w * v0.s) + 2, ch = Math.ceil(clip.h * v0.s) + 2;
+      ctx.save(); ctx.beginPath(); ctx.rect(cx, cy, cw, ch); ctx.clip(); ctx.clearRect(cx, cy, cw, ch);
+      CLIP = clip; gaStats.regionPaints = (gaStats.regionPaints || 0) + 1;
+    } else { clip = null; ctx.clearRect(0, 0, w, h); }
     if (target) {   // v21fy: the moving copy is opaque (same paper colour), so the board canvas underneath can stay as it is
       ctx.fillStyle = getComputedStyle(st).backgroundColor || '#f6f3ec'; ctx.fillRect(0, 0, w, h);
     }
@@ -580,6 +673,11 @@
     ctx.translate(pd - v.x * v.s, pd - v.y * v.s);
     ctx.scale(v.s, v.s);
     const fm = model();
+    if (PAGED() && !target) {   // v21ga: the page itself
+      const e = pageExt();
+      ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.10)'; ctx.shadowBlur = 10 / v.s * v.s; ctx.shadowOffsetY = 1;
+      ctx.fillStyle = '#fffdf8'; ctx.fillRect(e.x, e.y, e.w, e.h); ctx.restore();
+    }
     // frames under notes
     for (const f of fm.frames) {
       if (NAV.skipFrame && NAV.skipFrame === f.id) continue;
@@ -604,6 +702,8 @@
     }
     // free ink tiles
     const vb = viewBox();
+    if (PAGED() && !target) paintPageInk(ctx, vb, fm.strokes);
+    else {
     const tx0 = Math.floor(vb.x / TILE) - 1, ty0 = Math.floor(vb.y / TILE) - 1;
     const tx1 = Math.floor((vb.x + vb.w) / TILE) + 1, ty1 = Math.floor((vb.y + vb.h) / TILE) + 1;
     for (let ty = ty0; ty <= ty1; ty++) for (let tx = tx0; tx <= tx1; tx++) {
@@ -611,6 +711,7 @@
       if (caches.dirtyTiles.has(key) || !caches.tiles.has(key)) paintTile(tx, ty, fm.strokes);
       const rec = caches.tiles.get(key); if (!rec) continue;
       ctx.drawImage(rec.canvas, tx * TILE, ty * TILE, TILE, TILE);
+    }
     }
     // notes (cached bitmaps)
     for (const n of fm.notes) {
@@ -634,8 +735,11 @@
       }
     }
     ctx.restore();
+    if (clip) { ctx.restore(); CLIP = null; }
+    if (!target) selDrawn = selKey();
     if (target && NAV.skip && !NAV.drag) dragDrawMoving(ctx, pd);   // v21fz: a drag cache leaves the dragged stickies out (they are drawn on the live layer)
     if (!target && !strokeActive()) placeSelChrome();
+    if (!target) { const d = performance.now() - __t0; gaStats.paintMsMax = Math.max(gaStats.paintMsMax || 0, d); (gaStats.paintMs || (gaStats.paintMs = [])).push(+d.toFixed(1)); if (gaStats.paintMs.length > 40) gaStats.paintMs.shift(); }
   }
   /* v21fn: selection bar (Open · Delete) and a corner resize handle for the selected note */
   function placeSelChrome() {
@@ -868,6 +972,7 @@
     ctx.strokeRect(vb.x * sc + ox, vb.y * sc + oy, vb.w * sc, vb.h * sc);
   }
   function fitToScreen() {
+    if (PAGED()) { applyPageView(); paintAll(); return; }   // v21ga
     const st = stageEl(); if (!st) return;
     const b = worldBounds();
     const s = clamp(Math.min(st.clientWidth / Math.max(200, b.w), st.clientHeight / Math.max(200, b.h)) * 0.92, 0.2, 2.2);
@@ -890,6 +995,7 @@
       titleInk: opt.titleInk || [],
       z: fm.notes.length
     };
+    clampNote(n);   // v21ga
     fm.notes.push(n);
     invalidateNote(n.id);
     paintAll(); scheduleSave();
@@ -1077,6 +1183,16 @@
   }
   function dragBegin() {
     const ids = dragIds(); if (!ids) return false;
+    if (PAGED()) {   // v21ga
+      NAV.on = true; NAV.drag = true; NAV.skip = ids;
+      NAV.skipFrame = ST.g && ST.g.typ === 'moveFrame' && ST.g.frame ? ST.g.frame.id : null;
+      NAV.region0 = regionOf(ids);
+      if ((sceneRaf && clipQ === 'full') || !regionSafe(ids) || !NAV.region0) { if (sceneRaf) cancelAnimationFrame(sceneRaf); sceneRaf = 0; clipQ = null; paintScene(); }
+      else paintScene(undefined, NAV.region0);   // only the sticky's own area is redrawn (without it)
+      const hs = host(); if (hs) hs.querySelectorAll('.fm-sel-bar, .fm-resize').forEach(x => { x.hidden = true; });
+      dragPaintLive();
+      return true;
+    }
     navCancelSharp();
     if (NAV.soft) { navDropSoft(); paintScene(); }   // v21fz: finish the sharp board before a drag
     NAV.on = true; NAV.drag = true; NAV.skip = ids;
@@ -1097,6 +1213,16 @@
   }
   function dragEnd() {
     if (!NAV.drag) return;
+    if (PAGED()) {   // v21ga
+      const ids = NAV.skip, r = ids ? regionOf(ids) : null;
+      NAV.drag = false; NAV.on = false; NAV.skip = null; NAV.skipFrame = null;
+      if (NAV.raf) { cancelAnimationFrame(NAV.raf); NAV.raf = 0; }
+      const full = !r || clipQ === 'full';
+      if (sceneRaf) { cancelAnimationFrame(sceneRaf); sceneRaf = 0; }
+      const r2 = full ? null : unionRect(unionRect(r, NAV.region0), clipQ);   // also the start area: the selection ring / arrows left it
+      clipQ = null;
+      paintScene(undefined, r2); clearLive(); return;
+    }
     NAV.dragSkipLast = NAV.skip || NAV.dragIdsLast; NAV.dragSkipFrameLast = NAV.skipFrame;
     NAV.drag = false; NAV.skip = null; NAV.skipFrame = null; NAV.warmImg = null; NAV.warmView = null;
     if (NAV.raf) { cancelAnimationFrame(NAV.raf); NAV.raf = 0; }
@@ -1119,6 +1245,7 @@
     }, delay == null ? 220 : delay);
   }
   function warmBuild() {
+    if (PAGED()) return;   // v21ga: no off-screen board copy on a page
     if (!mounted || NAV.on || NAV.soft || strokeActive() || warmReady()) return;   // v21fz: the soft picture on screen must not be repainted
     const st = stageEl(); if (!st || !st.clientWidth) return;
     const cv = navCanvas();
@@ -1154,6 +1281,7 @@
   }
   function navBegin() {
     if (NAV.on) return;
+    if (PAGED()) return;   // v21ga: a page never pans or zooms
     const st = stageEl(), base = baseCv(), live = liveCv(); if (!st || !base) return;
     navCancelSharp();
     warmCancel();
@@ -1243,11 +1371,66 @@
   function navTouch() { if (NAV.on) navSchedule(); }
   window.addEventListener('pointerdown', () => { if (NAV.soft) { try { navFlushSoft(); } catch (err) { console.warn('v21fz sharp', err); } } }, true);
 
+  /* ---------- v21ga: pointer state heals itself ----------
+     iOS can swallow a pointerup (Control Center / app switch / system swipe / palm). Before v21ga that left a ghost
+     finger in ST.ptrs: every later one-finger swipe became a pinch and the board looked frozen. */
+  function healPointers(why) {
+    const g = ST.g;
+    if (g) {
+      if (g.timer) clearTimeout(g.timer);
+      if (g.holdT) { clearTimeout(g.holdT); g.holdT = 0; }
+      if (/^(ink|erase|moveNote|moveFrame|resize)$/.test(g.typ)) {   // keep what was written / moved: finish it normally
+        const p = ST.ptrs.get(g.pid) || {};
+        const keep = ST.ptrs.get(g.pid);
+        ST.ptrs.clear(); if (keep) ST.ptrs.set(g.pid, keep);
+        try { onUp({ pointerId: g.pid, pointerType: p.typ || 'touch', clientX: p.x || 0, clientY: p.y || 0, type: 'pointercancel', ga: why }); } catch (err) { console.warn('v21ga heal', err); }
+      }
+    }
+    ST.ptrs.clear(); ST.g = null; ST.stroke = false;
+    if (NAV.drag) { try { dragEnd(); } catch (_) {} }
+    if (NAV.raf) { cancelAnimationFrame(NAV.raf); NAV.raf = 0; }
+    if (NAV.on) { NAV.on = false; NAV.drag = false; NAV.skip = null; NAV.skipFrame = null; }
+    const st = stageEl(), base = baseCv(), live = liveCv();
+    if (st) st.classList.remove('fy-moving', 'fm-grabbing', 'fy-inking');
+    [base, live].forEach(cv => { if (cv) { cv.style.transform = ''; cv.style.willChange = ''; } });
+    if (live) live.style.visibility = '';
+    if (NAV.cv) { NAV.cv.style.transform = ''; NAV.cv.classList.add('fy-warm'); }
+    if (PAGED()) applyPageView();
+    clearLive();
+    if (mounted) paintAll();
+    gaStats.heals++;
+  }
+  function pruneStale(e) {
+    if (!ST.ptrs.size) return;
+    // a primary touch means no other finger is really down: anything left over is a ghost
+    if (e.pointerType === 'touch' && e.isPrimary) {
+      let stale = false;
+      for (const [id, p] of ST.ptrs) if (p.typ === 'touch' && id !== e.pointerId) stale = true;
+      if (stale) {
+        gaStats.stalePrunes++;
+        if (ST.g && ST.g.typ !== 'ink' && ST.g.typ !== 'erase') healPointers('stale');
+        else for (const [id, p] of [...ST.ptrs]) if (p.typ === 'touch') ST.ptrs.delete(id);
+      }
+    }
+    // a new Pencil touch while an old Pencil stroke never ended
+    if (e.pointerType === 'pen' && ST.g && /^(ink|erase|penHeld)$/.test(ST.g.typ) && ST.g.pid !== e.pointerId) { gaStats.stalePrunes++; healPointers('pen'); }
+  }
+  function onLostCapture(e) {
+    if (!ST.ptrs.has(e.pointerId)) return;   // normal: pointerup already ran
+    if (ST.g && ST.g.pid === e.pointerId) healPointers('lostcapture');
+    else ST.ptrs.delete(e.pointerId);
+  }
+  function healIfBusy(why) { if (ST.g || ST.ptrs.size || NAV.on) healPointers(why); }
+  window.addEventListener('blur', () => healIfBusy('blur'));
+  window.addEventListener('pagehide', () => healIfBusy('pagehide'));
+  document.addEventListener('visibilitychange', () => { if (document.hidden) healIfBusy('hidden'); });
+
   /* ---------- pointer ---------- */
   function onDown(e) {
     if (!mounted || !isIdeasOpen()) return;
     if (e.target && e.target.closest && e.target.closest('.fm-tools, .fm-overflow, .fm-lasso-menu, .fm-fit, .fm-map, .fm-sel-bar, .fm-resize, .fn-insert-pop')) return;
     const stage = stageEl(); if (!stage) return;
+    pruneStale(e);   // v21ga
     const palm = isPalm(e);
     ST.ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY, typ: e.pointerType, t: Date.now(), palm });
     if (palm) {   // v21fy: a resting palm is not a finger — it never starts a pinch or stops the finger that is moving the board
@@ -1364,7 +1547,7 @@
     ST.g = { typ: 'frame', pid: e.pointerId, x0: wx, y0: wy, x1: wx, y1: wy };
   }
   function startMoveNote(n, wx, wy) {
-    ST.g = { typ: 'moveNote', pid: ST.g && ST.g.pid, note: n, lx: wx, ly: wy, from: { x: n.x, y: n.y } };
+    ST.g = { typ: 'moveNote', pid: ST.g && ST.g.pid, note: n, lx: wx, ly: wy, ox: wx, oy: wy, from: { x: n.x, y: n.y } };
     ST.sel = { kind: 'note', id: n.id };
     const st = stageEl(); if (st) st.classList.add('fm-grabbing');
     dragBegin();
@@ -1375,6 +1558,7 @@
     dragBegin();
   }
   function startPinch() {
+    if (PAGED()) return;   // v21ga: no zoom on a page; a second finger is ignored (the first one keeps its sticky)
     if (ST.g && ST.g.timer) clearTimeout(ST.g.timer);
     if (NAV.drag) {   // v21fy: a second finger during a sticky drag / resize finishes that drag cleanly first
       const g = ST.g; NAV.drag = false; NAV.skip = null; NAV.skipFrame = null; clearLive();
@@ -1461,7 +1645,8 @@
       if (Math.hypot(e.clientX - g.cx, e.clientY - g.cy) > HOLD_SLOP) {
         clearTimeout(g.timer);
         // v21fy: a finger that moves straight away pans the board (it used to cancel and do nothing)
-        if (e.pointerType === 'touch' || e.pointerType === 'mouse') startPan(g, e);
+        if (PAGED()) ST.g = { typ: 'idle', pid: g.pid };   // v21ga: a page does not pan — the swipe does nothing
+        else if (e.pointerType === 'touch' || e.pointerType === 'mouse') startPan(g, e);
         else ST.g = null;
       }
       return;
@@ -1508,13 +1693,19 @@
       const n = g.note, dx = (e.clientX - g.cx) / ST.view.s, dy = (e.clientY - g.cy) / ST.view.s;
       if (g.aspect) { const w = g.from.w + Math.max(dx, dy * g.aspect); resizeNote(n, w, w / g.aspect); if (n.w / n.h !== g.aspect) n.h = Math.round(n.w / g.aspect); }
       else resizeNote(n, g.from.w + dx, g.from.h + dy);
+      if (PAGED()) { const e2 = pageExt(); if (n.x + n.w > e2.x + e2.w) n.w = Math.max(60, e2.x + e2.w - n.x); if (n.y + n.h > e2.y + e2.h) n.h = Math.max(50, e2.y + e2.h - n.y); }   // v21ga
       NAV.dirty = true; if (!NAV.on) navBegin(); else navSchedule();
       e.preventDefault();
       return;
     }
     if (g.typ === 'moveNote' && g.note) {
       const dx = wx - g.lx, dy = wy - g.ly;
-      moveNote(g.note, dx, dy); g.lx = wx; g.ly = wy;
+      if (PAGED()) {   // v21ga: follow the finger exactly, stop at the page edge
+        const e2 = pageExt(), n = g.note;
+        const tx = clamp(g.from.x + (wx - g.ox), e2.x, e2.x + e2.w - n.w), ty = clamp(g.from.y + (wy - g.oy), e2.y, e2.y + e2.h - n.h);
+        moveNote(n, tx - n.x, ty - n.y);
+      } else moveNote(g.note, dx, dy);
+      g.lx = wx; g.ly = wy;
       NAV.dirty = true; if (!NAV.on) navBegin(); else navSchedule();
       e.preventDefault();
       return;
@@ -1548,11 +1739,15 @@
       } else {
         // stroke was in world coords already (origin 0,0)
         model().strokes.push(s);
-        invalidateStroke(s);
+        if (PAGED()) (caches.inkAppend || (caches.inkAppend = [])).push(s);   // v21ga: add, do not redraw
+        else invalidateStroke(s);
       }
       pushCmd({ typ: 'addStroke', noteId: g.note && g.note.id, frameId: g.frame && g.frame.id, stroke: copy(s) });
       ST.stroke = false; ST.g = null; inkLayer(false);
-      clearLive(); paintAll();
+      clearLive();
+      if (PAGED() && g.note) paintRegion(regionOf(new Set([g.note.id])));   // v21ga
+      else if (PAGED() && !g.frame) { const b = sbb(s); paintRegion({ x: b[0] - 4, y: b[1] - 4, w: b[2] - b[0] + 8, h: b[3] - b[1] + 8 }); }
+      else paintAll();
       scheduleSave();
       if (ST.resizePending) { ST.resizePending = false; sizeCanvases(); paintAll(); }
       if (g.note && window.V21fy && V21fy.growAfterStroke) { try { V21fy.growAfterStroke(g); } catch (err) { console.warn('v21fy grow', err); } }   // v21fy: a sticky grows to fit its handwriting
@@ -1845,7 +2040,7 @@
       '<button type="button" class="fm-fit" aria-label="Fit to screen" title="Fit to screen">' + icon('fit') + '</button>' +
       '<div class="fm-map" aria-label="Board overview"><canvas></canvas></div>' +
       overflowHTML() + '</div>';
-    mounted = true;
+    mounted = true; gaStats.mounts++;
     bindChrome();
     sizeCanvases();
     bindStage();
@@ -1854,6 +2049,7 @@
     const st = stageEl(), base = baseCv(), live = liveCv();
     if (!st || !base || !live) return;
     if (strokeActive()) { ST.resizePending = true; stats.midStrokeRebuilds++; return; }
+    if (PAGED()) { applyPageView(); st._gaSize = st.clientWidth + 'x' + st.clientHeight; }   // v21ga
     ensureCanvasSize(base, st.clientWidth, st.clientHeight);
     ensureCanvasSize(live, st.clientWidth, st.clientHeight);
   }
@@ -1864,9 +2060,11 @@
     window.addEventListener('pointermove', onMove, { capture: true });
     window.addEventListener('pointerup', onUp, { capture: true });
     window.addEventListener('pointercancel', onUp, { capture: true });
+    st.addEventListener('lostpointercapture', onLostCapture);   // v21ga
     st.addEventListener('wheel', ev => {
       if (!isIdeasOpen()) return;
       ev.preventDefault();
+      if (PAGED()) return;   // v21ga
       const [wx, wy] = screenToWorld(ev.clientX, ev.clientY);
       const ns = clamp(ST.view.s * (ev.deltaY > 0 ? 0.92 : 1.08), 0.2, 4);
       const r = st.getBoundingClientRect();
@@ -1941,8 +2139,19 @@
     });
     const find = ov.querySelector('#fmFind');
     find.addEventListener('input', () => renderHits(find.value));
-    const ro = new ResizeObserver(() => { if (!strokeActive()) { sizeCanvases(); paintAll(); } else ST.resizePending = true; });
-    ro.observe(stageEl());
+    // v21ga: ONE observer for the life of the app (was a new one per mount), and only a real size change repaints
+    if (!window.__gaRO) {
+      window.__gaRO = new ResizeObserver(() => {
+        gaStats.roFires++;
+        const st = stageEl(); if (!st) return;
+        const sz = st.clientWidth + 'x' + st.clientHeight;
+        if (st._gaSize === sz) return;
+        if (strokeActive() || NAV.drag) { ST.resizePending = true; return; }
+        st._gaSize = sz; gaStats.resizes++;
+        applyPageView(); sizeCanvases(); paintAll();
+      });
+    }
+    window.__gaRO.disconnect(); window.__gaRO.observe(stageEl());
   }
   function toggleOverflow() {
     const ov = host() && host().querySelector('.fm-overflow'); if (!ov) return;
@@ -1996,7 +2205,9 @@
     const pg = ideaPg();
     if (pg) migrate(pg);
     if (!mounted || !host() || !host().querySelector('.fm-root')) mountDOM();
+    document.body.classList.toggle('ga-paged', PAGED());
     slimChrome(true);
+    if (typeof EXT.beforeOpen === 'function') { try { EXT.beforeOpen(); } catch (err) { console.warn('v21ga open', err); } }
     sizeCanvases();
     paintAll();
     syncUndoBtns();
@@ -2119,7 +2330,7 @@
       const sides = bestSides(a, b);
       fm.arrows.push({ id: 'perf-a' + i, from: a.id, to: b.id, fromSide: sides[0], toSide: sides[1], color: '#4f46e5' });
     }
-    caches.notes.clear(); caches.tiles.clear();
+    caches.notes.clear(); caches.tiles.clear(); caches.inkDirty = true;
     paintAll();
     return { notes: fm.notes.length, arrows: fm.arrows.length };
   }
@@ -2143,10 +2354,19 @@
     setNoteColor: (c) => { ST.noteColor = c; },
     setPen: (c, w) => { if (c) ST.penColor = c; if (w) ST.penWidth = w; },
     lassoToNote, hideOverflow, toggleOverflow, snapshotOldBoard, showLassoMenu,
-    strokeBox: sbb, clearCaches: () => { caches.notes.clear(); caches.tiles.clear(); caches.dirtyTiles.clear(); caches.dirtyNotes.clear(); },
+    strokeBox: sbb, clearCaches: () => { caches.notes.clear(); caches.tiles.clear(); caches.inkDirty = true; caches.dirtyTiles.clear(); caches.dirtyNotes.clear(); },
     stageEl, baseCv, liveCv,
     // v21fn
     EXT, isMedia, invalidateNote, pushUndo, pushCmd, noteById, noteAt, viewBox, deleteNote, resizeNote, frameOf,
-    select: (id) => { ST.sel = id ? { kind: 'note', id } : null; paintAll(); }, hideInsert, placeSelChrome
+    select: (id) => { ST.sel = id ? { kind: 'note', id } : null; paintAll(); }, hideInsert, placeSelChrome,
+    // v21ga
+    applyPageView, pageExt, clampNote, healPointers, gaStats, caches, NAV, syncUndoBtns,
+    undoState: () => ({ stack: undo.stack, redo: undo.redo }),
+    setUndoState: (u) => { undo.stack = (u && u.stack) || []; undo.redo = (u && u.redo) || []; syncUndoBtns(); },
+    resetPageCaches: () => {
+      caches.tiles.clear(); caches.dirtyTiles.clear(); caches.inkDirty = true; caches.inkAppend = [];
+      if (caches.notes.size > 120) { const keep = new Set(model().notes.map(n => n.id)); for (const id of [...caches.notes.keys()]) if (!keep.has(id)) caches.notes.delete(id); }
+    },
+    flushPaint: () => { if (sceneRaf) { cancelAnimationFrame(sceneRaf); sceneRaf = 0; } paintScene(); }
   };
 })();

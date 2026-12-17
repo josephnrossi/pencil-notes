@@ -1,0 +1,29 @@
+/* v21ga — Idea Board pages */
+body.ga-paged #ibHost .fm-stage { background: #e9e5dc; cursor: default; }
+body.ga-paged #ibHost .fm-fit,
+body.ga-paged #ibHost .fm-map,
+body.ga-paged #ibHost .fy-nav,
+body.ga-paged #ibHost .fz-hint { display: none !important; }
+/* the frosted toolbar blur was re-composited on every frame under the Pencil; a solid bar looks the same */
+#ibHost .fm-tools { backdrop-filter: none; -webkit-backdrop-filter: none; background: #fffdf8; }
+/* page bar: bottom-left, away from the + Sticky button and the writing hand */
+#ibHost .ga-pagebar {
+  position: absolute; left: 14px; bottom: 22px; z-index: 30;
+  display: flex; align-items: center; gap: 4px; padding: 5px;
+  background: #fffdf8; border: 1px solid rgba(60,60,80,.14); border-radius: 30px;
+  box-shadow: 0 4px 16px rgba(30,30,50,.16);
+  font: 600 15px/1 -apple-system, system-ui, sans-serif; color: #1d1d1f;
+  touch-action: manipulation; -webkit-user-select: none; user-select: none;
+}
+#ibHost .ga-pagebar button {
+  min-width: 50px; height: 50px; border: 0; border-radius: 25px; padding: 0 14px;
+  background: #f1eee7; color: #1d1d1f; font: 650 15px/1 -apple-system, system-ui, sans-serif; cursor: pointer;
+}
+#ibHost .ga-pagebar button[hidden] { display: none; }
+#ibHost .ga-pagebar .ga-prev, #ibHost .ga-pagebar .ga-next { font-size: 26px; font-weight: 500; padding: 0; width: 50px; }
+#ibHost .ga-pagebar button:disabled { opacity: .35; cursor: default; }
+#ibHost .ga-pagebar button:active:not(:disabled) { transform: scale(.96); }
+#ibHost .ga-pagebar .ga-count { min-width: 58px; text-align: center; font-variant-numeric: tabular-nums; }
+#ibHost .ga-pagebar .ga-add { background: #4f46e5; color: #fff; }
+#ibHost .ga-pagebar .ga-add b { font-size: 18px; font-weight: 700; margin-right: 2px; }
+#ibHost .ga-pagebar .ga-del { background: transparent; color: #b42318; font-size: 13.5px; }
