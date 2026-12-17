@@ -1066,7 +1066,9 @@
      Before v21fy the board could only be moved with two fingers, and every sticky drag / resize repainted the whole
      screen on each move. Now one finger pans, and while fingers pan, zoom, drag or resize, the board is shown by sliding /
      scaling a cached picture (one GPU blit per frame). The sharp picture is painted once the fingers rest. */
-  const PALM_PX = 40;          // a touch this wide is a palm, not a finger
+  // v21gb: iPad Safari reports a normal fingertip as 40–60 px wide (2 × UITouch.majorRadius), so 40 px turned
+  // ordinary fingers into "palms" and they were ignored. Only a really broad contact is a palm now.
+  const PALM_PX = 72;          // a touch this wide is a palm, not a finger
   const isPalm = e => e.pointerType === 'touch' && Math.max(e.width || 0, e.height || 0) >= PALM_PX;
   const fingers = () => [...ST.ptrs.values()].filter(p => !p.palm);
   function dragIds() {
@@ -1416,6 +1418,10 @@
     if (e.pointerType === 'pen' && ST.g && /^(ink|erase|penHeld)$/.test(ST.g.typ) && ST.g.pid !== e.pointerId) { gaStats.stalePrunes++; healPointers('pen'); }
   }
   function onLostCapture(e) {
+    // v21gb: iPad WebKit implicitly captures a touch to the canvas it lands on; our stage.setPointerCapture()
+    // then fires lostpointercapture on that canvas (bubbling to the stage) while the finger is still down.
+    // That is a capture hand-over, not a lost touch — only the stage's own capture being lost counts.
+    if (e.target !== e.currentTarget) return;
     if (!ST.ptrs.has(e.pointerId)) return;   // normal: pointerup already ran
     if (ST.g && ST.g.pid === e.pointerId) healPointers('lostcapture');
     else ST.ptrs.delete(e.pointerId);
@@ -1431,7 +1437,9 @@
     if (e.target && e.target.closest && e.target.closest('.fm-tools, .fm-overflow, .fm-lasso-menu, .fm-fit, .fm-map, .fm-sel-bar, .fm-resize, .fn-insert-pop')) return;
     const stage = stageEl(); if (!stage) return;
     pruneStale(e);   // v21ga
-    const palm = isPalm(e);
+    // v21gb: while the Pencil is writing, any finger/hand contact is a resting palm (never steals the stroke)
+    const penBusy = e.pointerType === 'touch' && ST.g && /^(ink|erase|penHeld)$/.test(ST.g.typ) && ST.ptrs.has(ST.g.pid) && ST.ptrs.get(ST.g.pid).typ === 'pen';
+    const palm = isPalm(e) || penBusy;
     ST.ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY, typ: e.pointerType, t: Date.now(), palm });
     if (palm) {   // v21fy: a resting palm is not a finger — it never starts a pinch or stops the finger that is moving the board
       if (!(ST.g && /^(ink|erase)$/.test(ST.g.typ))) { e.preventDefault(); e.stopPropagation(); }
@@ -1645,7 +1653,10 @@
       if (Math.hypot(e.clientX - g.cx, e.clientY - g.cy) > HOLD_SLOP) {
         clearTimeout(g.timer);
         // v21fy: a finger that moves straight away pans the board (it used to cancel and do nothing)
-        if (PAGED()) ST.g = { typ: 'idle', pid: g.pid };   // v21ga: a page does not pan — the swipe does nothing
+        // v21gb: a page does not pan, so a finger that drags a sticky / frame moves it straight away (no hold needed)
+        if (PAGED() && g.note && noteById(g.note.id)) { startMoveNote(g.note, g.x, g.y); return onMove(e); }
+        else if (PAGED() && g.frame) { startMoveFrame(g.frame, g.x, g.y); return onMove(e); }
+        else if (PAGED()) ST.g = { typ: 'idle', pid: g.pid };   // v21ga: empty page — the swipe does nothing
         else if (e.pointerType === 'touch' || e.pointerType === 'mouse') startPan(g, e);
         else ST.g = null;
       }

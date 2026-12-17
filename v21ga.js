@@ -91,12 +91,12 @@
     const fm = FM(), M = b.fm;
     if (!M.gaId) M.gaId = pid();
     if (!M.gaPage) M.gaPage = pageRectFor(M, b.gaSize || stageSize());
-    fm.setUndoState(undoByPage.get(M.gaId) || { stack: [], redo: [] });
+    if (typeof fm.setUndoState === 'function') fm.setUndoState(undoByPage.get(M.gaId) || { stack: [], redo: [] });
     fm.ST.sel = null; fm.ST.lasso = null;
     const hs = document.getElementById('ibHost'); if (hs) hs.querySelectorAll('.fm-sel-bar, .fm-resize').forEach(x => { x.hidden = true; });
-    fm.resetPageCaches();
-    fm.applyPageView();
-    fm.flushPaint();
+    if (typeof fm.resetPageCaches === 'function') fm.resetPageCaches();
+    if (typeof fm.applyPageView === 'function') fm.applyPageView();
+    if (typeof fm.flushPaint === 'function') fm.flushPaint(); else if (typeof fm.paintAll === 'function') fm.paintAll();
     fm.scheduleSave();
     renderBar();
   }
@@ -104,9 +104,9 @@
     const b = ensurePages(); if (!b) return false;
     if (i < 0 || i >= b.gaPages.length || i === b.gaIndex) return false;
     const fm = FM();
-    if (busy() || (fm.ST.g || fm.ST.ptrs.size)) fm.healPointers('page');
+    if ((busy() || (fm.ST.g || fm.ST.ptrs.size)) && typeof fm.healPointers === 'function') fm.healPointers('page');
     const t0 = performance.now();
-    undoByPage.set(b.fm.gaId, fm.undoState());
+    if (typeof fm.undoState === 'function') undoByPage.set(b.fm.gaId, fm.undoState());
     b.gaPages[b.gaIndex] = b.fm;
     b.fm = b.gaPages[i];
     b.gaPages[i] = null;
@@ -140,7 +140,7 @@
   }
 
   /* ---------- page bar ---------- */
-  let lastDown = { palm: false, t: 0 }, lastAct = 0;
+  let lastDown = { palm: false, t: 0 }, lastAct = 0, palmAt = 0;
   function ensureBar() {
     const root = document.querySelector('#ibHost .fm-root'); if (!root) return null;
     let bar = root.querySelector('.ga-pagebar');
@@ -152,18 +152,40 @@
       '<button type="button" class="ga-next" aria-label="Next page">›</button>' +
       '<button type="button" class="ga-add" aria-label="Add a blank page"><b>＋</b> Page</button>' +
       '<button type="button" class="ga-del" aria-label="Remove this empty page" hidden>Remove</button>';
-    // palm-proof: a wide contact (resting palm) never presses these buttons
-    bar.addEventListener('pointerdown', e => { lastDown = { palm: e.pointerType === 'touch' && Math.max(e.width || 0, e.height || 0) >= 40, t: Date.now() }; e.stopPropagation(); });
-    bar.addEventListener('click', e => {
-      const btn = e.target.closest('button'); if (!btn || btn.disabled) return;
-      e.preventDefault(); e.stopPropagation();
-      if (lastDown.palm && Date.now() - lastDown.t < 1500) return;
+    // v21gb: iPad fingers report 40–60 px contacts, so the v21ga "palm" test (>= 40 px) swallowed every finger tap.
+    // Finger and Pencil both press these buttons; only a really broad contact (resting palm, >= 72 px) is ignored.
+    // The button acts on pointerup (iPad Safari can drop the click after a touch), the click is only a fallback.
+    const act = btn => {
+      if (!btn || btn.disabled || btn.hidden) return;
       if (Date.now() - lastAct < 350) return;   // a double tap does not add two pages
       lastAct = Date.now();
-      if (btn.classList.contains('ga-prev')) go(index() - 1);
-      else if (btn.classList.contains('ga-next')) go(index() + 1);
-      else if (btn.classList.contains('ga-add')) addPage();
-      else if (btn.classList.contains('ga-del')) removeEmptyPage();
+      try {
+        if (btn.classList.contains('ga-prev')) go(index() - 1);
+        else if (btn.classList.contains('ga-next')) go(index() + 1);
+        else if (btn.classList.contains('ga-add')) addPage();
+        else if (btn.classList.contains('ga-del')) removeEmptyPage();
+      } catch (err) { console.warn('v21gb page bar', err); try { if (typeof toast === 'function') toast('Could not change page — reopen the app to finish updating', 2600); } catch (_) {} }
+      renderBar();
+    };
+    bar.addEventListener('pointerdown', e => {
+      const btn = e.target.closest('button');
+      lastDown = { palm: e.pointerType === 'touch' && Math.max(e.width || 0, e.height || 0) >= 72, t: Date.now(), id: e.pointerId, btn, x: e.clientX, y: e.clientY };
+      if (lastDown.palm) palmAt = Date.now();
+      e.stopPropagation();
+    });
+    bar.addEventListener('pointerup', e => {
+      e.stopPropagation();
+      const d = lastDown; lastDown = { palm: false, t: 0 };
+      if (!d.btn || d.id !== e.pointerId || d.palm) return;
+      if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > 24) return;   // slid off: not a tap
+      act(d.btn);
+    });
+    bar.addEventListener('pointercancel', () => { lastDown = { palm: false, t: 0 }; });
+    bar.addEventListener('click', e => {
+      const btn = e.target.closest('button'); if (!btn) return;
+      e.preventDefault(); e.stopPropagation();
+      if (Date.now() - palmAt < 1000) return;   // the click that follows a resting palm
+      act(btn);   // keyboard / pointer-less click; a pointerup that already acted is caught by the 350 ms guard
     });
     root.append(bar);
     return bar;
@@ -174,7 +196,7 @@
     const n = b && b.gaPages ? b.gaPages.length : 1, i = b && b.gaPages ? b.gaIndex : 0;
     bar.querySelector('.ga-count').textContent = (i + 1) + ' / ' + n;
     const prev = bar.querySelector('.ga-prev'), next = bar.querySelector('.ga-next');
-    prev.hidden = next.hidden = n < 2;
+    prev.hidden = next.hidden = false;   // v21gb: always shown so "+ Page" never jumps sideways under the finger
     prev.disabled = i <= 0; next.disabled = i >= n - 1;
     bar.querySelector('.ga-del').hidden = !(n > 1 && b && isEmpty(b.fm));
   }
