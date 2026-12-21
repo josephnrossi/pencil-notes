@@ -1201,10 +1201,14 @@
   function newCalcState() { return { expr: '', entry: '0', result: null, justEq: false, history: [] }; }
   function calcDisplay(st) { return st.justEq && st.result != null ? fmtNum(st.result) : (st.entry || '0'); }
   function fmtNum(n) {
+    // v21gc: results show at most 9 decimal places (rounded), trailing zeros dropped, never "-0" or "1e-10" style text
     if (n == null || !isFinite(n)) return 'Error';
-    const s = Math.abs(n) >= 1e10 || (Math.abs(n) > 0 && Math.abs(n) < 1e-8)
-      ? n.toExponential(6) : (roundCalc(n).toString());
-    return s;
+    const a = Math.abs(n);
+    let s;
+    if (a >= 1e21) s = a.toLocaleString('en-US', { useGrouping: false, maximumFractionDigits: 0 });
+    else { s = a.toFixed(9); if (s.indexOf('.') >= 0) s = s.replace(/0+$/, '').replace(/\.$/, ''); }
+    if (!/[1-9]/.test(s)) return '0';
+    return (n < 0 ? '-' : '') + s;
   }
   function roundCalc(n) { return Math.round(n * 1e12) / 1e12; }
   function parseNum(s) {
