@@ -247,8 +247,7 @@
     if (L.head) {
       ctx.fillStyle = c.ink; ctx.font = '700 32px ' + f; ctx.fillText('Daily To-Do', K.X + 4, 62);
       ctx.strokeStyle = c.edge; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(K.X, 90); ctx.lineTo(K.X + K.W, 90); ctx.stroke();
-      lab(ctx, c, 'Date', L.date.x + 2, L.date.y + 16);
-      ctx.strokeStyle = c.rule; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(L.date.x + 56, L.date.y + L.date.h - 12); ctx.lineTo(L.date.x + L.date.w, L.date.y + L.date.h - 12); ctx.stroke();
+      // v21ge: the printed DATE label + line at the top right of the Daily To-Do is removed (Joseph, Dec 21). Background only — no page data changes.
     } else {
       ctx.fillStyle = c.gray; ctx.font = '700 20px ' + f; ctx.fillText('Daily To-Do · continued', K.X + 4, 52);
       ctx.strokeStyle = c.edge; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(K.X, 64); ctx.lineTo(K.X + K.W, 64); ctx.stroke();
