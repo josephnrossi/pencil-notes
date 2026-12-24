@@ -1,7 +1,7 @@
 {
  "schema": "pencil-sales-leads/1",
- "generated_et": "2026-12-23 06:30 ET",
- "generated_iso": "2026-12-23T11:29:56+00:00",
+ "generated_et": "2026-12-24 06:29 ET",
+ "generated_iso": "2026-12-24T11:29:04+00:00",
  "notice": "Gilman Brothers, The Gilman Brothers Company and the product names INFINITY®, EAGLECELL®, InSite®, Reveal®, Ryno Board®, Gilco®, MountCor®, Resilient® and ADHERE™ are trademarks or registered trademarks of The Gilman Brothers Company. Printer, retailer, restaurant and brand names are trademarks of their respective owners; listing does not imply endorsement or a business relationship beyond the linked public source. Product fit is a suggestion. Public-source research for demo and internal sales planning only — no contact details are stored.",
  "sources": [
   {
@@ -13802,6 +13802,493 @@
  ],
  "news": [
   {
+   "id": "8cda0f5d6d3c",
+   "date_et": "2026-12-24 02:02 ET",
+   "published_iso": "2026-12-24T07:02+00:00",
+   "type": "expansion",
+   "segment": "Grocery",
+   "source": "Richmond BizSense",
+   "title": "Retail Recap: Grocery stores and other retailers expanded locally in 2026 - Richmond BizSense",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNOUQwcTEzRjJIWnlGUU9pQktsM0lFQlBuRXREVXR1b2pGUWVuSmRrNE9FVXk0eGpYSTdlRXdoUGNfLVcyOEZhZGNMTmMzdHl1NXJWOVN2VVJmNHAtQ2RmcTRlbnh2eElsVHJoWDdackdpbXFjTFY3QWgxbUlMNzY4b20wVFdkRVY1WkY2V09zNDR6YWtQVEFhUmpzNm5CU2xaMmhlbXpqb3FUUzViaXlWMUR0MA?oc=5",
+   "states": [],
+   "printers": [],
+   "end_users": [],
+   "linked": []
+  },
+  {
+   "id": "994e0f4413ce",
+   "date_et": "2026-12-24 01:12 ET",
+   "published_iso": "2026-12-24T06:12+00:00",
+   "type": "remodel",
+   "segment": "QSR / restaurant",
+   "source": "Digital Boom",
+   "title": "Rebuild My BK: How Burger King’s Remodel Feedback Site Works - Digital Boom",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9aSF9NOEhJdlRlcG9RTnV1TWx3bHpZc184WkkwRDlBYURBdHRETXpDOXZXMWZFSlo4QkJNUjRFQnBPczVkR1cyUTljdzlkb2pYNXEyUlE2Sy1nUnJXWGc?oc=5",
+   "states": [],
+   "printers": [],
+   "end_users": [
+    "Burger King"
+   ],
+   "linked": [
+    "Duggal Visual Solutions → Burger King"
+   ]
+  },
+  {
+   "id": "f43d2645f1b1",
+   "date_et": "2026-12-24 00:47 ET",
+   "published_iso": "2026-12-24T05:47+00:00",
+   "type": "opening",
+   "segment": "QSR / restaurant",
+   "source": "Whatnow",
+   "title": "Mike’s Red Tacos to Open First Location on East Coast in Newton - Whatnow",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPUVc4MWRIWDRKVWpkSldMN0tMZ0hsMXpkaXhReDJORWhzUU4wcjVMZWtPVTdiY21vdUJlREtpbU5pUTdYT1V0S0NKemNZM0RPQmZYNU1KQUdpcmpmYUY0aTY2VEgyMERUTXd3UEhOdlY1Z3h1WG5FMWdURm55bTk3dGRHbjh4ODhreG5SRVpsSjlPdlJYbjEyT2VrV1BXU05FeFVSVA?oc=5",
+   "states": [
+    "MA"
+   ],
+   "printers": [],
+   "end_users": [],
+   "linked": []
+  },
+  {
+   "id": "f6cd09af9188",
+   "date_et": "2026-12-24 00:00 ET",
+   "published_iso": "2026-12-24T05:00+00:00",
+   "type": "opening",
+   "segment": "Grocery",
+   "source": "Bournemouth Echo",
+   "title": "Paralympian welcomes customers to opening of new supermarket - Bournemouth Echo",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOdDZZRDgxRGVoSzMyekd3cTYzVUk1c3FiM1lJUUtOSm1wekNhelFaa0FHWF93ak5KajhPYzNWQmYwa3luY0VJSTcxU0M4bWQ3TGJyNE0xUWtIZUQ0RnFjajJCdmhYejFkTzkyNlh5MlhId2FlZWZZLWV6VUdIUzBTRmlycGtqVVpYVkdUNkRfcFlCWXZxV3NTS3NGQmt0UQ?oc=5",
+   "states": [],
+   "printers": [],
+   "end_users": [],
+   "linked": []
+  },
+  {
+   "id": "5f37dc783b44",
+   "date_et": "2026-12-23 23:23 ET",
+   "published_iso": "2026-12-24T04:23+00:00",
+   "type": "opening",
+   "segment": "QSR / restaurant",
+   "source": "Community Impact",
+   "title": "Juice It Up! opens new location in West U Marketplace | Bellaire - Meyerland - West University - Community Impact",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOSlpXN1JMUlNXUnAzNmlQQk5JNEJTZGRBVE9jbV9UcXQ0dTNFRlhweWJJUWJqVnBuRmpORWc2SnAtVG9PdlNmazRjT19HUmlaSEVhVWNjNXRpNnVaTlRQSXhNdDc4emJVR01hZklkRkZSRzNrWllzV3kwei1vdFFRUk1lMjNKekFieVl3UTBibVRlemZFRllocW9QTXBweUtTU1AtNFZHLUlCVFRJMHhlbkd1RlBFaVZBelZqNHRCaFFmU2pYTF9GWlR3Y3JlX1U?oc=5",
+   "states": [],
+   "printers": [],
+   "end_users": [],
+   "linked": []
+  },
+  {
+   "id": "946456f5fe44",
+   "date_et": "2026-12-23 23:23 ET",
+   "published_iso": "2026-12-24T04:23+00:00",
+   "type": "opening",
+   "segment": "C-store / fuel",
+   "source": "NewsBreak: Local News & Alerts",
+   "title": "Freedom Village: A Holiday Tour That Opens Residents’ Front Doors - NewsBreak: Local News & Alerts",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPek5zUWhreXpDT0dQemh4MmM0YnRKTWwxRTc5VFl5bzQzX1QxazBlcXJjeEU5LTlmOXNVd0FtNXRRR1YtRHFRTnFfUnc5cjhqV1Q0LXhTczFkczhkM3hDMUlMc1g2Q21ueVphOGRkTG1mV0RublFpOFJDeFJVQXFhcExmTlRoZWJBYnN3cUk4YWkzVWdxdXdaTU4tVkpCYTdOLU1CQ193bUdLd2syUnNXM2JIV0dsbThZMnlZZnlFWQ?oc=5",
+   "states": [],
+   "printers": [],
+   "end_users": [
+    "Holiday"
+   ],
+   "linked": []
+  },
+  {
+   "id": "e1e8987efa36",
+   "date_et": "2026-12-23 19:50 ET",
+   "published_iso": "2026-12-24T00:50+00:00",
+   "type": "opening",
+   "segment": "C-store / fuel",
+   "source": "KBZK News",
+   "title": "Town Pump opens larger convenience store and fueling station in Belgrade - KBZK News",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQTnBiQ1pyR2k2WEJCSFdzenA3RDB2NVpMWUFodG03TFhfbEdybWdEZHZLVTlSMUdnckl2VjR5TDU0S3RQY0dST3h6TkhMalctY2F5ZUFzRmltVzVEOGtiMzl4dmUxTUdaN0VOWXU2SHNKcG5hSF8wUlY2dVk4dVdVVkhwU09Demp4ZzVTUkx3TzZiaFRuU0ZUNzFxMW9JQ3M?oc=5",
+   "states": [],
+   "printers": [],
+   "end_users": [],
+   "linked": []
+  },
+  {
+   "id": "7e51850db0f6",
+   "date_et": "2026-12-23 19:17 ET",
+   "published_iso": "2026-12-24T00:17+00:00",
+   "type": "opening",
+   "segment": "C-store / fuel",
+   "source": "Yahoo",
+   "title": "Town Pump opens larger convenience store and fueling station in Belgrade - Yahoo",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPWkZ5SzZwczEtVVZPa0VCdlVUUkIxUEZpaDRtUFh4eWVQaUthODhMcWkyMXJvc3N6STdJeHA5ZmFMQXluV0R6U2syTDk0WEtBaDdUXzhpM1V1b2JUMDh2Y2pkNV9HRk5kMlFWQ29iZGJoRUlpeFZiV2FFYUNHSFVzcHRPSWhIUERXd0hF?oc=5",
+   "states": [],
+   "printers": [],
+   "end_users": [],
+   "linked": []
+  },
+  {
+   "id": "dc8aaaa93dad",
+   "date_et": "2026-12-23 17:11 ET",
+   "published_iso": "2026-12-23T22:11+00:00",
+   "type": "remodel",
+   "segment": "Grocery",
+   "source": "Whatnow",
+   "title": "Albertsons in the Blue Diamond Ranch Center to Undergo Major Renovations - Whatnow",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPNTVyU2JoTnNIMnBpN3p5a3BGSTUwd01ORGNOMEg3RG41Tk1QVzcydXZIX3ViWWhBUS12Z25rcmNZcWN4Mnp5ODNSVnRRUzEyLU9lMG4tTk02VEdzdnl5ZHhGUktPSnVDbXVIdUF5NTBHODFhdXRtUnJQeDNJdmZPOVNmYk9NcUFJdlBIUTNSWmtQQnJ6TlBLNkNIMm9NeE9yaTBHUWVRRVdjSGoyQnBn?oc=5",
+   "states": [],
+   "printers": [],
+   "end_users": [
+    "Albertsons"
+   ],
+   "linked": []
+  },
+  {
+   "id": "e3027116f320",
+   "date_et": "2026-12-23 16:39 ET",
+   "published_iso": "2026-12-23T21:39+00:00",
+   "type": "opening",
+   "segment": "Grocery",
+   "source": "Dealroom",
+   "title": "Virtua opens $8.5M Jersey Shore pavilion as South Jersey rivals circle - Dealroom",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxONjdMa0hIOE9KcjM5bUE1RkNqOEhaZHF0VUR2WFBEc3JjYi1GWXM5bnMtbk02UG9hZ0dSOWhnaV81QjFjc3RtVmpLYXdBRlcxcmVfcVppelhlQkVNRUM2T2QzZHBneTlvcnNydE1La3pKOERMRi1xdUM1UkNvMjdZdGVNWkFrV2JmeWg5Vlh0ODR5a056S0Y0ckR1Y1lPVEM2bEZ1V053?oc=5",
+   "states": [],
+   "printers": [],
+   "end_users": [],
+   "linked": []
+  },
+  {
+   "id": "d03b8ef9f984",
+   "date_et": "2026-12-23 16:30 ET",
+   "published_iso": "2026-12-23T21:30+00:00",
+   "type": "opening",
+   "segment": "Grocery",
+   "source": "Visalia Times-Delta",
+   "title": "Which California stores are open Christmas? Save Mart, Winco, Aldi hours - Visalia Times-Delta",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOQlQyUGJmUXVsdkJ0cUpiMTlBcUJjUHpxbkhtam9JMmc5S3VZUUNpQVlvMHU1N3JzTWZPWV83bTgxaHBmTE9Tb194ZWs1M0JEOFlvdFg4M3liTzJjejJxOVdaMjJ1ZDNBZUxpM0VEbnRLVmtMZW1OVEZVNWtDS1RXRUJpblVDUm92UEx0TkpMRFMzeGRGX2E5emJ5Znh3TUZuanVjd1BqODRnSm05eDVBQU1qVHpBdmJQaHRLdGhlNFZnb2t1WUt3?oc=5",
+   "states": [
+    "CA"
+   ],
+   "printers": [],
+   "end_users": [
+    "Aldi",
+    "Save Mart"
+   ],
+   "linked": [
+    "Miller Zell → ALDI"
+   ]
+  },
+  {
+   "id": "eac7aa8364a6",
+   "date_et": "2026-12-23 16:21 ET",
+   "published_iso": "2026-12-23T21:21+00:00",
+   "type": "closing",
+   "segment": "Grocery",
+   "source": "Patch",
+   "title": "These Grocery Stores On Long Island Are Closing Early On Christmas Eve - Patch",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOcGktSml5NHQ0dlZFQ0dscG91T0tiMk9ndVZJc0JvNk5UeTh4QjFqNjByQXBia3NEZjdaQnZ2ZWk0R1dMZUhtX2tXaDNoV3VGMUJ6eTZpOGU2LUx0YmYtSUFZT1dvUDk2QWNxb3kyMEVrVHpRRlZ4S1JzSlByY0dydEZuRVJoM0ZSaHJDMXlSTW5xNllnaGdoenhDdUJJZ9IBvgFBVV95cUxQYkxnN0JaZ1E5TGMzaHNKbllua2lFcmtoQ0N5ZVZlWTdYRlpud0UyUENOZTNqZDdXbjRjb3hEMHg1UFdLUGhWR3hHUWc5WUp3VF9xN19Ka3BNMmNPNlp0eTZXNDBjRkJ4M21YVmt0dllBMEZDU2Y0ZEVXWHF0SlRsVjdyTlRuZk5rWXJadEZXaEVlOVh6c3liVzZFZUtpaG5GenVKSThreXRwQTJqTkFkTHdMV2phemhMN1FaVFlB?oc=5",
+   "states": [],
+   "printers": [],
+   "end_users": [],
+   "linked": []
+  },
+  {
+   "id": "e917be1ea7ef",
+   "date_et": "2026-12-23 16:20 ET",
+   "published_iso": "2026-12-23T21:20+00:00",
+   "type": "opening",
+   "segment": "Grocery",
+   "source": "Nacionale",
+   "title": "What grocery stores are open on Christmas Day 2026? Trader Joe's, Aldi and Whole Foods are closed - Nacionale",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQbDBRNlFiR0U5TFBVVjNUVExnUElOSGhmOTFmTTNfQjZYTjhEN3lEM0RrTmM0NVl0aUduNTJkQVRTQXVoY0IyYWdoa0NNQmVQLWpQWFU2QkpFV3R4ZnZwRzVfOG1zRU84MHI1T2ZwRVQ5M29HdjNPSk80VHF2b0N1TEVMMmtKQjdtaWV1c00xSjl3S1lwWGg1Y29PNGNKbjlXYmlqNl96SUlOLUVwczlNTUlNLWFxYmVvdGJDQnlB?oc=5",
+   "states": [],
+   "printers": [],
+   "end_users": [
+    "Aldi",
+    "Trader Joe's",
+    "Whole Foods"
+   ],
+   "linked": [
+    "Miller Zell → ALDI"
+   ]
+  },
+  {
+   "id": "4696e4b04592",
+   "date_et": "2026-12-23 14:41 ET",
+   "published_iso": "2026-12-23T19:41+00:00",
+   "type": "opening",
+   "segment": "Grocery",
+   "source": "Sedona.Biz",
+   "title": "A New Year Opens in Color: Sedona Painter Khrystyna Kozyuk’s “Light on the Horizon” Debuts Jan. 1 in West Sedona - Sedona.Biz",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQRUV1TlN4MGFPdjJnY2lSSnFsWXFwZTdVMkZQUnJRV2p3ME43azloVWV2NWVBblhWeC0zbEdTUlJuSU1TbmtpZW9BcG1xRTAzdEFQLWtJdVRRMHhHdnFQZ2tEbFE0dUdYWEYwR0tTNTBXRnZlUTFSclljU1dwTVU3TEVKZzZTVjhWenhIYjZUUG9WTnUxSkE1TUk0dnJjYTVDRFUtMG9rRmRrTWFvUWF2cVhnblVXX2xGUl9FaXlIZnRBbHZXU3c?oc=5",
+   "states": [],
+   "printers": [],
+   "end_users": [],
+   "linked": []
+  },
+  {
+   "id": "ce60a2243c5e",
+   "date_et": "2026-12-23 14:26 ET",
+   "published_iso": "2026-12-23T19:26+00:00",
+   "type": "opening",
+   "segment": "Grocery",
+   "source": "NewsBreak: Local News & Alerts",
+   "title": "Milagro Modern Mexican Kitchen opens in former Don Patron space in Bridgeport - NewsBreak: Local News & Alerts",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQVmN0SXdUZ3Q0ckwySE13R2htd0FvNFlnZUtUMU1Rb25fbm9UMjhneXBMN0VGQWJhbDJ5VFA3b09hZzRpMENUQWVnbEY1c042SEotZ09GS0JLb194SFRPTXF5OEdQT2dDcThEbE5CeGQxVkNDVlBVMTN1RDFHWWVjLTJiemhuYWJtdFM1SlZwT19FZExNeXBRZloyVEZhTnVtdVIzcnRSVmJiVHRJcmx5WV9MSHhoeWpXaFBvZWNoMA?oc=5",
+   "states": [
+    "CT"
+   ],
+   "printers": [],
+   "end_users": [],
+   "linked": []
+  },
+  {
+   "id": "afb1dff4f42f",
+   "date_et": "2026-12-23 14:00 ET",
+   "published_iso": "2026-12-23T19:00+00:00",
+   "type": "opening",
+   "segment": "QSR / restaurant",
+   "source": "Patch",
+   "title": "French-Inspired Cafe Maman Eyes Kentlands Opening In 2027 - Patch",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOeGFfMC1KOW1NUG1VV0VySVRBRlVDV2JsMlczb05abmlHODIwcENmNjA1bFJYWjNyZUotajh0RGVXQUhDdXVOcklMSmszWW5WZWZmYS1GWTJGNVpyNnpScW1ya2pSc3BDeEVLOTlURHIzX05xeVFnZHNDRE1CaXh0LWhBemtacVFNR043TjF3Wkk0dGh5QldrNENB0gGvAUFVX3lxTE9Oa0Q2X2F5UzQ0TVJVVWxDSFRiMDNZM21WVTFPNWE0cUN1YXBSSnJNeThma2FReTlTRzAxT2lzUXlkUEdJbWlCd2VsU3A4R0dXNnIxdkJoYy1KSF9FVkFzamJ3YTlFUC1LWVc3dE55aEJOdFRTRC15NW5PcVZVNExOcllFTWg3MThIeUtISGVnd3FuV05qMVp3UVZJSk9jd1g1cmJ5QWMxVW9sZGpEYW8?oc=5",
+   "states": [],
+   "printers": [],
+   "end_users": [],
+   "linked": []
+  },
+  {
+   "id": "f4e0150ac1d5",
+   "date_et": "2026-12-23 13:43 ET",
+   "published_iso": "2026-12-23T18:43+00:00",
+   "type": "opening",
+   "segment": "Grocery",
+   "source": "Savannah Morning News",
+   "title": "Atlanta's second city-run grocery store opens in time for the holidays - Savannah Morning News",
+   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOM01YbzFIcmxRTDVKbE1vR3h3NW9Ja215U0dCWFl6c19TdVZsRkNFVm96NXQtS3lsbWdXVG0taVN1UTI0Vk5scFdKVGRVUzNkMVZwTVRidEN1ZmZDZDN3MUtkbjNoU0RnY0NEWC0xdzBCUGhfRjhDNlpXMlJOb0FHbXJfQ3I4TVEta1owXzl1cWJlRFptNU5zZ2dMdWJxLUVISFo0WEE3SVhybDlLeXZRSUIxZFYzSmhHV0JJbXRHTC1faDdJOE83dVlWQmdIaTN5V0N0UEFiZDBsMmtrQWpB?oc=5",
+   "states": [
+    "GA"
+   ],
+   "printers": [],
+   "end_users": [],
+   "linked": []
+  },
+  {
+   "id": "d63eaf5c1a4e",
+   "date_et": "2026-12-23 12:40 ET",
+   "published_iso": "2026-12-23T17:40+00:00",
+   "type": "opening",
+   "segment": "QSR / restaurant",
+   "source": "Patch",
+   "title": "Two Salad Restaurants Open In Brandywine - Patch",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9YdXBvUmt6MTFabGRFV0VhRkVFeUdCRVg1VWFjTGxpMllKX1BBX0xJaHVHZ3hJMnpMSGdFNmt3VUxrSmV1ZldOc0E4Q2xnWWhwQ2V0THNRTkg3ZnpqOFlrTW9ZT0swbDhTV0VybDJRNURWNkdWUEFIdkhn0gGPAUFVX3lxTE05OFJVa1RjSTZ4cGI0SG85aW5GWlRaWnhqc3F6Y0FHbUU0WTNoSEs1YzJiQXE5YXp2Z1lncUx5SVpGMzVsbU9MRkJzWVA1bmtROEdEX1M2ZVE3RXZmN25rMF9hLWVXRGxzTWMtU2x5cUVOVEg5Y2RVWWwxcTM5eEhRVEhPaHNRNFZKSHpORXRF?oc=5",
+   "states": [],
+   "printers": [],
+   "end_users": [],
+   "linked": []
+  },
+  {
+   "id": "b23efb6cb168",
+   "date_et": "2026-12-23 11:53 ET",
+   "published_iso": "2026-12-23T16:53+00:00",
+   "type": "opening",
+   "segment": "Grocery",
+   "source": "Birr Metrics",
+   "title": "Carrefour Opens Fourth Ethiopian Store, Taking On a Grocery Market Where Independent Retailers Control 94 Percent of Sales - Birr Metrics",
+   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQY1dzWFRWMHhOcWVEeFBwTkp5STdRamY3Y0gtNlBPeUZoWk9HMnZhbXE0VlhOcW1femxEbTVUQ0kxeXk4a2dEYXctUGpUZlluVW5UWjN5azZXN2ZKXy03LXNFS2RtejhpejVhVDNIUDd4Q0RYNU9RV0k4RVlLdnptWDhUclBPU1VOWW4zd1ZxTVY1RkZFRG1JcU0ySTUxckhzaTJmdEFaVHJtUWhSUWY4c1B2TGpEMm9OdGU1eng3WG9QQjkyMW9NaDNwb1ctTldIRDFRaHA5MGZoRnhHMThZ?oc=5",
+   "states": [],
+   "printers": [],
+   "end_users": [],
+   "linked": []
+  },
+  {
+   "id": "db6ddb271bf5",
+   "date_et": "2026-12-23 11:41 ET",
+   "published_iso": "2026-12-23T16:41+00:00",
+   "type": "opening",
+   "segment": "Grocery",
+   "source": "The Shelby Report",
+   "title": "Second Azalea Fresh Market Opens In Former Super Giant In Atlanta - The Shelby Report",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNenhpLThJRlp2M1pSTEJqdWRBXzEyQnVDV1ZqRUxzc3BoN3lJOVdGQlQ1dFhUZ2YwU1BYZS1hdEtuLUVFYkJTZGJ0azJNTVNsSkozZXRyS09Sa3lFZ18wQWhVVENWeVM0d0tIam1jOWZsR1VMVEFmeWd6Y0h2X2JxN01OVzh5WGs5UHRlS1NwNGlxVzBJRlVEb2EzVjBaU1ZiU2ZvcmRzLW4?oc=5",
+   "states": [
+    "GA"
+   ],
+   "printers": [],
+   "end_users": [],
+   "linked": []
+  },
+  {
+   "id": "6c7816de927c",
+   "date_et": "2026-12-23 11:37 ET",
+   "published_iso": "2026-12-23T16:37+00:00",
+   "type": "opening",
+   "segment": "C-store / fuel",
+   "source": "Lake Powell Chronicle",
+   "title": "Love’s celebrates grand opening of Page location with donation to The Circle of Page - Lake Powell Chronicle",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNalNHOVkySXl3NzgwcUF3WEVDT3Q1V3kyZkV1b2piYkRBU2Nfd04xVFFiLVlnVTZoaTFqb3c1M0pKaUpudEZFa3RlNHctczVaRmpWZkxsNzNkYkt1TmtqNEYydk8yTGUzc2Q2ZV90aWUzQU5kbDUwQkVfZXJldG1LTGQtc0EtS0ZwV3YzMEl6RGVFZGUwTFI0X2JzRFVmeFNDc3U3ZHgzTUlLa2xveW82Szc3TlI2RGpjczZKelJzRmRQeWlGVHJtOFJ3?oc=5",
+   "states": [],
+   "printers": [],
+   "end_users": [
+    "Love's"
+   ],
+   "linked": []
+  },
+  {
+   "id": "1bc590cac3a8",
+   "date_et": "2026-12-23 11:20 ET",
+   "published_iso": "2026-12-23T16:20+00:00",
+   "type": "opening",
+   "segment": "Grocery",
+   "source": "NewsBreak: Local News & Alerts",
+   "title": "New Grocery Store Opens In Avondale After Country Meat Closed - NewsBreak: Local News & Alerts",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPNUtrdTJrNU1JeU4tLVNXQTBTQTJEWG9FZEVvRmN2NE5nTkx1cVRrUXhQQ1RUcFVlVjdXdnpkZXZsdThlRlQ2aFI4c3NGcVhUY09RcmFIX2ZldDl4NDRxaGhvWk5HdjVwMGVMVzRNSklmUEFYU240OXNvQ2xVZ1U3T191OW9oblNtZ1poWnZnVm5HZ21GdVlVV1RQeDhobERoV1Z3VUsxZVlWLTA3bXVQaVlSZ0ZhdzNxdE9sNHBCSHVyOUk?oc=5",
+   "states": [
+    "AZ"
+   ],
+   "printers": [],
+   "end_users": [],
+   "linked": []
+  },
+  {
+   "id": "4ef7eed39272",
+   "date_et": "2026-12-23 11:09 ET",
+   "published_iso": "2026-12-23T16:09+00:00",
+   "type": "opening",
+   "segment": "QSR / restaurant",
+   "source": "Whatnow",
+   "title": "Olive Garden Planning New Location in Winder - Whatnow",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQSkExWmJhQm9naEN2V1lvMEp3U0lLb1o5V3huV3A5UmlhY3lKNFZlb1JxYkUzNU5HeUlxSDh5cldZdmN5cC1xT0FIblRueGRjN2NPSmhadjJqX0M5QmxJeUpISlRxLUZmTkh3WFNYTEZ2M1JpQkhnU2pyUzVZZExvZ2FfYWxWemNlbGNYM3Rn?oc=5",
+   "states": [],
+   "printers": [],
+   "end_users": [
+    "Olive Garden"
+   ],
+   "linked": []
+  },
+  {
+   "id": "fbb4dbd05ca4",
+   "date_et": "2026-12-23 11:00 ET",
+   "published_iso": "2026-12-23T16:00+00:00",
+   "type": "opening",
+   "segment": "C-store / fuel",
+   "source": "Convenience Store News",
+   "title": "RaceTrac Caps Off 2026 With New Store Push - Convenience Store News",
+   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5tUkN3VndUbXZPLTRqcENkUlktelFiQzh5Zk9rcVJrTWlfV0FIeEpweV9RRGNOeDF2NjJ0Q2N5bTFZU1JQc2NNdWt5aEN0ci13aGk4UnZRLWY3LU9zTV9HRnFn?oc=5",
+   "states": [],
+   "printers": [],
+   "end_users": [
+    "RaceTrac"
+   ],
+   "linked": []
+  },
+  {
+   "id": "da6b66e87c63",
+   "date_et": "2026-12-23 10:20 ET",
+   "published_iso": "2026-12-23T15:20+00:00",
+   "type": "opening",
+   "segment": "QSR / restaurant",
+   "source": "Patch",
+   "title": "Favorite Chicken Eatery Opens At Former Uno Site In Worcester County - Patch",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQVlRCSEhhQ0JFZ2xUSGhxMFhSNjFaSnhCTW5xNTlzTy1LZmhHZHNqNlZqRFlIeWhYNGEtZEo5QjVyVlJpdWpuZ3dYTEZLNHR5b09KTVEzQ2ZBQVJ3Xy01Z1kyUExxamhCbUlKSV8wRnE5Y09BR19PMjFGWl81ZE05eDJaVlppeFZNeVZ5bnZtb1JlUkdpeTQtQXNlclIzSVJiVkxvTWYyWdIBwAFBVV95cUxOek1JYnVuVTFHMUtaWlRVcVc3cU9MN2ZRaTVwWGNGYmx4R3JpSmZMWUFBTTVURWJYY0dNVXZsZnZqdmpNZE52ZE1uM0g4Zm5NUjZjaktkdnRSRkdDNUlHbWFmUnh3LVYxRWRrU3dyRWE3QVFPOG8wdXJXbTE3OTEzdDJEZ3hCVTRjVURxSFNqVU5RSTVZclJyeGJnVU1wSTFLMGhYUkh2XzhDb3Z5aW9uQVhEZlRXT2RyZVRJYUZVWUk?oc=5",
+   "states": [
+    "MA"
+   ],
+   "printers": [],
+   "end_users": [],
+   "linked": []
+  },
+  {
+   "id": "9dfe6aaed288",
+   "date_et": "2026-12-23 09:57 ET",
+   "published_iso": "2026-12-23T14:57+00:00",
+   "type": "remodel",
+   "segment": "Grocery",
+   "source": "Retail Insider",
+   "title": "Nations Experience Reimagines Former Hudson’s Bay Store in Oakville - Retail Insider",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOVkM5WXVuc2FqYjN6SkVRYkM3RUxVaTZ1U3dlWFZCLWU5LTlpcnZOM2t0VnI0cnlRVjV1WWRtY0Jhci1oREVFQ244WG16YllkNGR0cUQ4LXREaUxaaDJ1UVhMUGZuVFFNX3BoQXNUak1GcFp5OFRhOGRLVFRyb1dpYlU0ZzNTejNVZHFhT0FFb1padllBOWtJZW9JT211TmpTdEJQMHpRQ196NFgwQnRGRnZqdWtmNURT?oc=5",
+   "states": [],
+   "printers": [],
+   "end_users": [],
+   "linked": []
+  },
+  {
+   "id": "1abd212ca8fc",
+   "date_et": "2026-12-23 09:26 ET",
+   "published_iso": "2026-12-23T14:26+00:00",
+   "type": "opening",
+   "segment": "Grocery",
+   "source": "The Shelby Report",
+   "title": "Whole Foods Market Opens 3 Stores In Florida, California And New York - The Shelby Report",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOcjAxX0ozaExNQ2ZYNjFrc1BvNXNrTmxCem1VQ2w2WmJBZGJ3MHpjZlAycVRScHNud2VGdm12Rm81Zk1KS2ZqOTNSUVRDUXk0LWVmSlVGdzVZamk5cjZxTktibHZrSGFxalpKU2RaM0VGcWgwRmYyajhZM3RaSXBERXQtTEVrZVc3ZVFPSDkzSkJWZWdpZmltLXIzalRUWVVvbFBoSUw0VTE0V2pt?oc=5",
+   "states": [
+    "CA",
+    "FL",
+    "NY"
+   ],
+   "printers": [],
+   "end_users": [
+    "Whole Foods"
+   ],
+   "linked": []
+  },
+  {
+   "id": "891994648716",
+   "date_et": "2026-12-23 09:17 ET",
+   "published_iso": "2026-12-23T14:17+00:00",
+   "type": "opening",
+   "segment": "QSR / restaurant",
+   "source": "QSR Magazine",
+   "title": "Fatburger and Buffalo’s Express Open at Great Wolf Lodge Southern California",
+   "url": "https://www.qsrmagazine.com/news/fatburger-and-buffalos-express-open-at-great-wolf-lodge-southern-california/",
+   "states": [
+    "CA"
+   ],
+   "printers": [],
+   "end_users": [],
+   "linked": []
+  },
+  {
+   "id": "32db73ad4c9b",
+   "date_et": "2026-12-23 08:57 ET",
+   "published_iso": "2026-12-23T13:57+00:00",
+   "type": "opening",
+   "segment": "QSR / restaurant",
+   "source": "QSR Magazine",
+   "title": "Philz Coffee to Open 90th Location",
+   "url": "https://www.qsrmagazine.com/news/philz-coffee-to-open-90th-location/",
+   "states": [],
+   "printers": [],
+   "end_users": [],
+   "linked": []
+  },
+  {
+   "id": "7c80ca334da4",
+   "date_et": "2026-12-23 07:35 ET",
+   "published_iso": "2026-12-23T12:35+00:00",
+   "type": "opening",
+   "segment": "QSR / restaurant",
+   "source": "The Sun",
+   "title": "Texas Roadhouse rival with over 100 restaurants to open 1st location in US state - The Sun",
+   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1zLTNFdndkY3lra01BOUVxZzVDNXR5VDNmVlJLMmFfOEI0d0UzRVZySjlDSG8xVENPX2J0c2ZybkpoalFNODJ5TXZsOTJfNTQ2NEJpbFlURDZFTnBuSE5qc1FLZWxaQmRtb2xqRVROR3JBbGxfVVg0c2piUnJJdlk?oc=5",
+   "states": [
+    "TX"
+   ],
+   "printers": [],
+   "end_users": [
+    "Texas Roadhouse"
+   ],
+   "linked": []
+  },
+  {
+   "id": "16d84a5159c0",
+   "date_et": "2026-12-23 06:53 ET",
+   "published_iso": "2026-12-23T11:53+00:00",
+   "type": "opening",
+   "segment": "C-store / fuel",
+   "source": "NewsBreak: Local News & Alerts",
+   "title": "Santa helps open new Bolla Market, gas station in Rockville Centre - NewsBreak: Local News & Alerts",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNRkRYR2F3eF9JaHFpSDM1RWtSdVFLOGZPU2ljc2UxMlVFNEdIU0VWZ3d4bzhtNmRNUkdGeHYwanpaeXNuWUp2aktsOTgzd2o1WUZjM2ZSVFY0QlAxak1vN2tTM05Kalc0SzBKdVcwVG11S3ZYU215bVA1Zjk4T0lVTzVUbm1DNGd3SXVEZ2ZLNXBwVlFNTFVWWVlJM2NmWVd3M3hGMnlYUno4Tk5ONEdMVl9JVkxvSHgxdGhlNV9R?oc=5",
+   "states": [
+    "MD"
+   ],
+   "printers": [],
+   "end_users": [],
+   "linked": []
+  },
+  {
    "id": "987d6f296239",
    "date_et": "2026-12-23 06:03 ET",
    "published_iso": "2026-12-23T11:03+00:00",
@@ -13830,6 +14317,38 @@
    "linked": []
   },
   {
+   "id": "6174249ed374",
+   "date_et": "2026-12-23 05:26 ET",
+   "published_iso": "2026-12-23T10:26+00:00",
+   "type": "expansion",
+   "segment": "QSR / restaurant",
+   "source": "Whatnow",
+   "title": "Duckstache Hospitality Expands Handies Douzo with Fourth Location in West University - Whatnow",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQUkp2M1hNS3pxRmhucXhudGFfeGdUbGRuRFl4TEpsMHlUZjN5NmExYXlIU1pOX3MxMHU3MG11Q003TWx5N0oweGUtX0pod0xxUFNYNk1UbkxWVDZMdEhqMmRFUGlLdzFMWVJsTk50cU1uTmVmaFdUNnRxX01qTjhxODV6U2NKakVmaEVaX0c4dDl4Rmt2U3JwS1IwSXRsd1RDa1g3Ty1kRjNBODk3UkRiR1pXeFBJRVNYemZNcTVGbUhVOW8?oc=5",
+   "states": [],
+   "printers": [],
+   "end_users": [],
+   "linked": []
+  },
+  {
+   "id": "ebfc9aa0f013",
+   "date_et": "2026-12-23 05:00 ET",
+   "published_iso": "2026-12-23T10:00+00:00",
+   "type": "opening",
+   "segment": "QSR / restaurant",
+   "source": "Post and Courier",
+   "title": "Keke's Breakfast Cafe opens first South Carolina location. The chain is owned by Denny’s. - Post and Courier",
+   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNQXA4ZlpHTlRnVVc5czJKZnR4bGxhS21MYTIzSjdjcDJpSThCLXlQVVVmTWR0bnh0dWRUeWtYbUI4M0VtVk5Gdkp2S3dUMXdfRm1LbVpQRHk0TzNOZW5MM3UydUJ2U2s4dThJU1VJMWpoTzV2T2VZakJuX0E4OGFjTU9od19tZW1oa3ZkMHlucTVDQURFa1FRR3AxNUV2aWtlczdYRncwaE9tRjc4YVFVdjhQN015Sm80YmlRb19sSHJNSDFUTkV4a1k3WmdITVVqb1pXZHVjV2ZEQWZTcUd2SGVxWGFWZ3BIaWc?oc=5",
+   "states": [
+    "SC"
+   ],
+   "printers": [],
+   "end_users": [
+    "Denny's"
+   ],
+   "linked": []
+  },
+  {
    "id": "d671f665a094",
    "date_et": "2026-12-23 04:19 ET",
    "published_iso": "2026-12-23T09:19+00:00",
@@ -13846,6 +14365,20 @@
    "linked": []
   },
   {
+   "id": "9d899be7d5ff",
+   "date_et": "2026-12-23 04:19 ET",
+   "published_iso": "2026-12-23T09:19+00:00",
+   "type": "opening",
+   "segment": "Grocery",
+   "source": "Yahoo",
+   "title": "Christmas 2026 grocery store hours: What's open and closed? - Yahoo",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQRjRzN3ZQZk1JbkFnRVIzcy16MmtSNDlmRHItYUVYalllbkpkcTVkdDM3OUZRVzNHOXB4V2xySUZxOG05ZGtyREZfY2p0SFlzcmR6VGU2ZnhiLUlialBVYnlLUmNEaHZvQkxTUnZ5ZnVGQmZ6V01ySkZpVkdCUlRzaVUxNG9nY21DNlZfRmpVaFlrYTJIMmZCN3VZNVZqam1tMUc4ZHBFV2k?oc=5",
+   "states": [],
+   "printers": [],
+   "end_users": [],
+   "linked": []
+  },
+  {
    "id": "4af9ff821477",
    "date_et": "2026-12-23 04:05 ET",
    "published_iso": "2026-12-23T09:05+00:00",
@@ -13853,6 +14386,20 @@
    "segment": "Grocery",
    "source": "Community Table",
    "title": "These 19 Grocery Stores Will Be Open on Christmas Day - Community Table",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1QaTcyQjdYNmlINjMwX3NiVUgyNEhkNk9iU1lrS3F1UTR0aldSRndXSkdRTzUzSXh2a0s1bHl4U0FDWk9uX0JILW9OODBXZGhCaGotazFzSHpqQzhieEJod01pbTZsSDNLS3duRVBPOXhob3M?oc=5",
+   "states": [],
+   "printers": [],
+   "end_users": [],
+   "linked": []
+  },
+  {
+   "id": "b697bac91c21",
+   "date_et": "2026-12-23 04:05 ET",
+   "published_iso": "2026-12-23T09:05+00:00",
+   "type": "opening",
+   "segment": "Grocery",
+   "source": "Parade Magazine",
+   "title": "19 Grocery Stores Open on Christmas Day - Parade Magazine",
    "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1QaTcyQjdYNmlINjMwX3NiVUgyNEhkNk9iU1lrS3F1UTR0aldSRndXSkdRTzUzSXh2a0s1bHl4U0FDWk9uX0JILW9OODBXZGhCaGotazFzSHpqQzhieEJod01pbTZsSDNLS3duRVBPOXhob3M?oc=5",
    "states": [],
    "printers": [],
@@ -13885,6 +14432,40 @@
    "title": "V-Bazaar Expands in Five States with 17 New Stores, Adds 1.62 Lakh Sq. Ft. - Apparel Resources",
    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPTTNIZEljX1JHTHRHanlBcVF5SFR6MWktOXZja3BfVkIyc2luOWIyQnNEeTdKTTRKYzNySDh0bkh4TXU1OGpSVWFoNFBkdktpenBEMkkxNk9TbTRJVF9zS3lqSms3SUFpaklfa0NHbEZ2cFNFY3Z5ZjRoczZnVGFvNTVMSU5ESXVSM25tcU9zYU5JNGNrQ1hzZjI4bFo4aWNPQkVLb3VMbExZT3cxb2hYMW9rdG96Qk1FTUVyQkc5LWtrQQ?oc=5",
    "states": [],
+   "printers": [],
+   "end_users": [],
+   "linked": []
+  },
+  {
+   "id": "8f736e0eac61",
+   "date_et": "2026-12-23 00:47 ET",
+   "published_iso": "2026-12-23T05:47+00:00",
+   "type": "opening",
+   "segment": "Specialty / pharmacy retail",
+   "source": "NewsBreak: Local News & Alerts",
+   "title": "Barnes & Noble to return to Fremont with new store in 2027 - NewsBreak: Local News & Alerts",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQV292S0hRU1dkRjRWeTJ0YW4yNDdlQS1fWm9NdTJ5Mm9relYycVUzRmpfc3N0NGdTc3NkQk5LN0M4R1lKcTNPTE91MUtzSnlvTU5xSWZmZGdQUFlkSzdUYWJFOE9tNV9ydlQ0eWJPRjVMZTZ1OTY5LURxSUNmVUdCV0VjMEZPcXJma3d1NnAwN2pxSW10U1JWUEhEbG1Sa25IZm8w?oc=5",
+   "states": [
+    "CA"
+   ],
+   "printers": [],
+   "end_users": [
+    "Barnes & Noble"
+   ],
+   "linked": []
+  },
+  {
+   "id": "e7e077b2b615",
+   "date_et": "2026-12-22 21:33 ET",
+   "published_iso": "2026-12-23T02:33+00:00",
+   "type": "opening",
+   "segment": "Grocery",
+   "source": "NewsBreak: Local News & Alerts",
+   "title": "SIDECAR Opens in Waxhaw, North Carolina as the World’s Smallest Burger Bar With the World’s Smallest Menu Yet Is Big on Flavor and Fun - NewsBreak: Local News & Alerts",
+   "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxQTzJ6NXBsdDVpQ1lidER4cmlMOUFKZVlTYWJQSFBUNnpoRzJqakRRcFE2cHNEQktsSUZfSHdHdEpuWjJubW5leXkwZ1JIb3V4NWd4eDhWcVZqZmQxTzhuSXVCOG15aWQta0FQZ19XTHNPYy15TEl4Y3BfMHdjZTRvNTJXNDVRdVlpN2V6M0c4SWszQndOSF96RFo3djhJdFBqVlFydDFDc09aNk9FU0JoUWMzazNRUGdLUVlDZ0pEdmU4alZ5SjJyX0NxeGZFcDRBUUlxUkpGRzR1MUYySDlTQndGRTZwYkprY0Fyb0xWUXNURm80Ymw5aXM0b19kQ3labGE5X1NWSEZqUQ?oc=5",
+   "states": [
+    "NC"
+   ],
    "printers": [],
    "end_users": [],
    "linked": []
@@ -14026,6 +14607,20 @@
    "linked": []
   },
   {
+   "id": "c8956f244438",
+   "date_et": "2026-12-22 14:40 ET",
+   "published_iso": "2026-12-22T19:40+00:00",
+   "type": "opening",
+   "segment": "Grocery",
+   "source": "Yahoo Finance",
+   "title": "EREWHON PALISADES GRAND RE-OPENING JANUARY 6, 2027 - Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQV2UtWmQySXVxVFhsRU5tdXdYM0o1Wmh0M1AzYmJLWXJTb3F1X0xHekhXa0U2WlV4TWhxUFBoV3poUE1Zek9LZTlJMjZtYVZsWWQ2RVFrUDVKZ2NkdU5ueTR3MzhSTG0wOFd2ejI3bVR1WUNzVmZGZkZtcjNxZHJ2Z1JXZzFaZlpnczR5TVlSdnV1V3M0QUxMNkpRdTREaVB3bnZWOEZ4RQ?oc=5",
+   "states": [],
+   "printers": [],
+   "end_users": [],
+   "linked": []
+  },
+  {
    "id": "ea7814f0fd66",
    "date_et": "2026-12-22 14:36 ET",
    "published_iso": "2026-12-22T19:36+00:00",
@@ -14085,6 +14680,20 @@
    "states": [
     "OH"
    ],
+   "printers": [],
+   "end_users": [],
+   "linked": []
+  },
+  {
+   "id": "e6bbee5ab759",
+   "date_et": "2026-12-22 13:44 ET",
+   "published_iso": "2026-12-22T18:44+00:00",
+   "type": "opening",
+   "segment": "Grocery",
+   "source": "NewsBreak: Local News & Alerts",
+   "title": "New Cannabis Dispensary Opens In Mount Vernon - NewsBreak: Local News & Alerts",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNdWpQTTFURm54LTl3SGl0aHB4Q1Zya2kyZFR5dlotOEIzSlp4N0Y5enhhNkhLNmFMTzhmdExJb3BHcUpNMHF0UUNMeV9hbG13MVhxR245YW42SlRvZjdBVVNic3lmUEwwbGI3QWc3QjVvMTRLSWVjQVNlT25xQkhqV1Y1dGlNVHpDcWJWNmZHS09kUzg4RUhlNUJWR21FUHRvTDFrSXFPUQ?oc=5",
+   "states": [],
    "printers": [],
    "end_users": [],
    "linked": []
@@ -19547,625 +20156,6 @@
    "printers": [],
    "end_users": [],
    "linked": []
-  },
-  {
-   "id": "d23ad0de4046",
-   "date_et": "2026-12-12 13:49 ET",
-   "published_iso": "2026-12-12T18:49+00:00",
-   "type": "expansion",
-   "segment": "Grocery",
-   "source": "Small Business Trends",
-   "title": "Amazon Expands Same-Day Grocery Delivery to Over 3,000 U.S. Communities - Small Business Trends",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPaUwzSnlwSmlBREJtUWFmU3FVTVZaQWJrYnVNY1AyTm9mRkVnNkloWUhWQkc5MWVGSlpHZDdRaDR5ckVQbXlMUmNtZzEteExxNmNJX2NWT1dJV3dadmIzY3ExVFk2NUZ3R2F5T09aelNRQmN5dDNwWkNlc0dpNWFlUDIwbm1zcnpoRU4xMjA2dWRPMFJwNGZEMVVSUFQzUQ?oc=5",
-   "states": [],
-   "printers": [],
-   "end_users": [],
-   "linked": []
-  },
-  {
-   "id": "bfeca63bfabb",
-   "date_et": "2026-12-12 13:15 ET",
-   "published_iso": "2026-12-12T18:15+00:00",
-   "type": "opening",
-   "segment": "Grocery",
-   "source": "TheStreet",
-   "title": "BlackRock opens a two-day store that sells nothing - TheStreet",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOa3RHb3AzeHFHMmxQNHozSHphX1hJRnUxc2dWR0hoMWIzSTlFM08tSEFXTm15U1RKUjlMTDRhYWhtLUFHdDVRQmRBN2U1cEpjSVVtek4xNkdsQ3U5YzRJYWstZmM5ZF9zOFEwSnVpaG4tNWhnYmt6YXJQRGZya3dhY09ha3J5MXNKMnJld3hTUTFVWlVrX3c?oc=5",
-   "states": [],
-   "printers": [],
-   "end_users": [],
-   "linked": []
-  },
-  {
-   "id": "93c437c15499",
-   "date_et": "2026-12-12 13:09 ET",
-   "published_iso": "2026-12-12T18:09+00:00",
-   "type": "opening",
-   "segment": "QSR / restaurant",
-   "source": "KTAR News 92.3 FM",
-   "title": "New Snooze Eatery opens in Queen Creek, Wednesday - KTAR News 92.3 FM",
-   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOZmxTOGFQT25lMnlPTWpmYk5ldTJQVUpuOEV1R3N6YWFCcGRURFdiYmlENXZXaHkyaU9jc0M4ajNkVWVxbHVjY0FjS3I3WXNNMjhoeXgxSWJSSWE1c19zUE1pbmphSVM2a0xLb3ZwblAzZWRFNXNRNVJpNnZXekJwWElaS1hUR0dJd05UNWQwVDZhWWs?oc=5",
-   "states": [
-    "AZ"
-   ],
-   "printers": [],
-   "end_users": [],
-   "linked": []
-  },
-  {
-   "id": "142535812c4b",
-   "date_et": "2026-12-12 11:55 ET",
-   "published_iso": "2026-12-12T16:55+00:00",
-   "type": "opening",
-   "segment": "Grocery",
-   "source": "DeSoto County News",
-   "title": "South Point Grocery to Open SOPO Café in Southaven With Monday Ribbon Cutting - DeSoto County News",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPRmFtVjhOTUxnZWU2bDNXTGxzdVFqQ296cVh6VFV0V2N6RDBlOHhiNzRndExpNl95SzZrVW9hdTBxSjBILXdXLWNNTXk3Nm1VbEFudnlVYXFNRVNSdTBvWXVmU1piZlVodFNVbzQ4Z1JGY0l5ZmItbnh0OWpQWmdQZkt6TVRZS0pWSnZsc1E5cWJZaHBQaFlBdWRtcmNWcWppbWpPVWIxTUFfNTVNRk5mZzVGTnlJdWJFSWdmODFUR0s4S3NO?oc=5",
-   "states": [
-    "MS",
-    "TX"
-   ],
-   "printers": [],
-   "end_users": [],
-   "linked": []
-  },
-  {
-   "id": "ae1d8f7e8376",
-   "date_et": "2026-12-12 09:01 ET",
-   "published_iso": "2026-12-12T14:01+00:00",
-   "type": "opening",
-   "segment": "Mass / big-box retail",
-   "source": "The Sun",
-   "title": "Walmart sets date for LAST opening of the year as 20-store expansion continues - The Sun",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQWHBjVHlOMmlBY2pGSjg1Z3RPRmNnMDl3SGRRWGNWRl8td3JYdGhnOEVOZXZIMnJWME9DOUt3NFB2SWEwaHc1ampxUnNOX1BZRmxWOGV2YVEwMUptVld3MFRmN1JUYWVJczBsd3c1YTRUd1JaLTNXaVREYmk3MmRlMDZDS1hMY1hoNEwyX014cG9DWmVuWVE?oc=5",
-   "states": [],
-   "printers": [],
-   "end_users": [
-    "Walmart"
-   ],
-   "linked": [
-    "BluEdge → Walmart",
-    "Miller Zell → Walmart"
-   ]
-  },
-  {
-   "id": "29c6c48728b2",
-   "date_et": "2026-12-12 08:55 ET",
-   "published_iso": "2026-12-12T13:55+00:00",
-   "type": "opening",
-   "segment": "Grocery",
-   "source": "WFTV",
-   "title": "Publix opens new location at Viera Promenade with unique amenities - WFTV",
-   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNUEZsYVQ0UEhQN0RDZE9XSW93a2hrd0Fxalo1dlRpcmtkTFNfYUZINlc4N0MxVktrMVktaUxOU2gwY1dSVkNXdkFNTHpmV0V1ZFU1SU5hazVoZzctNEpGbGNOZzM3cEVGMG9GajdJVlVPTDJPNDdfdl9UQmdVMlJZXzZmSDV5TVN3Z0R4cGZRWTNZeGl5Y1VNQ05jWTBXTWVvOGlaOUxOc2JvNHA1Z1BlaTl5c05vWlVGOW5tanlwSG9ZUm9reFEwTW14Z0V0THBiQU1aNdIB1AFBVV95cUxNUEZsYVQ0UEhQN0RDZE9XSW93a2hrd0Fxalo1dlRpcmtkTFNfYUZINlc4N0MxVktrMVktaUxOU2gwY1dSVkNXdkFNTHpmV0V1ZFU1SU5hazVoZzctNEpGbGNOZzM3cEVGMG9GajdJVlVPTDJPNDdfdl9UQmdVMlJZXzZmSDV5TVN3Z0R4cGZRWTNZeGl5Y1VNQ05jWTBXTWVvOGlaOUxOc2JvNHA1Z1BlaTl5c05vWlVGOW5tanlwSG9ZUm9reFEwTW14Z0V0THBiQU1aNQ?oc=5",
-   "states": [],
-   "printers": [],
-   "end_users": [
-    "Publix"
-   ],
-   "linked": []
-  },
-  {
-   "id": "42e3156f7884",
-   "date_et": "2026-12-12 07:53 ET",
-   "published_iso": "2026-12-12T12:53+00:00",
-   "type": "expansion",
-   "segment": "Grocery",
-   "source": "WSB-TV",
-   "title": "Expanded Publix store welcomes Marietta shoppers to new facility - WSB-TV",
-   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPU20xZlJHR0dNejJrcGRuUjlyclk0dkxDV0RNemxMeTh0Z3VXd3RyUVJwenUxbFFNeXlhS1FBN2t5SlVRQ3pac1hRUmR1eVVoamdyektqUjV1Q1dnVG9rQ2tEVldwREFDdGRoYVBzOG9FcWs3OE5NNWlUdlViZy1TdmVEcUJ4WHlPWnFQQ0VBaEpiRGtjNmg4RnpZdDlUeV9ydS1qYjN5OFgzcEJIdS00dFpWRWlnaUgxMEg4cXc4OUQyR18wTWZwTzk4V2FYZzTSAeMBQVVfeXFMTlBELVNhOTd2cnQtcjFvQTVFNHRtWmpHZURmOGVfaktMRWVQaUttRGtmeXFreDlWNnBxTkZLYjdBS1lLc1Y0REJ6UmpGcHhuUUxOUVpyMGgtcHYyV0l0X0c5VjdRVDZLcTdUVFMxUW5tX2ppYXFwOGx2WThpX2VGamdVSlp0Q2cycEJFTl9yTGRBWnNLblBodlpMV055cnd6VDAzVnpUTHBNdkFCdjFZbDlLV0I2MmxDa0RXMmk5WFdJM0VIaDE0RXpISWpRYkxQRXNQakZOeFhZRHhqSi1mR0Yzd1E?oc=5",
-   "states": [
-    "GA"
-   ],
-   "printers": [],
-   "end_users": [
-    "Publix"
-   ],
-   "linked": []
-  },
-  {
-   "id": "e7700fdcc3fe",
-   "date_et": "2026-12-12 06:55 ET",
-   "published_iso": "2026-12-12T11:55+00:00",
-   "type": "remodel",
-   "segment": "C-store / fuel",
-   "source": "NewsBreak: Local News & Alerts",
-   "title": "Mom Forgets A Stash Of Sealed Pokémon Packs In An Attic Closet Until A Remodel, Then A Card Shop Says It Will Beat The Highest Offer Of $24,000 - NewsBreak: Local News & Alerts",
-   "url": "https://news.google.com/rss/articles/CBMisgJBVV95cUxQUTUxMHl3NHA5emJjUGY3ZW11cGVrdzYwYU5IS1FyaWVjRzN2TldmbkdSMkNoVVJhTnJNYjlBaTFFMzRpalpES2EzZUVzdHdHOHNFLWRKZEtFOU5mc2xhVWFvOENHb01RYi11UkdLb2JMVVJHOGdYSnFmLVhtUER4ZVRsb3FteUVMendoVUNkV3VhTFlDekhrYTM1S1h4cHY3Z2RPeE15WkU5UFpZV2p3SE9FbWl3Tk9md2NDZGk3SjJfVWhOV3R6TFFqczAtS1ZwRmNZV2hKNTJHZDFlR3FxQUtGemFKanlhbkFlN09jUldYWjFqSE1yNEgyLXFrZGhOd2NlWjZOeTVXb01NUS1UUkd1T0xlQ3VjWjhHQ1RKUFlkRE5wY3pMbHNoYTUwNENLRmc?oc=5",
-   "states": [],
-   "printers": [],
-   "end_users": [],
-   "linked": []
-  },
-  {
-   "id": "8cfeb315afc8",
-   "date_et": "2026-12-11 17:42 ET",
-   "published_iso": "2026-12-11T22:42+00:00",
-   "type": "closing",
-   "segment": "Grocery",
-   "source": "Grocery Dive",
-   "title": "Ohio senator assails Kroger over layoffs",
-   "url": "https://www.grocerydive.com/news/kroger-bernie-moreno-letter-layoffs-grocery-supermarkets/877075/",
-   "states": [
-    "OH"
-   ],
-   "printers": [],
-   "end_users": [
-    "Kroger"
-   ],
-   "linked": [
-    "Baesman Group → Kroger"
-   ]
-  },
-  {
-   "id": "cc93b79da7f4",
-   "date_et": "2026-12-11 16:09 ET",
-   "published_iso": "2026-12-11T21:09+00:00",
-   "type": "expansion",
-   "segment": "Printer news",
-   "source": "Printing Impressions",
-   "title": "Strategic Factory Plans 40 New Hires as Signage Division Expands",
-   "url": "https://www.piworld.com/article/strategic-factory-plans-40-new-hires-as-signage-division-expands/",
-   "states": [],
-   "printers": [
-    "Strategic Factory"
-   ],
-   "end_users": [],
-   "linked": []
-  },
-  {
-   "id": "e2f4e4cf36ca",
-   "date_et": "2026-12-11 13:48 ET",
-   "published_iso": "2026-12-11T18:48+00:00",
-   "type": "opening",
-   "segment": "QSR / restaurant",
-   "source": "QSR Magazine",
-   "title": "Ella Coffeehouse to Open in Fort Lauderdale, Florida",
-   "url": "https://www.qsrmagazine.com/news/ella-coffeehouse-to-open-in-fort-lauderdale-florida/",
-   "states": [
-    "FL"
-   ],
-   "printers": [],
-   "end_users": [],
-   "linked": []
-  },
-  {
-   "id": "1c3c5f63e673",
-   "date_et": "2026-12-11 11:28 ET",
-   "published_iso": "2026-12-11T16:28+00:00",
-   "type": "expansion",
-   "segment": "Mass / big-box retail",
-   "source": "Retail Dive",
-   "title": "Rent the Runway adds another Nordstrom alum to its C-suite",
-   "url": "https://www.retaildive.com/news/rent-the-runway-adds-another-nordstrom-alum-c-suite-chief-technology-officer/877060/",
-   "states": [],
-   "printers": [],
-   "end_users": [
-    "Nordstrom"
-   ],
-   "linked": [
-    "DCG ONE → Nordstrom",
-    "SEG Systems → Nordstrom"
-   ]
-  },
-  {
-   "id": "04081665b0af",
-   "date_et": "2026-12-11 05:16 ET",
-   "published_iso": "2026-12-11T10:16+00:00",
-   "type": "opening",
-   "segment": "Mass / big-box retail",
-   "source": "Asbury Park Press",
-   "title": "Monmouth Square, the revamped Monmouth Mall, bringing these new stores - Asbury Park Press",
-   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOWVY2RFFKNkJtd0J0Qm5HS0EyeWhoMmFtS0tpVW1XaFA5OU1LSjc1NDBIRU9rZHotY0xyczFmbXpiTnF0aXVxdm5VbndUTDBHUjNnWjZUU3BfUzRNUmFVVDc0QW41c0liWS10d0N3b0RRcVloV2MwWVBmODc4Q0RGa2xhS3RMVUJMZF9TSTV0LU56Sy1ZVmw4MXdLTXZFZTEtNFkyZndZeXM2cmIxelhCRVFsbXdXZEJqMmJlYTBqY3NxQ2liTzc5X0NjM0lzWmVT?oc=5",
-   "states": [],
-   "printers": [],
-   "end_users": [],
-   "linked": []
-  },
-  {
-   "id": "96a860c23605",
-   "date_et": "2026-12-11 05:15 ET",
-   "published_iso": "2026-12-11T10:15+00:00",
-   "type": "opening",
-   "segment": "Grocery",
-   "source": "Cleveland.com",
-   "title": "A new Trader Joe's is coming to these cities, and one opens as soon as this summer - Cleveland.com",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOYk81M0dpMjVaNkNhUjkxeFMyQ2s0c0g4ZTBsZm03ODZpVXNILVpoME5ROEJnbHkxWmpWVGNPY1Yzb0F3d2JDemN2Zkdxc0s4YWpWLWlWODM1UTJmODZzbnM2d0pGbnJ0UUM5b1cxck5DS05sSFZmSHcyWFRVZ0lUUF9Jc1hEbkJtUWxkdjhrRE5wX0xYYldER3gwR1ZEdEk4TXVDZlFURHZ3YWJSLUdNNEZJUVR4WUtObDM1QjFfNzM2R1dvaTJnLXg4SkRlQQ?oc=5",
-   "states": [
-    "OH"
-   ],
-   "printers": [],
-   "end_users": [
-    "Trader Joe's"
-   ],
-   "linked": []
-  },
-  {
-   "id": "c257d2d8f80f",
-   "date_et": "2026-12-11 05:08 ET",
-   "published_iso": "2026-12-11T10:08+00:00",
-   "type": "opening",
-   "segment": "C-store / fuel",
-   "source": "Raleigh News & Observer",
-   "title": "New convenience store and coffee bar to open near Bat Cave - Raleigh News & Observer",
-   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNMVZQQXVnTDFpMkJpNUd0bkNQT1daYzd1UUI0SUEtZnRZREViWjBveHY1U1VHNnZtNEV5aldzM21wSnQ1TE8zVGFpam1XMG5COHQtc2FWOGpVSWpuTWlocW12NUI4amNjOERraTEyM3lnSUdnSkNxTXhCRU9nbHU3WnhR?oc=5",
-   "states": [
-    "NC"
-   ],
-   "printers": [],
-   "end_users": [],
-   "linked": []
-  },
-  {
-   "id": "0babf82322b4",
-   "date_et": "2026-12-11 03:11 ET",
-   "published_iso": "2026-12-11T08:11+00:00",
-   "type": "opening",
-   "segment": "Grocery",
-   "source": "Wisevoter",
-   "title": "Goodr Opens Free Grocery Store for Seniors at Lutheran Towers in Midtown Atlanta - Wisevoter",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQMEoxVzBlbl95RldDV2haRGptYjEtT3JvWjc2OXpRNF9JRUpxVHBXTGNrVF9adS1qT1lIUjF6RExkQS11XzRMVlZTdmE5ZVQ4U1Q0akt1ald2R0dVWlQ1ZVFySDdXOWs3ZWx3WGhQZFE3WEUxYTJfZnJMd2hUMmtCMUtPT0R0ZW5hNGNmenF2cm5TWFRhd1Zr?oc=5",
-   "states": [
-    "GA"
-   ],
-   "printers": [],
-   "end_users": [],
-   "linked": []
-  },
-  {
-   "id": "54cacdcfc8b2",
-   "date_et": "2026-12-11 02:57 ET",
-   "published_iso": "2026-12-11T07:57+00:00",
-   "type": "expansion",
-   "segment": "C-store / fuel",
-   "source": "Food Business Middle East & Africa",
-   "title": "Dairy Farmers of America expands dairy hub with new convenience store - Food Business Middle East & Africa",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPNTczWUpyRzhWYkZoWUx3MTM5YkZFQWRsVk1RS0kxOF9Ea1BZbUlNQklHN1FHbDVWNFJMbEx2MHNsVE9ZRDI4SHhCb2lhYUxSVWpIa0pzT3RVc1cyTndJN0plaWt2ckpLalVrLVZUS3hnMTJNOExFZU1nT2FPSjlKR1NGd2tfTnVobUx1Q0tWWTU5VzhiV1dJMmt6VDAtaHRrOFMybQ?oc=5",
-   "states": [],
-   "printers": [],
-   "end_users": [],
-   "linked": []
-  },
-  {
-   "id": "77facb43fe0b",
-   "date_et": "2026-12-11 02:45 ET",
-   "published_iso": "2026-12-11T07:45+00:00",
-   "type": "opening",
-   "segment": "Grocery",
-   "source": "JournalArta",
-   "title": "Trader Joe's New Stores Expansion Plans Toward 2027 - JournalArta",
-   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNS0cxQTNEQk9lcGMxaDViMlhTb3diQ011TVZPTW9wbktMc0ZXcnMySE1LVXJfelFuSlV6NnUtQWN2WmdsYjdwcHU3T1dnVzVrVUpsQ01DMXJpc3g0LUJyc3BHMzRiaWc0bFV2Y1U2elo5TEc4alRtMkVvOUJST2JST1dHTFBFelMzQXZHdlNlQQ?oc=5",
-   "states": [],
-   "printers": [],
-   "end_users": [
-    "Trader Joe's"
-   ],
-   "linked": []
-  },
-  {
-   "id": "b44750d771b3",
-   "date_et": "2026-12-11 01:02 ET",
-   "published_iso": "2026-12-11T06:02+00:00",
-   "type": "opening",
-   "segment": "Grocery",
-   "source": "Coinpaper",
-   "title": "Trader Joe’s Is Opening New Stores in 2027: Here’s Where - Coinpaper",
-   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQdUtsTTRHY1BIbmY4UVlVOExFQ28xOVh0TC10elV6bkVlTlJkRjM1TjZDMW5FRWt0bWxZdzJic0stYzZ6T0dhNWF2ZDA3WF9DQVFwTFJhU05qaUFUWlJCLS03UXVKenVCMDM3eGluTmdFcVNPMDJQZWxONEV2bzd3ZzBabnphLS0wc0Z3?oc=5",
-   "states": [],
-   "printers": [],
-   "end_users": [
-    "Trader Joe's"
-   ],
-   "linked": []
-  },
-  {
-   "id": "f58c04eeaabe",
-   "date_et": "2026-12-11 00:21 ET",
-   "published_iso": "2026-12-11T05:21+00:00",
-   "type": "opening",
-   "segment": "QSR / restaurant",
-   "source": "Noms Magazine",
-   "title": "Popular Richmond Noodle Spot Is Giving 100 Groups Free Noodles for Its Grand Opening - Noms Magazine",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9Qam9HZld2NVNBNVJUU25Ic1Jfc3lpU0ctNjlfZnU3eTl2T2VuZmtEdl9kZmJGX2JqaXRmWUZsWGRNWFJUVDhjVk9PV3hnWmF1cjJQckJVVHloSkNGbHNQZkIzN1F1NTVkMU9UT1A5MkM?oc=5",
-   "states": [],
-   "printers": [],
-   "end_users": [],
-   "linked": []
-  },
-  {
-   "id": "ebf6596ef9a7",
-   "date_et": "2026-12-10 23:57 ET",
-   "published_iso": "2026-12-11T04:57+00:00",
-   "type": "expansion",
-   "segment": "printer",
-   "source": "GlobeNewswire",
-   "title": "AxiomPrint Expands Wide-Format Production With Canon Colorado XL Installation in Glendale - GlobeNewswire",
-   "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxNUmg2MUVnVjFfcGxnT0lYYjk5TldmMzBOTklXUHZSa0cxRm9mcVB5VnRfUkRvOVhEUDJYZlplM1lwOUpkcEVtclQ0LUc1NGNTamlScHJENUVITnpWNjhjdnU4MXZ6Ql9UQkRjZ1k1YTN1RDl5ckRPbjZCTVRwdms0NGg4VWFFMW5HeFhxM0J0YUNBMGo1cEJmc1VTS05KMGp0TDl4ZGppTk5GUlFuZm1NczNhT1dEYkZjZkZRNHpYYnlnOGZVLXFNb2ZwTkhOM0FXc0szOVNsdl9JMXJ1QVFqd2lhd2FXYVo2MmVTbTlWU3JmOG8?oc=5",
-   "states": [
-    "CO"
-   ],
-   "printers": [],
-   "end_users": [],
-   "linked": []
-  },
-  {
-   "id": "e7a67e8bde31",
-   "date_et": "2026-12-10 22:02 ET",
-   "published_iso": "2026-12-11T03:02+00:00",
-   "type": "opening",
-   "segment": "Grocery",
-   "source": "AllHipHop",
-   "title": "Trae Tha Truth Opens Free Grocery Pantry At Houston’s Kashmere High School - AllHipHop",
-   "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE8za0wyajd1dVd1Ni03ZFZ3ci1FOFJ6N3ZpRlFGVkdhM2czUTlhbGNoOUFjR3MyQ2tzRXB6WGQtR0tvUkVsMFpz?oc=5",
-   "states": [],
-   "printers": [],
-   "end_users": [],
-   "linked": []
-  },
-  {
-   "id": "47ffa7b8c054",
-   "date_et": "2026-12-10 21:17 ET",
-   "published_iso": "2026-12-11T02:17+00:00",
-   "type": "expansion",
-   "segment": "printer",
-   "source": "The Huntington News",
-   "title": "CAMD expands use of print credits for Boston campus printers - The Huntington News",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPNVZrM3piclE4emJmemxJdTVEbkdWcWlMOWQzd2x4eXpOVFJDUEx0WnBfRVZISmJnNGxZYWNqenlPVkVDMGJiZnJqSDliRVVDNUhBYWlMSGUtUFVYTFFEQWE3UW1tczd5THJXMXR5eVBZVVdjcEJjNTVLZmYyZG9YdGhqZ0RSTW9ncGtzYWxXRnVYVE4wUmdKMF9kU3kwZw?oc=5",
-   "states": [
-    "MA"
-   ],
-   "printers": [],
-   "end_users": [],
-   "linked": []
-  },
-  {
-   "id": "67f4f1fb65f8",
-   "date_et": "2026-12-10 21:03 ET",
-   "published_iso": "2026-12-11T02:03+00:00",
-   "type": "opening",
-   "segment": "QSR / restaurant",
-   "source": "NewsBreak: Local News & Alerts",
-   "title": "Fast-casual restaurant chain to open 1st Lehigh Valley location on Friday - NewsBreak: Local News & Alerts",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNUVNvOFgyN2xIY0pEbWduM0FiVGNKeU9LclU1cGYtc3I3WGhXNXlkZ2tYM1NzOTlXNlpjblZiVGNkamlNNWhrT1hPbHZOeF9xOVZZM19Ma2xwOTIta0k2aW04S0trQ2Y5R2JYRUs3Y2Q0Z2lYbE51Ym5zbXhESDBkM29jNTBwZll6MVh1cFc2bFZIZjRSaXR2YlhwUG5iUG1JdGV4cnhGckZmejJwM1d5WnNiNTlxb0s0blE?oc=5",
-   "states": [],
-   "printers": [],
-   "end_users": [],
-   "linked": []
-  },
-  {
-   "id": "822ab3c5279c",
-   "date_et": "2026-12-10 20:50 ET",
-   "published_iso": "2026-12-11T01:50+00:00",
-   "type": "opening",
-   "segment": "QSR / restaurant",
-   "source": "WFMZ.com",
-   "title": "Fast-casual restaurant chain to open 1st Lehigh Valley location on Friday - WFMZ.com",
-   "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPRFRVWFNGR1F5NHlCb0pRbEgwYkd6YmEzbXRjMVhqRlMwMVZnbG1UdDZGTkkxUHdJWTlOczdRR1dKTWU4QlVyV29ucHJBazBDeWRqSGtOLUNOdFdKNk43Q29vb3I2WU5oZWVGY1loZzl5RTUwYkNmQjQwWUNmbU9oZUI3VHg0OEt4em44TDUyOHZlR0U0ZjFFM2RIS0F0bzBGM2tzV04yVDVaSDZDWWZaeWdzNTZfYnhGT3lGWlRRMlF5ZGNYS2UzYy1XQkUwTXFjbFdqZmNTUTNnVEF0NEEzNGlBTlJEbEpJcHJqNjFFaTUtQmtlWFdLUWZB?oc=5",
-   "states": [],
-   "printers": [],
-   "end_users": [],
-   "linked": []
-  },
-  {
-   "id": "f8ce96506b58",
-   "date_et": "2026-12-10 19:39 ET",
-   "published_iso": "2026-12-11T00:39+00:00",
-   "type": "opening",
-   "segment": "Grocery",
-   "source": "Wisevoter",
-   "title": "Buddy Brew Coffee to Open Café Inside South Sarasota Sprouts on Dec. 11 - Wisevoter",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPUmpJZHA5QUtRYXZKQnlJV0VLcTcwZWtQU01UWkt5RzZENnhnQnZuWkJCNlBLUEl0NlVBalhQVzhaWGlocU9FMGxNZDRQQTRqUEN3R0RuUWFpOXQxbHhCczVGamh0a0ptdG8tdEsxZXBaTG5BODlDaXRaLXA2T2E2c3RzclRBblZuUHlURWZfOFJBWm5hOXpBeDFQWjZSZldY?oc=5",
-   "states": [
-    "FL"
-   ],
-   "printers": [],
-   "end_users": [
-    "Sprouts"
-   ],
-   "linked": []
-  },
-  {
-   "id": "7ac7efe2ee8a",
-   "date_et": "2026-12-10 18:53 ET",
-   "published_iso": "2026-12-10T23:53+00:00",
-   "type": "opening",
-   "segment": "C-store / fuel",
-   "source": "Whatnow",
-   "title": "Circle K Plans New Store on Union Hills Drive - Whatnow",
-   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxORHJoem5ETzNKSG1CN0hzQ3J6M1pVb216QnBnWlFlaTQ3blZ6VTJRWjl5RlZnOXJmUDNrTXFORi1zRnRiLWkxdy1PanhNYUxXN3h5aEtaVnZndXIzbmZLZ0ppQUVaT0hmSEEwQnRRbFdSRzJzcmlaTm5neXlrUVN3VlRGazAzejZu?oc=5",
-   "states": [],
-   "printers": [],
-   "end_users": [
-    "Circle K"
-   ],
-   "linked": [
-    "Vivid Impact → Circle K"
-   ]
-  },
-  {
-   "id": "8cbca5af1a71",
-   "date_et": "2026-12-10 18:46 ET",
-   "published_iso": "2026-12-10T23:46+00:00",
-   "type": "opening",
-   "segment": "Grocery",
-   "source": "NewsBreak: Local News & Alerts",
-   "title": "Toys ”R” Us opens a new store at an upscale NJ mall - NewsBreak: Local News & Alerts",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPU1VqTTlHZ1VDUGMyVHlkbzJ1TlR1bzR3dDVwVHU1bkRoa2kzRlktb09sMGFHM1NPUkljTFV3eXFoaU5BV00zWWtyZU1EcEtYbEl1OHBVNnppNFJLQVZzREhQekpZMnlUSnp5N2g2YnNJWHhRN1lRUWpsdWtIOWluVGJnRDRRRHh1d2V5UHVuRWRlWU5laFhRdGdSZGdNaGNkcGZhYmo4cmFtaVB0QWhZamJVbw?oc=5",
-   "states": [
-    "NJ"
-   ],
-   "printers": [],
-   "end_users": [],
-   "linked": []
-  },
-  {
-   "id": "7c8e1b89ce49",
-   "date_et": "2026-12-10 18:18 ET",
-   "published_iso": "2026-12-10T23:18+00:00",
-   "type": "opening",
-   "segment": "Grocery",
-   "source": "Wisevoter",
-   "title": "East Side Springfield Grocery 7's Grocery Opens in Former Save-A-Lot Building - Wisevoter",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOc04tMGNTMEhjaXRqWmZ0T1NSaENQR3JOZWVxM3hvaWpxNkdveHJVLW5YeDBfV1JfeGZmenRWUXBoWUtqT1l5TEFPSWZONWlnNmRLeW1zcHdhX21WQlBubWNvWEI3RFQ4OVpnS0dqclFDeENfSTBUZVpLc2RvOGtHWkdkbWNrcjJwVC1MYUxoR1hpUXhwQS11MTFyYw?oc=5",
-   "states": [],
-   "printers": [],
-   "end_users": [],
-   "linked": []
-  },
-  {
-   "id": "cda457fdcbfd",
-   "date_et": "2026-12-10 18:11 ET",
-   "published_iso": "2026-12-10T23:11+00:00",
-   "type": "opening",
-   "segment": "Grocery",
-   "source": "NewsBreak: Local News & Alerts",
-   "title": "Grand opening of Akron grocery store gives a walkable option for everyday essentials - NewsBreak: Local News & Alerts",
-   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPNGduLUVMclNHZW5aSDB6elBoRXljUXZLdnpkOF96cTduX2NkeTctZDExLXJBV2dZMEJlR2p6TDN4aHdyNjZWenRwUDZBNzl6S3pqVXU2QnVROWs1MGFuWmVmRFBJWjBkcGZmRmgxa2JZelhiSUdMbnF5bl9ITVZla3JBQzFBTjBIWndLVk83aG9nQXpfR2syZXc3RjNJaENJbmhLSzJkZDJ2VzhCN0hLaElkRWxaeTZuSGoxQzBxcGdpMVU2ZWl0Mm40a2tNQzdfV2R0NjQxRGRaNTZOTmlYOE5CS1plUHBx?oc=5",
-   "states": [
-    "OH"
-   ],
-   "printers": [],
-   "end_users": [],
-   "linked": []
-  },
-  {
-   "id": "e8016b42bc65",
-   "date_et": "2026-12-10 17:28 ET",
-   "published_iso": "2026-12-10T22:28+00:00",
-   "type": "opening",
-   "segment": "Grocery",
-   "source": "wandtv.com",
-   "title": "New grocery store opens on Springfield’s east side - wandtv.com",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNeHdjRzFlWlhRS0hDSGZiZEdHRVBaaV9RRTlMSVcwVXhCaFJjWGVFQldjbXV0OVZxR2dGQTFSdUQ5YUhVc2x1Um1CUGNybDVrbFgwT0pYSVZjNjBzNG5Pc24zT0tYNTg0UU43R05kdG0ybk5UZ0EwYlRYTG5UQ2lnVll2UzNOZ2pJU1cybk9LWXA?oc=5",
-   "states": [],
-   "printers": [],
-   "end_users": [],
-   "linked": []
-  },
-  {
-   "id": "e6076e905c8f",
-   "date_et": "2026-12-10 16:44 ET",
-   "published_iso": "2026-12-10T21:44+00:00",
-   "type": "opening",
-   "segment": "Specialty / pharmacy retail",
-   "source": "The Sun",
-   "title": "Second-largest mall in the US has opened seven new stores since Black Friday including Athleta and GameStop - The Sun",
-   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPWHJMSklUckdzVnFEOUxia2ozOUVDUm1DMmhjM25GbEVDQk1BZjVJNldaSjgzSllpbTF2MUVhVTVxZ3FWM2Y3MFFkWVhrcVFKU3RDSTRmczZsNTFBU3p6UmtHZnRKQmFFZGF1X3RfZk5jYmRmT1llZnJQS3JXc1M5ME9xSThUNmJRaVlr?oc=5",
-   "states": [],
-   "printers": [],
-   "end_users": [
-    "GameStop"
-   ],
-   "linked": []
-  },
-  {
-   "id": "36aaa35e741c",
-   "date_et": "2026-12-10 16:37 ET",
-   "published_iso": "2026-12-10T21:37+00:00",
-   "type": "opening",
-   "segment": "Grocery",
-   "source": "Wisevoter",
-   "title": "High Tide Opens Canna Cabana Cannabis Store at 965 Cambrian Heights Dr. in Sudbury - Wisevoter",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOOHVxOXRfZFdjZzhwYTNsWUttWjZwT1hselgzSUNXTlY4LXRKVnJqYjRiamhOVTJqVDhhUFQ3Z1RyZGx2T0tkWFNYUHlVb05sbWtkRGU5T2lHdlZvaHlnVng4bDhwUnl6MnJhWGNTNWFXb0EyMHNzYlE3aTZuWmVYY1pjX0wxaXdWMTJ1M2c2T3RENkZaSWZNUTFHWXh4WWdEeV9hYU80WEc?oc=5",
-   "states": [],
-   "printers": [],
-   "end_users": [],
-   "linked": []
-  },
-  {
-   "id": "4bb82c47fde7",
-   "date_et": "2026-12-10 16:35 ET",
-   "published_iso": "2026-12-10T21:35+00:00",
-   "type": "opening",
-   "segment": "Grocery",
-   "source": "SuaraGarut.ID",
-   "title": "Trader Joe's Plans New Stores and Products for 2027 - SuaraGarut.ID",
-   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE00Qk9jUXhJeUFlUXl4dEdmQWlmd1FHaWZIU2MtVUo0bnFmX2VHblJHYW9IY2s0dW9IazRwWmhNZVN2cmo0ZTBfVm9uUnpobU9pQlJ1aUk1NGdBcHZLUHc?oc=5",
-   "states": [],
-   "printers": [],
-   "end_users": [
-    "Trader Joe's"
-   ],
-   "linked": []
-  },
-  {
-   "id": "ebd28441fe93",
-   "date_et": "2026-12-10 16:30 ET",
-   "published_iso": "2026-12-10T21:30+00:00",
-   "type": "opening",
-   "segment": "QSR / restaurant",
-   "source": "Loudoun Times-Mirror",
-   "title": "Pasta di Guy opens in Ashburn Village - Loudoun Times-Mirror",
-   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOcE9Mckt3cU9oMjVWWVhLYnhwc1RlWm1PSDUwT2dzOHRsVGZTazFvcjNKUkNYa2VvUU4wTjlEMTltNjJrVHRsQTB1akpyeGMyaXhfLUk3TjFCN1M2YnAxcXhZakg5TExEQzhyVDJwQ200MC1abE1oX0swMHduYWJIcE1RTXVxc3dXS3pieWp6TXNuZTRxWUpNN2Z6eTJHcUVrYjBQYUVubmprR1Z4V2lBaXh3c285VXR2dko5Y01TZ2hVeGk4V2ZSTzJ2R1Z0dFZiclRZUnFwZnpzT3ln?oc=5",
-   "states": [],
-   "printers": [],
-   "end_users": [],
-   "linked": []
-  },
-  {
-   "id": "b18cd698c597",
-   "date_et": "2026-12-10 16:30 ET",
-   "published_iso": "2026-12-10T21:30+00:00",
-   "type": "opening",
-   "segment": "Grocery",
-   "source": "Demokratis.co.id",
-   "title": "Trader Joes Plans New Stores and Products for 2027 - Demokratis.co.id",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFB3REo3MG5uZHRoNUVFX0JOVkZKNEplR1RVa2duWUhTdUc1aWU0MFA2b2JuTk8zaTZtcllha2NNMGtYS3U1bk9XWTZsTXhEUXJDczJnbjVwVHVmR2lzaGFPVzg4My0yalNCOG8ybzZra1Y?oc=5",
-   "states": [],
-   "printers": [],
-   "end_users": [
-    "Trader Joe's"
-   ],
-   "linked": []
-  },
-  {
-   "id": "51b267732d74",
-   "date_et": "2026-12-10 16:27 ET",
-   "published_iso": "2026-12-10T21:27+00:00",
-   "type": "opening",
-   "segment": "Grocery",
-   "source": "Limapagi",
-   "title": "Trader Joe's Expands With New Stores Across US in 2027 - Limapagi",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1sOHVRZHRJYWJub3dSQVpUdmFONUpmSlFQU2hOUy1DNHZadWVvX3JVOFc4UVFXcTUwQXJmaTY1SzhtN3dCcFJjcDVMb0VRcDdPZTQ5MmdOQmtRZ014WjVNWnFoeGhWek5Zek9R?oc=5",
-   "states": [],
-   "printers": [],
-   "end_users": [
-    "Trader Joe's"
-   ],
-   "linked": []
-  },
-  {
-   "id": "e4e527189195",
-   "date_et": "2026-12-10 16:27 ET",
-   "published_iso": "2026-12-10T21:27+00:00",
-   "type": "opening",
-   "segment": "Grocery",
-   "source": "Peradaban.id",
-   "title": "Trader Joe's Plans Seven New Stores Across the US in 2027 - Peradaban.id",
-   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9yUjVvdndLbkQ0a0VRU3FXWWV1bzVSeHZSQ2FFcU02LVJ5UXdNajlwRXltMzNhc3JheUJfOGNrLVJTT1IyTzJJOXJNUDlFUHBhQVpzWGFMZzloVWppbDM5Mk5tcl8yVDQ?oc=5",
-   "states": [],
-   "printers": [],
-   "end_users": [
-    "Trader Joe's"
-   ],
-   "linked": []
-  },
-  {
-   "id": "925917fbd7e2",
-   "date_et": "2026-12-10 16:00 ET",
-   "published_iso": "2026-12-10T21:00+00:00",
-   "type": "opening",
-   "segment": "Grocery",
-   "source": "Delawareonline.com",
-   "title": "Shoppers line up for Seaford's new Aldi, but opening hits a snag - Delawareonline.com",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOZ0duUmlHM1JjcTJISzMxYXJoOVNQb0JKNVJhVW5xb1NSSlVQS29SenluUGltV1FKSVhOVFRTbnRLVFRuQXh1NXhFSzRVYVZ6cEQyVnVLYTlXQzdSWHBydzBRZGlpM21BN0owa1JNLWhjM1htWjg2TENwMkF4X2pYeFQwRFV5RjFic0JYMDRobnRfU2QtYlhjenNYcjlUVWJzdjRzYWRUazBoVjlkSW54SW5R?oc=5",
-   "states": [],
-   "printers": [],
-   "end_users": [
-    "Aldi"
-   ],
-   "linked": [
-    "Miller Zell → ALDI"
-   ]
   }
  ],
  "run": {
@@ -20174,16 +20164,16 @@
    "Sign Builder Illustrated": "ok (0 kept)",
    "C-Store Dive": "ok (1 kept)",
    "Restaurant Dive": "ok (0 kept)",
-   "Retail Dive": "ok (1 kept)",
+   "Retail Dive": "ok (0 kept)",
    "Grocery Dive": "ok (1 kept)",
    "Nation's Restaurant News": "ok (0 kept)",
-   "QSR Magazine": "ok (3 kept)",
+   "QSR Magazine": "ok (4 kept)",
    "PR Newswire": "ok (0 kept)",
-   "Google News · c-store": "ok (8 kept)",
-   "Google News · qsr": "ok (30 kept)",
-   "Google News · grocery": "ok (28 kept)",
-   "Google News · retail": "ok (12 kept)",
-   "Google News · printer": "ok (1 kept)",
+   "Google News · c-store": "ok (7 kept)",
+   "Google News · qsr": "ok (22 kept)",
+   "Google News · grocery": "ok (33 kept)",
+   "Google News · retail": "ok (7 kept)",
+   "Google News · printer": "ok (0 kept)",
    "Google News · printer watch 1": "ok (0 kept)",
    "Google News · printer watch 2": "ok (1 kept)",
    "Google News · printer watch 3": "ok (0 kept)",
@@ -20195,8 +20185,8 @@
    "Google News · printer watch 9": "ok (0 kept)"
   },
   "dropped": {
-   "too old": 528,
-   "non-US": 20,
+   "too old": 536,
+   "non-US": 29,
    "not a store/printer event": 9,
    "headline names an old year": 1
   }
@@ -20644,10 +20634,10 @@
       "result": "pass",
       "detail": "10 confirmed installs",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -20761,7 +20751,7 @@
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "Gilman guide / qualification",
@@ -20775,10 +20765,10 @@
       "result": "pass",
       "detail": "12 confirmed installs",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -20937,10 +20927,10 @@
       "result": "pass",
       "detail": "8 confirmed installs",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -21110,10 +21100,10 @@
       "result": "pass",
       "detail": "@Target · verified business · last post 2026-11-11",
       "url": "https://x.com/Target",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -21286,10 +21276,10 @@
       "result": "pass",
       "detail": "@Walmart · verified business · last post 2026-11-13",
       "url": "https://x.com/Walmart",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -21514,10 +21504,10 @@
       "result": "partial",
       "detail": "@pr1marycolor · not verified; linked from company site · last post 2023-08-24 (inactive)",
       "url": "https://x.com/pr1marycolor",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -21708,10 +21698,10 @@
       "result": "pass",
       "detail": "@bwwings · verified business · last post 2026-11-12",
       "url": "https://x.com/bwwings",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -21870,9 +21860,9 @@
      {
       "what": "News coverage",
       "result": "pass",
-      "detail": "11 stories · latest Digital Boom",
+      "detail": "12 stories · latest Digital Boom",
       "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9aSF9NOEhJdlRlcG9RTnV1TWx3bHpZc184WkkwRDlBYURBdHRETXpDOXZXMWZFSlo4QkJNUjRFQnBPczVkR1cyUTljdzlkb2pYNXEyUlE2Sy1nUnJXWGc?oc=5",
-      "date": "2026-12-18"
+      "date": "2026-12-24"
      },
      {
       "what": "Printer case study / client list",
@@ -21886,10 +21876,10 @@
       "result": "pass",
       "detail": "@burgerking · verified business · last post 2026-11-12",
       "url": "https://x.com/burgerking",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -21897,7 +21887,7 @@
      "label": "Store growth (openings / remodels)",
      "pts": 30,
      "max": 30,
-     "why": "11 store opening/remodel stories in recent news"
+     "why": "12 store opening/remodel stories in recent news"
     },
     {
      "k": "printer",
@@ -21937,7 +21927,7 @@
    ],
    "score": 83,
    "why": [
-    "11 store opening/remodel stories in recent news",
+    "12 store opening/remodel stories in recent news",
     "POP-heavy segment: QSR / restaurant",
     "Recent official LinkedIn posts: trade shows, growth/awards"
    ],
@@ -22080,10 +22070,10 @@
       "result": "pass",
       "detail": "@chipotletweets · verified business · last post 2026-11-13",
       "url": "https://x.com/chipotletweets",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -22245,7 +22235,7 @@
       "result": "pass",
       "detail": "Global parent Alimentation Couche-Tard is in Laval, QC; Circle K runs thousands of U.S. stores (U.S. HQ Tempe, AZ)",
       "url": "https://www.circlek.com/",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "News coverage",
@@ -22262,7 +22252,7 @@
       "date": ""
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -22429,10 +22419,10 @@
       "result": "pass",
       "detail": "@FoodLion · verified business · last post 2026-11-10",
       "url": "https://x.com/FoodLion",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -22598,10 +22588,10 @@
       "result": "pass",
       "detail": "@kroger · verified business · last post 2026-11-12",
       "url": "https://x.com/kroger",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -22920,10 +22910,10 @@
       "result": "pass",
       "detail": "@millerzell · not verified; linked from company site · last post 2026-11-12",
       "url": "https://x.com/millerzell",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -23106,10 +23096,10 @@
       "result": "pass",
       "detail": "@7Eleven · verified business · last post 2026-11-12",
       "url": "https://x.com/7Eleven",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -23276,10 +23266,10 @@
       "result": "partial",
       "detail": "@starbucks · verified business · last post 2025-09-10 (inactive)",
       "url": "https://x.com/starbucks",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -23456,10 +23446,10 @@
       "result": "pass",
       "detail": "@ChickfilA · verified blue · last post 2026-10-30",
       "url": "https://x.com/ChickfilA",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -23607,9 +23597,9 @@
      {
       "what": "News coverage",
       "result": "pass",
-      "detail": "39 stories · latest CTPost",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNa0tJTDBZei1TbVdTMWg1V0FfVU5kZGVlSGpGYXo1U3VIcWNXR0hpc3hnNWxfeVVRVlZYYmNJaEdZZ3NWb29FVnV6a3RKVE15RVAwdkxqbTBKTjlURW03Zk53ZUZOM1MwdGQwa3ktU2xCcDZxaE1WV01jOXVpSXdKODFkazAzbXNBeUJDc0Fna3RwbzNwTU1xM1g1Mzc?oc=5",
-      "date": "2026-12-22"
+      "detail": "41 stories · latest Visalia Times-Delta",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOQlQyUGJmUXVsdkJ0cUpiMTlBcUJjUHpxbkhtam9JMmc5S3VZUUNpQVlvMHU1N3JzTWZPWV83bTgxaHBmTE9Tb194ZWs1M0JEOFlvdFg4M3liTzJjejJxOVdaMjJ1ZDNBZUxpM0VEbnRLVmtMZW1OVEZVNWtDS1RXRUJpblVDUm92UEx0TkpMRFMzeGRGX2E5emJ5Znh3TUZuanVjd1BqODRnSm05eDVBQU1qVHpBdmJQaHRLdGhlNFZnb2t1WUt3?oc=5",
+      "date": "2026-12-23"
      },
      {
       "what": "Printer case study / client list",
@@ -23623,10 +23613,10 @@
       "result": "pass",
       "detail": "@AldiUSA · verified business · last post 2026-11-12",
       "url": "https://x.com/AldiUSA",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -23634,7 +23624,7 @@
      "label": "Store growth (openings / remodels)",
      "pts": 30,
      "max": 30,
-     "why": "38 store opening/remodel stories in recent news"
+     "why": "40 store opening/remodel stories in recent news"
     },
     {
      "k": "printer",
@@ -23674,7 +23664,7 @@
    ],
    "score": 78,
    "why": [
-    "38 store opening/remodel stories in recent news",
+    "40 store opening/remodel stories in recent news",
     "POP-heavy segment: Grocery",
     "Documented with Miller Zell"
    ],
@@ -23762,7 +23752,7 @@
       "date": ""
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -23988,10 +23978,10 @@
       "result": "partial",
       "detail": "@premierpress · not verified; linked from company site · last post 2023-03-28 (inactive)",
       "url": "https://x.com/premierpress",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -24201,7 +24191,7 @@
       "date": "2026-11-13"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -24376,7 +24366,7 @@
       "date": ""
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -24526,10 +24516,10 @@
       "result": "pass",
       "detail": "@SamsClub · verified business · last post 2026-11-12",
       "url": "https://x.com/SamsClub",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -24732,17 +24722,17 @@
       "result": "pass",
       "detail": "direct-to-substrate, CNC finishing",
       "url": "https://gilsongraphics.com/retail/",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "Official X account",
       "result": "partial",
       "detail": "@gilsongraphics · not verified; linked from company site · last post 2018-12-27 (inactive)",
       "url": "https://x.com/gilsongraphics",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -24884,7 +24874,7 @@
       "date": "2026-12-15"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -25164,7 +25154,7 @@
       "date": "2026-11-13"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -25406,7 +25396,7 @@
       "date": "2026-11-13"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -25629,7 +25619,7 @@
       "date": "2026-11-13"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -25804,7 +25794,7 @@
       "date": "2026-12-16"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -26031,7 +26021,7 @@
       "date": "2026-11-13"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -26164,7 +26154,7 @@
       "result": "n/a",
       "detail": "could not be fetched by the checker (bot-blocked or down)",
       "url": "https://www.harristeeter.com",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "LinkedIn company page",
@@ -26181,7 +26171,7 @@
       "date": "2026-12-10"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -26377,10 +26367,10 @@
       "result": "partial",
       "detail": "@Nordstrom · verified business · last post 2026-06-24 (inactive)",
       "url": "https://x.com/Nordstrom",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -26491,7 +26481,7 @@
       "result": "n/a",
       "detail": "could not be fetched by the checker (bot-blocked or down)",
       "url": "https://www.usa.canon.com",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "LinkedIn company page",
@@ -26512,10 +26502,10 @@
       "result": "pass",
       "detail": "3 confirmed installs",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -26701,7 +26691,7 @@
       "date": "2026-11-13"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -26831,7 +26821,7 @@
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "Gilman guide / qualification",
@@ -26845,10 +26835,10 @@
       "result": "pass",
       "detail": "6 confirmed installs",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -27072,10 +27062,10 @@
       "result": "partial",
       "detail": "@ARCDocSolutions · not verified; linked from company site · last post 2023-03-28 (inactive)",
       "url": "https://x.com/ARCDocSolutions",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -27207,7 +27197,7 @@
       "result": "n/a",
       "detail": "could not be fetched by the checker (bot-blocked or down)",
       "url": "https://www.basspro.com",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "LinkedIn company page",
@@ -27224,7 +27214,7 @@
       "date": "2026-11-25"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -27403,10 +27393,10 @@
       "result": "pass",
       "detail": "@HomeDepot · verified business · last post 2026-11-11",
       "url": "https://x.com/HomeDepot",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -27562,10 +27552,10 @@
       "result": "pass",
       "detail": "@Whataburger · verified business · last post 2026-11-13",
       "url": "https://x.com/Whataburger",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -27737,7 +27727,7 @@
       "date": "2026-11-13"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -27931,7 +27921,7 @@
       "date": "2026-11-13"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -28129,10 +28119,10 @@
       "result": "pass",
       "detail": "@nike · verified business · last post 2026-11-12",
       "url": "https://x.com/nike",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -28234,7 +28224,7 @@
       "result": "n/a",
       "detail": "could not be fetched by the checker (bot-blocked or down)",
       "url": "https://www.traderjoes.com",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "LinkedIn company page",
@@ -28246,12 +28236,12 @@
      {
       "what": "News coverage",
       "result": "pass",
-      "detail": "36 stories · latest Your Valley",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNd0huOFd5RE9zdFdUMlZOa2gwRjhJYlJVenU1SEJhMUhyLWtDaHE1SFBVUzFJSnRSVlFWTDZrOUxJcWtBWmtBSGEtSWVreUF5elczQ2lyajRJb184VFZ1am42UXljZnhvNVoyX3Zpd3U1S0p3QUZnVmVXNHVzcTctSnNOSEFZbURXbUozMENWUWdLOWFqSTFWVkVBWEN6RFRUejhMMWhNeGJaYXFpcTI4c2NiM2EtUQ?oc=5",
-      "date": "2026-12-16"
+      "detail": "37 stories · latest Nacionale",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQbDBRNlFiR0U5TFBVVjNUVExnUElOSGhmOTFmTTNfQjZYTjhEN3lEM0RrTmM0NVl0aUduNTJkQVRTQXVoY0IyYWdoa0NNQmVQLWpQWFU2QkpFV3R4ZnZwRzVfOG1zRU84MHI1T2ZwRVQ5M29HdjNPSk80VHF2b0N1TEVMMmtKQjdtaWV1c00xSjl3S1lwWGg1Y29PNGNKbjlXYmlqNl96SUlOLUVwczlNTUlNLWFxYmVvdGJDQnlB?oc=5",
+      "date": "2026-12-23"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -28259,7 +28249,7 @@
      "label": "Store growth (openings / remodels)",
      "pts": 30,
      "max": 30,
-     "why": "36 store opening/remodel stories in recent news"
+     "why": "37 store opening/remodel stories in recent news"
     },
     {
      "k": "printer",
@@ -28299,7 +28289,7 @@
    ],
    "score": 65,
    "why": [
-    "36 store opening/remodel stories in recent news",
+    "37 store opening/remodel stories in recent news",
     "POP-heavy segment: Grocery",
     "10,001+ employees (LinkedIn)"
    ],
@@ -28483,7 +28473,7 @@
       "date": "2026-11-13"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -28729,7 +28719,7 @@
       "date": "2026-11-13"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -28844,7 +28834,7 @@
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "Gilman guide / qualification",
@@ -28858,10 +28848,10 @@
       "result": "pass",
       "detail": "1 confirmed installs",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -29014,10 +29004,10 @@
       "result": "pass",
       "detail": "@Lowes · verified business · last post 2026-11-12",
       "url": "https://x.com/Lowes",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -29138,7 +29128,7 @@
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "News coverage",
@@ -29159,10 +29149,10 @@
       "result": "pass",
       "detail": "@Macys · verified business · last post 2026-11-13",
       "url": "https://x.com/Macys",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -29343,7 +29333,7 @@
       "date": "2026-11-13"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -29547,7 +29537,7 @@
       "date": "2026-11-13"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -29673,7 +29663,7 @@
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "News coverage",
@@ -29690,7 +29680,7 @@
       "date": ""
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -29861,7 +29851,7 @@
       "date": "2026-11-13"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -30070,10 +30060,10 @@
       "result": "pass",
       "detail": "@SlateGrp · not verified; linked from company site · last post 2026-11-11",
       "url": "https://x.com/SlateGrp",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -30268,7 +30258,7 @@
       "result": "pass",
       "detail": "LVMH-owned, global HQ in France; Sephora Americas operates U.S. stores from San Francisco",
       "url": "https://www.sephora.com/",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "Printer case study / client list",
@@ -30282,10 +30272,10 @@
       "result": "pass",
       "detail": "@sephora · verified business · last post 2026-11-12",
       "url": "https://x.com/sephora",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -30495,10 +30485,10 @@
       "result": "pass",
       "detail": "@ShowdownDisplay · not verified; linked from company site · last post 2026-11-12",
       "url": "https://x.com/ShowdownDisplay",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -30653,7 +30643,7 @@
       "date": ""
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -30853,7 +30843,7 @@
       "date": "2026-11-13"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -30978,17 +30968,17 @@
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "Installed at lead printers (trade press / OEM case studies)",
       "result": "pass",
       "detail": "9 confirmed installs",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -31097,17 +31087,17 @@
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "Installed at lead printers (trade press / OEM case studies)",
       "result": "pass",
       "detail": "13 confirmed installs",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -31309,7 +31299,7 @@
       "date": "2026-11-13"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -31467,10 +31457,10 @@
       "result": "pass",
       "detail": "@AdvanceAuto · verified business · last post 2026-11-11",
       "url": "https://x.com/AdvanceAuto",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -31616,7 +31606,7 @@
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "Trade list: Wide-Format Impressions 150 (2025)",
@@ -31637,10 +31627,10 @@
       "result": "pass",
       "detail": "virtually all substrates · Zünd G3 XL",
       "url": "https://www.piworld.com/article/growth-beyond-imagination/",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -31802,7 +31792,7 @@
       "date": ""
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -31992,7 +31982,7 @@
       "date": "2026-11-13"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -32166,7 +32156,7 @@
       "date": "2026-11-13"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -32284,7 +32274,7 @@
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "News coverage",
@@ -32294,7 +32284,7 @@
       "date": "2026-12-07"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -32419,7 +32409,7 @@
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "News coverage",
@@ -32429,7 +32419,7 @@
       "date": "2026-12-17"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -32604,7 +32594,7 @@
       "date": ""
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -32780,10 +32770,10 @@
       "result": "partial",
       "detail": "graphics only: wide-format signage, displays, retail/pop graphics",
       "url": "https://kirkwoodus.com/branded-environments/",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -32949,10 +32939,10 @@
       "result": "pass",
       "detail": "@littlecaesars · verified business · last post 2026-11-13",
       "url": "https://x.com/littlecaesars",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -33058,7 +33048,7 @@
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "News coverage",
@@ -33068,7 +33058,7 @@
       "date": "2026-12-02"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -33193,7 +33183,7 @@
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "News coverage",
@@ -33203,7 +33193,7 @@
       "date": "2026-12-17"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -33405,10 +33395,10 @@
       "result": "pass",
       "detail": "@Wendys · verified business · last post 2026-11-13",
       "url": "https://x.com/Wendys",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -33591,10 +33581,10 @@
       "result": "pass",
       "detail": "UV printing on rigid substrates",
       "url": "https://olympuscustomprint.com/print-capabilities/",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -33772,10 +33762,10 @@
       "result": "partial",
       "detail": "@anrosolutions · not verified; linked from company site · last post 2021-04-22 (inactive)",
       "url": "https://x.com/anrosolutions",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -33949,10 +33939,10 @@
       "result": "pass",
       "detail": "@CocaColaCo · verified business · last post 2026-08-04",
       "url": "https://x.com/CocaColaCo",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -34113,10 +34103,10 @@
       "result": "pass",
       "detail": "@papajohns · verified business · last post 2026-11-02",
       "url": "https://x.com/papajohns",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -34329,7 +34319,7 @@
       "date": "2026-11-13"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -34523,7 +34513,7 @@
       "date": "2026-11-13"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -34637,7 +34627,7 @@
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "News coverage",
@@ -34647,7 +34637,7 @@
       "date": "2026-12-19"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -34852,10 +34842,10 @@
       "result": "partial",
       "detail": "graphics only: retail displays, signage (EFI VUTEk Q3h XP added Dec 2025), signage",
       "url": "https://www.linkedin.com/posts/dcgone_getting-ready-for-the-first-run-introducing-activity-7404209605750444032-_ZzS",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -35067,10 +35057,10 @@
       "result": "pass",
       "detail": "@FederalHeath · not verified; linked from company site · last post 2026-11-11",
       "url": "https://x.com/FederalHeath",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -35254,7 +35244,7 @@
       "date": "2026-11-13"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -35370,7 +35360,7 @@
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "Gilman guide / qualification",
@@ -35384,10 +35374,10 @@
       "result": "pass",
       "detail": "1 confirmed installs",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -35572,7 +35562,7 @@
       "date": "2026-11-13"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -35735,7 +35725,7 @@
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "Printer case study / client list",
@@ -35749,10 +35739,10 @@
       "result": "pass",
       "detail": "@ultabeauty · verified business · last post 2026-11-13",
       "url": "https://x.com/ultabeauty",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -35848,14 +35838,14 @@
       "result": "n/a",
       "detail": "could not be fetched by the checker (bot-blocked or down)",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "LinkedIn company page",
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "News coverage",
@@ -35865,7 +35855,7 @@
       "date": "2026-12-07"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -35982,14 +35972,14 @@
       "result": "n/a",
       "detail": "could not be fetched by the checker (bot-blocked or down)",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "LinkedIn company page",
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "News coverage",
@@ -35999,7 +35989,7 @@
       "date": "2026-12-20"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -36215,7 +36205,7 @@
       "date": "2026-11-13"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -36320,14 +36310,14 @@
       "result": "n/a",
       "detail": "could not be fetched by the checker (bot-blocked or down)",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "LinkedIn company page",
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "News coverage",
@@ -36337,7 +36327,7 @@
       "date": "2026-12-16"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -36454,14 +36444,14 @@
       "result": "n/a",
       "detail": "could not be fetched by the checker (bot-blocked or down)",
       "url": "https://www.heb.com",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "LinkedIn company page",
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "News coverage",
@@ -36471,7 +36461,7 @@
       "date": "2026-12-22"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -36588,14 +36578,14 @@
       "result": "n/a",
       "detail": "could not be fetched by the checker (bot-blocked or down)",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "LinkedIn company page",
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "News coverage",
@@ -36605,7 +36595,7 @@
       "date": "2026-12-16"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -36722,24 +36712,24 @@
       "result": "n/a",
       "detail": "could not be fetched by the checker (bot-blocked or down)",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "LinkedIn company page",
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "News coverage",
       "result": "pass",
-      "detail": "8 stories · latest C-Store Dive",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNenZ6bTl2R01acmxyaXAwQXNBckc2Yld6MkFhcGl2c21iNVRhWWc0SWNmSElFVFl3TnBYb2lrXzVSUWpaT1V1dmwzZmF3SVYxYy1ta1otalVEaUZ4RnowS3hCeXkyV3JWZ0xiRUI1bjR1cjl6c0M5ajU4cUwzUjhibno1MEU4ZVgtWDJjT0trbUVTdw?oc=5",
-      "date": "2026-12-10"
+      "detail": "9 stories · latest Lake Powell Chronicle",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNalNHOVkySXl3NzgwcUF3WEVDT3Q1V3kyZkV1b2piYkRBU2Nfd04xVFFiLVlnVTZoaTFqb3c1M0pKaUpudEZFa3RlNHctczVaRmpWZkxsNzNkYkt1TmtqNEYydk8yTGUzc2Q2ZV90aWUzQU5kbDUwQkVfZXJldG1LTGQtc0EtS0ZwV3YzMEl6RGVFZGUwTFI0X2JzRFVmeFNDc3U3ZHgzTUlLa2xveW82Szc3TlI2RGpjczZKelJzRmRQeWlGVHJtOFJ3?oc=5",
+      "date": "2026-12-23"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -36747,7 +36737,7 @@
      "label": "Store growth (openings / remodels)",
      "pts": 30,
      "max": 30,
-     "why": "8 store opening/remodel stories in recent news"
+     "why": "9 store opening/remodel stories in recent news"
     },
     {
      "k": "printer",
@@ -36787,7 +36777,7 @@
    ],
    "score": 48,
    "why": [
-    "8 store opening/remodel stories in recent news",
+    "9 store opening/remodel stories in recent news",
     "POP-heavy segment: C-store / fuel",
     "size n/a (not found)"
    ],
@@ -36898,7 +36888,7 @@
       "date": ""
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -36994,14 +36984,14 @@
       "result": "n/a",
       "detail": "could not be fetched by the checker (bot-blocked or down)",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "LinkedIn company page",
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "News coverage",
@@ -37011,7 +37001,7 @@
       "date": "2026-12-16"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -37128,14 +37118,14 @@
       "result": "n/a",
       "detail": "could not be fetched by the checker (bot-blocked or down)",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "LinkedIn company page",
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "News coverage",
@@ -37145,7 +37135,7 @@
       "date": "2026-12-22"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -37229,6 +37219,134 @@
    "rank": 95
   },
   {
+   "id": "r-racetrac",
+   "name": "RaceTrac",
+   "orig_name": "RaceTrac",
+   "type": "retailer",
+   "segment": "C-store / fuel",
+   "website": "",
+   "city": "",
+   "state": "",
+   "region": "",
+   "size": {
+    "employees": 0,
+    "label": "size n/a",
+    "source": "not found"
+   },
+   "printers": [],
+   "growth_only": true,
+   "social": {},
+   "signals": [],
+   "social_checked": false,
+   "verification": {
+    "badge": "Unverified",
+    "sources_n": 1,
+    "sources": [
+     "news"
+    ],
+    "issues": [],
+    "summary": "1 independent sources (news)",
+    "checks": [
+     {
+      "what": "Company website",
+      "result": "n/a",
+      "detail": "could not be fetched by the checker (bot-blocked or down)",
+      "url": "",
+      "date": "2026-12-24"
+     },
+     {
+      "what": "LinkedIn company page",
+      "result": "n/a",
+      "detail": "no public company page found that links back to the company site",
+      "url": "",
+      "date": "2026-12-24"
+     },
+     {
+      "what": "News coverage",
+      "result": "pass",
+      "detail": "3 stories · latest Convenience Store News",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5tUkN3VndUbXZPLTRqcENkUlktelFiQzh5Zk9rcVJrTWlfV0FIeEpweV9RRGNOeDF2NjJ0Q2N5bTFZU1JQc2NNdWt5aEN0ci13aGk4UnZRLWY3LU9zTV9HRnFn?oc=5",
+      "date": "2026-12-23"
+     }
+    ],
+    "checked": "2026-12-24"
+   },
+   "factors": [
+    {
+     "k": "growth",
+     "label": "Store growth (openings / remodels)",
+     "pts": 30,
+     "max": 30,
+     "why": "3 store opening/remodel stories in recent news"
+    },
+    {
+     "k": "printer",
+     "label": "Buys POP through a verified Gilman-capable printer",
+     "pts": 0,
+     "max": 25,
+     "why": "No documented printer partner yet: route via a nearby top-scored printer"
+    },
+    {
+     "k": "market",
+     "label": "POP-heavy segment",
+     "pts": 15,
+     "max": 15,
+     "why": "POP-heavy segment: C-store / fuel"
+    },
+    {
+     "k": "size",
+     "label": "Size",
+     "pts": 3,
+     "max": 15,
+     "why": "size n/a (not found)"
+    },
+    {
+     "k": "social",
+     "label": "Social signals (official accounts)",
+     "pts": 0,
+     "max": 5,
+     "why": "No opportunity signals in recent official posts"
+    },
+    {
+     "k": "verified",
+     "label": "Verification strength",
+     "pts": 0,
+     "max": 10,
+     "why": "Unverified: 1 independent sources (news)"
+    }
+   ],
+   "score": 48,
+   "why": [
+    "3 store opening/remodel stories in recent news",
+    "POP-heavy segment: C-store / fuel",
+    "size n/a (not found)"
+   ],
+   "best": {
+    "product": "InSite Reveal",
+    "url": "https://gilmanbrothers.com/insite-reveal-2/",
+    "value_prop": "Paper-faced foamboard for POP and signage that holds its thickness, gives strong ink coverage and gloss, UL-classified foam, clean Zünd cuts.",
+    "why_fit": "Fits their in-store, window and menu signage",
+    "proof": null,
+    "alt": []
+   },
+   "route_via": [
+    {
+     "name": "Marketing.com (ColorArt)",
+     "id": "marketing-com",
+     "state": "MO",
+     "score": 31
+    },
+    {
+     "name": "NextPage",
+     "id": "nextpage",
+     "state": "MO",
+     "score": 28
+    }
+   ],
+   "route_note": "Nearest verified printers in the states where it is opening",
+   "rank": 96
+  },
+  {
    "id": "r-raising-cane-s",
    "name": "Raising Cane's",
    "orig_name": "Raising Cane's",
@@ -37262,14 +37380,14 @@
       "result": "n/a",
       "detail": "could not be fetched by the checker (bot-blocked or down)",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "LinkedIn company page",
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "News coverage",
@@ -37279,7 +37397,7 @@
       "date": "2026-12-07"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -37360,7 +37478,7 @@
     }
    ],
    "route_note": "Nearest verified printers in the states where it is opening",
-   "rank": 96
+   "rank": 97
   },
   {
    "id": "r-shake-shack",
@@ -37396,14 +37514,14 @@
       "result": "n/a",
       "detail": "could not be fetched by the checker (bot-blocked or down)",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "LinkedIn company page",
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "News coverage",
@@ -37413,7 +37531,7 @@
       "date": "2026-12-13"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -37488,7 +37606,7 @@
     }
    ],
    "route_note": "Nearest verified printers in the states where it is opening",
-   "rank": 97
+   "rank": 98
   },
   {
    "id": "r-shell",
@@ -37524,14 +37642,14 @@
       "result": "n/a",
       "detail": "could not be fetched by the checker (bot-blocked or down)",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "LinkedIn company page",
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "News coverage",
@@ -37541,7 +37659,7 @@
       "date": "2026-12-18"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -37622,7 +37740,7 @@
     }
    ],
    "route_note": "Top-scored verified printers (no printer partner is public)",
-   "rank": 98
+   "rank": 99
   },
   {
    "id": "r-shoprite",
@@ -37658,14 +37776,14 @@
       "result": "n/a",
       "detail": "could not be fetched by the checker (bot-blocked or down)",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "LinkedIn company page",
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "News coverage",
@@ -37675,7 +37793,7 @@
       "date": "2026-12-21"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -37750,7 +37868,7 @@
     }
    ],
    "route_note": "Nearest verified printers in the states where it is opening",
-   "rank": 99
+   "rank": 100
   },
   {
    "id": "r-sprouts",
@@ -37786,14 +37904,14 @@
       "result": "n/a",
       "detail": "could not be fetched by the checker (bot-blocked or down)",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "LinkedIn company page",
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "News coverage",
@@ -37803,7 +37921,7 @@
       "date": "2026-12-22"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -37884,7 +38002,7 @@
     }
    ],
    "route_note": "Nearest verified printers in the states where it is opening",
-   "rank": 100
+   "rank": 101
   },
   {
    "id": "r-taco-bell",
@@ -37920,14 +38038,14 @@
       "result": "n/a",
       "detail": "could not be fetched by the checker (bot-blocked or down)",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "LinkedIn company page",
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "News coverage",
@@ -37937,7 +38055,7 @@
       "date": "2026-12-21"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -38018,7 +38136,7 @@
     }
    ],
    "route_note": "Nearest verified printers in the states where it is opening",
-   "rank": 101
+   "rank": 102
   },
   {
    "id": "r-texas-roadhouse",
@@ -38054,24 +38172,24 @@
       "result": "n/a",
       "detail": "could not be fetched by the checker (bot-blocked or down)",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "LinkedIn company page",
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "News coverage",
       "result": "pass",
-      "detail": "5 stories · latest V 101.9 Charlotte",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxON29KejZTemhZOEhEdWppOC1WeVhLTFpqMlk1V0pjaUhpdktIeFJ4OXEyaTFtUnc4TFpnZFFvNjlVMXp1ckM0SGpreWo0ZzNIUUxVVmFFTXIxeTZGREFRZ0RreENNV2hNN0ZydmdBNDdMWU9LNnNpeGY2UnJCTkR5V1J4V19EbkI2emUzR3FkalZKRGMyWjNsN1l3blE5Y0U2?oc=5",
-      "date": "2026-12-08"
+      "detail": "6 stories · latest The Sun",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1zLTNFdndkY3lra01BOUVxZzVDNXR5VDNmVlJLMmFfOEI0d0UzRVZySjlDSG8xVENPX2J0c2ZybkpoalFNODJ5TXZsOTJfNTQ2NEJpbFlURDZFTnBuSE5qc1FLZWxaQmRtb2xqRVROR3JBbGxfVVg0c2piUnJJdlk?oc=5",
+      "date": "2026-12-23"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -38079,7 +38197,7 @@
      "label": "Store growth (openings / remodels)",
      "pts": 30,
      "max": 30,
-     "why": "5 store opening/remodel stories in recent news"
+     "why": "6 store opening/remodel stories in recent news"
     },
     {
      "k": "printer",
@@ -38119,7 +38237,7 @@
    ],
    "score": 48,
    "why": [
-    "5 store opening/remodel stories in recent news",
+    "6 store opening/remodel stories in recent news",
     "POP-heavy segment: QSR / restaurant",
     "size n/a (not found)"
    ],
@@ -38152,7 +38270,7 @@
     }
    ],
    "route_note": "Nearest verified printers in the states where it is opening",
-   "rank": 102
+   "rank": 103
   },
   {
    "id": "r-wegmans",
@@ -38188,14 +38306,14 @@
       "result": "n/a",
       "detail": "could not be fetched by the checker (bot-blocked or down)",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "LinkedIn company page",
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "News coverage",
@@ -38205,7 +38323,7 @@
       "date": "2026-12-20"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -38286,7 +38404,7 @@
     }
    ],
    "route_note": "Nearest verified printers in the states where it is opening",
-   "rank": 103
+   "rank": 104
   },
   {
    "id": "r-weigel-s",
@@ -38322,14 +38440,14 @@
       "result": "n/a",
       "detail": "could not be fetched by the checker (bot-blocked or down)",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "LinkedIn company page",
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "News coverage",
@@ -38339,7 +38457,7 @@
       "date": "2026-11-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -38420,7 +38538,7 @@
     }
    ],
    "route_note": "Nearest verified printers in the states where it is opening",
-   "rank": 104
+   "rank": 105
   },
   {
    "id": "r-whole-foods",
@@ -38456,24 +38574,24 @@
       "result": "n/a",
       "detail": "could not be fetched by the checker (bot-blocked or down)",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "LinkedIn company page",
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "News coverage",
       "result": "pass",
-      "detail": "13 stories · latest The Sun",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQdWd1Q1c0TnZxb1N4MnBBX1gyQmV1SmVhUGttNHcxR2RkODBkUjVzZUM0QllBaWhqTnlOdDFXMnJua0tlUDFmU2hfeU1nNzJYaTdCMW5BQ3Z2VmVXN1daT3h3TFZ6Y2E5QVpoelRZalFyYXVPbDJvc0IwNE5OelJKN1B3THluNjN1Ql9qczAzbXRQZUdrUnlsZjRYcVNNN3c?oc=5",
-      "date": "2026-12-22"
+      "detail": "15 stories · latest Nacionale",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQbDBRNlFiR0U5TFBVVjNUVExnUElOSGhmOTFmTTNfQjZYTjhEN3lEM0RrTmM0NVl0aUduNTJkQVRTQXVoY0IyYWdoa0NNQmVQLWpQWFU2QkpFV3R4ZnZwRzVfOG1zRU84MHI1T2ZwRVQ5M29HdjNPSk80VHF2b0N1TEVMMmtKQjdtaWV1c00xSjl3S1lwWGg1Y29PNGNKbjlXYmlqNl96SUlOLUVwczlNTUlNLWFxYmVvdGJDQnlB?oc=5",
+      "date": "2026-12-23"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -38481,7 +38599,7 @@
      "label": "Store growth (openings / remodels)",
      "pts": 30,
      "max": 30,
-     "why": "13 store opening/remodel stories in recent news"
+     "why": "15 store opening/remodel stories in recent news"
     },
     {
      "k": "printer",
@@ -38521,7 +38639,7 @@
    ],
    "score": 48,
    "why": [
-    "13 store opening/remodel stories in recent news",
+    "15 store opening/remodel stories in recent news",
     "POP-heavy segment: Grocery",
     "size n/a (not found)"
    ],
@@ -38554,7 +38672,7 @@
     }
    ],
    "route_note": "Nearest verified printers in the states where it is opening",
-   "rank": 105
+   "rank": 106
   },
   {
    "id": "r-wingstop",
@@ -38590,14 +38708,14 @@
       "result": "n/a",
       "detail": "could not be fetched by the checker (bot-blocked or down)",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "LinkedIn company page",
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "News coverage",
@@ -38607,7 +38725,7 @@
       "date": "2026-12-08"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -38688,7 +38806,7 @@
     }
    ],
    "route_note": "Nearest verified printers in the states where it is opening",
-   "rank": 106
+   "rank": 107
   },
   {
    "id": "4-over-international",
@@ -38810,10 +38928,10 @@
       "result": "pass",
       "detail": "@4over · not verified; linked from company site · last post 2026-11-13",
       "url": "https://x.com/4over",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -38883,7 +39001,7 @@
      "Gilco Styrene"
     ]
    },
-   "rank": 107
+   "rank": 108
   },
   {
    "id": "prisma-graphic",
@@ -38995,7 +39113,7 @@
       "date": "2026-11-13"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -39065,7 +39183,7 @@
      "EAGLECELL"
     ]
    },
-   "rank": 108
+   "rank": 109
   },
   {
    "id": "a3-visual",
@@ -39200,10 +39318,10 @@
       "result": "pass",
       "detail": "@a3visual · not verified; linked from company site · last post 2026-11-11",
       "url": "https://x.com/a3visual",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -39272,7 +39390,7 @@
      "InSite Reveal"
     ]
    },
-   "rank": 109
+   "rank": 110
   },
   {
    "id": "hatteras",
@@ -39378,10 +39496,10 @@
       "result": "partial",
       "detail": "graphics only: in-store marketing, pop displays, end caps",
       "url": "https://www.hatteras.us/products/in-store-marketing/",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -39450,7 +39568,7 @@
      "InSite Reveal"
     ]
    },
-   "rank": 110
+   "rank": 111
   },
   {
    "id": "modernistic-inc",
@@ -39581,7 +39699,7 @@
       "date": "2026-11-13"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -39655,7 +39773,7 @@
      "EAGLECELL"
     ]
    },
-   "rank": 111
+   "rank": 112
   },
   {
    "id": "r-ikea",
@@ -39691,14 +39809,14 @@
       "result": "n/a",
       "detail": "could not be fetched by the checker (bot-blocked or down)",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "LinkedIn company page",
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "News coverage",
@@ -39708,7 +39826,7 @@
       "date": "2026-12-22"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -39789,7 +39907,7 @@
     }
    ],
    "route_note": "Nearest verified printers in the states where it is opening",
-   "rank": 112
+   "rank": 113
   },
   {
    "id": "mittera",
@@ -39892,7 +40010,7 @@
       "date": "2026-11-13"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -39961,7 +40079,7 @@
      "InSite Reveal"
     ]
    },
-   "rank": 113
+   "rank": 114
   },
   {
    "id": "suttle-straus-inc",
@@ -40085,7 +40203,7 @@
       "date": "2026-11-13"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -40154,7 +40272,7 @@
      "InSite Reveal"
     ]
    },
-   "rank": 114
+   "rank": 115
   },
   {
    "id": "r-verizon",
@@ -40250,10 +40368,10 @@
       "result": "pass",
       "detail": "@verizon · verified business · last post 2026-11-12",
       "url": "https://x.com/verizon",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -40313,7 +40431,7 @@
     "proof": null,
     "alt": []
    },
-   "rank": 115
+   "rank": 116
   },
   {
    "id": "r-enmarket",
@@ -40404,10 +40522,10 @@
       "result": "partial",
       "detail": "@enmarketenjoy · not verified; linked from company site · last post 2022-07-12 (inactive)",
       "url": "https://x.com/enmarketenjoy",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -40467,7 +40585,7 @@
     "proof": null,
     "alt": []
    },
-   "rank": 116
+   "rank": 117
   },
   {
    "id": "thysse",
@@ -40590,7 +40708,7 @@
       "date": "2026-11-13"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -40664,7 +40782,7 @@
      "INFINITY"
     ]
    },
-   "rank": 117
+   "rank": 118
   },
   {
    "id": "vision-graphics",
@@ -40802,10 +40920,10 @@
       "result": "pass",
       "detail": "@1Vision_Inc · not verified; linked from company site · last post 2026-11-10",
       "url": "https://x.com/1Vision_Inc",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -40875,7 +40993,7 @@
      "EAGLECELL"
     ]
    },
-   "rank": 118
+   "rank": 119
   },
   {
    "id": "delta-print-group",
@@ -40980,10 +41098,10 @@
       "result": "partial",
       "detail": "graphics only: point-of-purchase, signs, banners",
       "url": "https://deltaprintgroup.com/",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -41050,7 +41168,7 @@
     "proof": null,
     "alt": []
    },
-   "rank": 119
+   "rank": 120
   },
   {
    "id": "r-dick-s-sporting-goods",
@@ -41127,7 +41245,7 @@
       "date": ""
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -41187,7 +41305,7 @@
     "proof": null,
     "alt": []
    },
-   "rank": 120
+   "rank": 121
   },
   {
    "id": "r-frito-lay",
@@ -41279,10 +41397,10 @@
       "result": "partial",
       "detail": "@FritoLay · verified business · last post 2025-12-29 (inactive)",
       "url": "https://x.com/FritoLay",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -41342,7 +41460,7 @@
     "proof": null,
     "alt": []
    },
-   "rank": 121
+   "rank": 122
   },
   {
    "id": "rand-graphics",
@@ -41442,7 +41560,7 @@
       "date": "2026-11-13"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -41516,7 +41634,7 @@
      "Gilco Styrene"
     ]
    },
-   "rank": 122
+   "rank": 123
   },
   {
    "id": "visual-marking-systems",
@@ -41617,7 +41735,7 @@
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "Trade list: Wide-Format Impressions 150 (2025)",
@@ -41634,7 +41752,7 @@
       "date": "2026-11-13"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -41703,7 +41821,7 @@
      "INFINITY"
     ]
    },
-   "rank": 123
+   "rank": 124
   },
   {
    "id": "shapco-printing",
@@ -41817,10 +41935,10 @@
       "result": "partial",
       "detail": "graphics only: large format: banners, pop-up displays",
       "url": "https://www.shapco.com/",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -41889,7 +42007,7 @@
      "InSite Reveal"
     ]
    },
-   "rank": 124
+   "rank": 125
   },
   {
    "id": "orora-visual-dba-orora-visual-and-orora-packaging-solutions",
@@ -41972,7 +42090,7 @@
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "Trade list: Wide-Format Impressions 150 (2025)",
@@ -41996,7 +42114,7 @@
       "date": "2026-11-13"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -42065,7 +42183,7 @@
      "InSite Reveal"
     ]
    },
-   "rank": 125
+   "rank": 126
   },
   {
    "id": "r-church-s-texas-chicken",
@@ -42134,7 +42252,7 @@
       "date": ""
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -42194,7 +42312,7 @@
     "proof": null,
     "alt": []
    },
-   "rank": 126
+   "rank": 127
   },
   {
    "id": "image-options",
@@ -42331,7 +42449,7 @@
       "date": "2026-11-13"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -42401,7 +42519,7 @@
      "EAGLECELL"
     ]
    },
-   "rank": 127
+   "rank": 128
   },
   {
    "id": "baesman-group",
@@ -42535,10 +42653,10 @@
       "result": "pass",
       "detail": "@baesman · not verified; linked from company site · last post 2026-11-09",
       "url": "https://x.com/baesman",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -42607,7 +42725,7 @@
      "InSite Reveal"
     ]
    },
-   "rank": 128
+   "rank": 129
   },
   {
    "id": "r-applebee-s",
@@ -42643,14 +42761,14 @@
       "result": "n/a",
       "detail": "could not be fetched by the checker (bot-blocked or down)",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "LinkedIn company page",
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "News coverage",
@@ -42660,7 +42778,7 @@
       "date": "2026-12-15"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -42741,7 +42859,7 @@
     }
    ],
    "route_note": "Top-scored verified printers (no printer partner is public)",
-   "rank": 129
+   "rank": 130
   },
   {
    "id": "r-cvs",
@@ -42794,7 +42912,7 @@
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "News coverage",
@@ -42811,7 +42929,7 @@
       "date": ""
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -42871,7 +42989,7 @@
     "proof": null,
     "alt": []
    },
-   "rank": 130
+   "rank": 131
   },
   {
    "id": "r-domino-s",
@@ -42907,14 +43025,14 @@
       "result": "n/a",
       "detail": "could not be fetched by the checker (bot-blocked or down)",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "LinkedIn company page",
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "News coverage",
@@ -42924,7 +43042,7 @@
       "date": "2026-12-08"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -43005,7 +43123,7 @@
     }
    ],
    "route_note": "Top-scored verified printers (no printer partner is public)",
-   "rank": 131
+   "rank": 132
   },
   {
    "id": "r-five-guys",
@@ -43041,14 +43159,14 @@
       "result": "n/a",
       "detail": "could not be fetched by the checker (bot-blocked or down)",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "LinkedIn company page",
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "News coverage",
@@ -43058,7 +43176,7 @@
       "date": "2026-12-13"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -43139,7 +43257,7 @@
     }
    ],
    "route_note": "Nearest verified printers in the states where it is opening",
-   "rank": 132
+   "rank": 133
   },
   {
    "id": "r-freddy-s",
@@ -43175,14 +43293,14 @@
       "result": "n/a",
       "detail": "could not be fetched by the checker (bot-blocked or down)",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "LinkedIn company page",
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "News coverage",
@@ -43192,7 +43310,7 @@
       "date": "2026-12-15"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -43273,7 +43391,141 @@
     }
    ],
    "route_note": "Nearest verified printers in the states where it is opening",
-   "rank": 133
+   "rank": 134
+  },
+  {
+   "id": "r-holiday",
+   "name": "Holiday",
+   "orig_name": "Holiday",
+   "type": "retailer",
+   "segment": "C-store / fuel",
+   "website": "",
+   "city": "",
+   "state": "",
+   "region": "",
+   "size": {
+    "employees": 0,
+    "label": "size n/a",
+    "source": "not found"
+   },
+   "printers": [],
+   "growth_only": true,
+   "social": {},
+   "signals": [],
+   "social_checked": false,
+   "verification": {
+    "badge": "Unverified",
+    "sources_n": 1,
+    "sources": [
+     "news"
+    ],
+    "issues": [],
+    "summary": "1 independent sources (news)",
+    "checks": [
+     {
+      "what": "Company website",
+      "result": "n/a",
+      "detail": "could not be fetched by the checker (bot-blocked or down)",
+      "url": "",
+      "date": "2026-12-24"
+     },
+     {
+      "what": "LinkedIn company page",
+      "result": "n/a",
+      "detail": "no public company page found that links back to the company site",
+      "url": "",
+      "date": "2026-12-24"
+     },
+     {
+      "what": "News coverage",
+      "result": "pass",
+      "detail": "2 stories · latest NewsBreak: Local News & Alerts",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPek5zUWhreXpDT0dQemh4MmM0YnRKTWwxRTc5VFl5bzQzX1QxazBlcXJjeEU5LTlmOXNVd0FtNXRRR1YtRHFRTnFfUnc5cjhqV1Q0LXhTczFkczhkM3hDMUlMc1g2Q21ueVphOGRkTG1mV0RublFpOFJDeFJVQXFhcExmTlRoZWJBYnN3cUk4YWkzVWdxdXdaTU4tVkpCYTdOLU1CQ193bUdLd2syUnNXM2JIV0dsbThZMnlZZnlFWQ?oc=5",
+      "date": "2026-12-23"
+     }
+    ],
+    "checked": "2026-12-24"
+   },
+   "factors": [
+    {
+     "k": "growth",
+     "label": "Store growth (openings / remodels)",
+     "pts": 20,
+     "max": 30,
+     "why": "2 store opening/remodel stories in recent news"
+    },
+    {
+     "k": "printer",
+     "label": "Buys POP through a verified Gilman-capable printer",
+     "pts": 0,
+     "max": 25,
+     "why": "No documented printer partner yet: route via a nearby top-scored printer"
+    },
+    {
+     "k": "market",
+     "label": "POP-heavy segment",
+     "pts": 15,
+     "max": 15,
+     "why": "POP-heavy segment: C-store / fuel"
+    },
+    {
+     "k": "size",
+     "label": "Size",
+     "pts": 3,
+     "max": 15,
+     "why": "size n/a (not found)"
+    },
+    {
+     "k": "social",
+     "label": "Social signals (official accounts)",
+     "pts": 0,
+     "max": 5,
+     "why": "No opportunity signals in recent official posts"
+    },
+    {
+     "k": "verified",
+     "label": "Verification strength",
+     "pts": 0,
+     "max": 10,
+     "why": "Unverified: 1 independent sources (news)"
+    }
+   ],
+   "score": 38,
+   "why": [
+    "POP-heavy segment: C-store / fuel",
+    "2 store opening/remodel stories in recent news",
+    "size n/a (not found)"
+   ],
+   "best": {
+    "product": "InSite Reveal",
+    "url": "https://gilmanbrothers.com/insite-reveal-2/",
+    "value_prop": "Paper-faced foamboard for POP and signage that holds its thickness, gives strong ink coverage and gloss, UL-classified foam, clean Zünd cuts.",
+    "why_fit": "Fits their in-store, window and menu signage",
+    "proof": null,
+    "alt": []
+   },
+   "route_via": [
+    {
+     "name": "Primary Color",
+     "id": "primary-color",
+     "state": "CA",
+     "score": 84
+    },
+    {
+     "name": "Miller Zell",
+     "id": "miller-zell",
+     "state": "GA",
+     "score": 82
+    },
+    {
+     "name": "Serigraph Inc.",
+     "id": "serigraph-inc",
+     "state": "WI",
+     "score": 77
+    }
+   ],
+   "route_note": "Top-scored verified printers (no printer partner is public)",
+   "rank": 135
   },
   {
    "id": "r-in-n-out",
@@ -43309,14 +43561,14 @@
       "result": "n/a",
       "detail": "could not be fetched by the checker (bot-blocked or down)",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "LinkedIn company page",
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "News coverage",
@@ -43326,7 +43578,7 @@
       "date": "2026-12-03"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -43407,7 +43659,7 @@
     }
    ],
    "route_note": "Nearest verified printers in the states where it is opening",
-   "rank": 134
+   "rank": 136
   },
   {
    "id": "r-panera",
@@ -43443,14 +43695,14 @@
       "result": "n/a",
       "detail": "could not be fetched by the checker (bot-blocked or down)",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "LinkedIn company page",
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "News coverage",
@@ -43460,7 +43712,7 @@
       "date": "2026-11-26"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -43541,7 +43793,7 @@
     }
    ],
    "route_note": "Nearest verified printers in the states where it is opening",
-   "rank": 135
+   "rank": 137
   },
   {
    "id": "r-pilot",
@@ -43577,14 +43829,14 @@
       "result": "n/a",
       "detail": "could not be fetched by the checker (bot-blocked or down)",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "LinkedIn company page",
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "News coverage",
@@ -43594,7 +43846,7 @@
       "date": "2026-12-19"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -43663,135 +43915,7 @@
     }
    ],
    "route_note": "Nearest verified printers in the states where it is opening",
-   "rank": 136
-  },
-  {
-   "id": "r-racetrac",
-   "name": "RaceTrac",
-   "orig_name": "RaceTrac",
-   "type": "retailer",
-   "segment": "C-store / fuel",
-   "website": "",
-   "city": "",
-   "state": "",
-   "region": "",
-   "size": {
-    "employees": 0,
-    "label": "size n/a",
-    "source": "not found"
-   },
-   "printers": [],
-   "growth_only": true,
-   "social": {},
-   "signals": [],
-   "social_checked": false,
-   "verification": {
-    "badge": "Unverified",
-    "sources_n": 1,
-    "sources": [
-     "news"
-    ],
-    "issues": [],
-    "summary": "1 independent sources (news)",
-    "checks": [
-     {
-      "what": "Company website",
-      "result": "n/a",
-      "detail": "could not be fetched by the checker (bot-blocked or down)",
-      "url": "",
-      "date": "2026-12-23"
-     },
-     {
-      "what": "LinkedIn company page",
-      "result": "n/a",
-      "detail": "no public company page found that links back to the company site",
-      "url": "",
-      "date": "2026-12-23"
-     },
-     {
-      "what": "News coverage",
-      "result": "pass",
-      "detail": "2 stories · latest C-Store Dive",
-      "url": "https://www.cstoredive.com/news/as-racetrac-debuts-in-memphis-more-midwest-whitespace-emerges/874582/",
-      "date": "2026-11-13"
-     }
-    ],
-    "checked": "2026-12-23"
-   },
-   "factors": [
-    {
-     "k": "growth",
-     "label": "Store growth (openings / remodels)",
-     "pts": 20,
-     "max": 30,
-     "why": "2 store opening/remodel stories in recent news"
-    },
-    {
-     "k": "printer",
-     "label": "Buys POP through a verified Gilman-capable printer",
-     "pts": 0,
-     "max": 25,
-     "why": "No documented printer partner yet: route via a nearby top-scored printer"
-    },
-    {
-     "k": "market",
-     "label": "POP-heavy segment",
-     "pts": 15,
-     "max": 15,
-     "why": "POP-heavy segment: C-store / fuel"
-    },
-    {
-     "k": "size",
-     "label": "Size",
-     "pts": 3,
-     "max": 15,
-     "why": "size n/a (not found)"
-    },
-    {
-     "k": "social",
-     "label": "Social signals (official accounts)",
-     "pts": 0,
-     "max": 5,
-     "why": "No opportunity signals in recent official posts"
-    },
-    {
-     "k": "verified",
-     "label": "Verification strength",
-     "pts": 0,
-     "max": 10,
-     "why": "Unverified: 1 independent sources (news)"
-    }
-   ],
-   "score": 38,
-   "why": [
-    "POP-heavy segment: C-store / fuel",
-    "2 store opening/remodel stories in recent news",
-    "size n/a (not found)"
-   ],
-   "best": {
-    "product": "InSite Reveal",
-    "url": "https://gilmanbrothers.com/insite-reveal-2/",
-    "value_prop": "Paper-faced foamboard for POP and signage that holds its thickness, gives strong ink coverage and gloss, UL-classified foam, clean Zünd cuts.",
-    "why_fit": "Fits their in-store, window and menu signage",
-    "proof": null,
-    "alt": []
-   },
-   "route_via": [
-    {
-     "name": "Marketing.com (ColorArt)",
-     "id": "marketing-com",
-     "state": "MO",
-     "score": 31
-    },
-    {
-     "name": "NextPage",
-     "id": "nextpage",
-     "state": "MO",
-     "score": 28
-    }
-   ],
-   "route_note": "Nearest verified printers in the states where it is opening",
-   "rank": 137
+   "rank": 138
   },
   {
    "id": "r-alltown",
@@ -43868,7 +43992,7 @@
       "date": ""
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -43928,7 +44052,7 @@
     "proof": null,
     "alt": []
    },
-   "rank": 138
+   "rank": 139
   },
   {
    "id": "mele-printing",
@@ -44019,7 +44143,7 @@
       "date": "2026-11-13"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -44089,7 +44213,7 @@
      "EAGLECELL"
     ]
    },
-   "rank": 139
+   "rank": 140
   },
   {
    "id": "r-academy-sports",
@@ -44125,14 +44249,14 @@
       "result": "n/a",
       "detail": "could not be fetched by the checker (bot-blocked or down)",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "LinkedIn company page",
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "News coverage",
@@ -44142,7 +44266,7 @@
       "date": "2026-11-26"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -44223,7 +44347,141 @@
     }
    ],
    "route_note": "Nearest verified printers in the states where it is opening",
-   "rank": 140
+   "rank": 141
+  },
+  {
+   "id": "r-barnes-noble",
+   "name": "Barnes & Noble",
+   "orig_name": "Barnes & Noble",
+   "type": "retailer",
+   "segment": "Specialty / pharmacy retail",
+   "website": "",
+   "city": "",
+   "state": "",
+   "region": "",
+   "size": {
+    "employees": 0,
+    "label": "size n/a",
+    "source": "not found"
+   },
+   "printers": [],
+   "growth_only": true,
+   "social": {},
+   "signals": [],
+   "social_checked": false,
+   "verification": {
+    "badge": "Unverified",
+    "sources_n": 1,
+    "sources": [
+     "news"
+    ],
+    "issues": [],
+    "summary": "1 independent sources (news)",
+    "checks": [
+     {
+      "what": "Company website",
+      "result": "n/a",
+      "detail": "could not be fetched by the checker (bot-blocked or down)",
+      "url": "",
+      "date": "2026-12-24"
+     },
+     {
+      "what": "LinkedIn company page",
+      "result": "n/a",
+      "detail": "no public company page found that links back to the company site",
+      "url": "",
+      "date": "2026-12-24"
+     },
+     {
+      "what": "News coverage",
+      "result": "pass",
+      "detail": "2 stories · latest NewsBreak: Local News & Alerts",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQV292S0hRU1dkRjRWeTJ0YW4yNDdlQS1fWm9NdTJ5Mm9relYycVUzRmpfc3N0NGdTc3NkQk5LN0M4R1lKcTNPTE91MUtzSnlvTU5xSWZmZGdQUFlkSzdUYWJFOE9tNV9ydlQ0eWJPRjVMZTZ1OTY5LURxSUNmVUdCV0VjMEZPcXJma3d1NnAwN2pxSW10U1JWUEhEbG1Sa25IZm8w?oc=5",
+      "date": "2026-12-23"
+     }
+    ],
+    "checked": "2026-12-24"
+   },
+   "factors": [
+    {
+     "k": "growth",
+     "label": "Store growth (openings / remodels)",
+     "pts": 20,
+     "max": 30,
+     "why": "2 store opening/remodel stories in recent news"
+    },
+    {
+     "k": "printer",
+     "label": "Buys POP through a verified Gilman-capable printer",
+     "pts": 0,
+     "max": 25,
+     "why": "No documented printer partner yet: route via a nearby top-scored printer"
+    },
+    {
+     "k": "market",
+     "label": "POP-heavy segment",
+     "pts": 12,
+     "max": 15,
+     "why": "POP-heavy segment: Specialty / pharmacy retail"
+    },
+    {
+     "k": "size",
+     "label": "Size",
+     "pts": 3,
+     "max": 15,
+     "why": "size n/a (not found)"
+    },
+    {
+     "k": "social",
+     "label": "Social signals (official accounts)",
+     "pts": 0,
+     "max": 5,
+     "why": "No opportunity signals in recent official posts"
+    },
+    {
+     "k": "verified",
+     "label": "Verification strength",
+     "pts": 0,
+     "max": 10,
+     "why": "Unverified: 1 independent sources (news)"
+    }
+   ],
+   "score": 35,
+   "why": [
+    "POP-heavy segment: Specialty / pharmacy retail",
+    "2 store opening/remodel stories in recent news",
+    "size n/a (not found)"
+   ],
+   "best": {
+    "product": "INFINITY",
+    "url": "https://gilmanbrothers.com/infinity/",
+    "value_prop": "Prints, ships flat and cold-bends into 3D POP; 22% lighter, no pre-cleaning, cuts up to 30% faster on Zünd, 100% recyclable, made in USA.",
+    "why_fit": "Fits their POP and display work",
+    "proof": null,
+    "alt": []
+   },
+   "route_via": [
+    {
+     "name": "Primary Color",
+     "id": "primary-color",
+     "state": "CA",
+     "score": 84
+    },
+    {
+     "name": "Calitho",
+     "id": "calitho",
+     "state": "CA",
+     "score": 68
+    },
+    {
+     "name": "ARC Document Solutions",
+     "id": "arc-document-solutions",
+     "state": "CA",
+     "score": 67
+    }
+   ],
+   "route_note": "Nearest verified printers in the states where it is opening",
+   "rank": 142
   },
   {
    "id": "r-dollar-tree",
@@ -44259,14 +44517,14 @@
       "result": "n/a",
       "detail": "could not be fetched by the checker (bot-blocked or down)",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "LinkedIn company page",
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "News coverage",
@@ -44276,7 +44534,7 @@
       "date": "2026-12-22"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -44345,7 +44603,7 @@
     }
    ],
    "route_note": "Nearest verified printers in the states where it is opening",
-   "rank": 141
+   "rank": 143
   },
   {
    "id": "r-hobby-lobby",
@@ -44381,14 +44639,14 @@
       "result": "n/a",
       "detail": "could not be fetched by the checker (bot-blocked or down)",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "LinkedIn company page",
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "News coverage",
@@ -44398,7 +44656,7 @@
       "date": "2026-11-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -44479,7 +44737,7 @@
     }
    ],
    "route_note": "Nearest verified printers in the states where it is opening",
-   "rank": 142
+   "rank": 144
   },
   {
    "id": "almaden",
@@ -44580,10 +44838,10 @@
       "result": "partial",
       "detail": "graphics only: wall graphics & event signage, signage",
       "url": "https://almadenglobal.com/capabilities/wall-graphics-event-signage/",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -44652,7 +44910,7 @@
      "INFINITY"
     ]
    },
-   "rank": 143
+   "rank": 145
   },
   {
    "id": "postal-center-international-pci",
@@ -44723,10 +44981,10 @@
       "result": "pass",
       "detail": "flatbed: Jeti Titan HS (2023 equipment list)",
       "url": "https://pcibrands.com/wp-content/uploads/2023/04/290642-PCI-Equipment-List-2023.pdf",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -44793,7 +45051,7 @@
     "proof": null,
     "alt": []
    },
-   "rank": 144
+   "rank": 146
   },
   {
    "id": "the-ygs-group",
@@ -44903,17 +45161,17 @@
       "result": "partial",
       "detail": "graphics only: signage, trade-show displays, retail/POP displays, wide format",
       "url": "https://theygsgroup.com/specialty-graphics/",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "Official X account",
       "result": "partial",
       "detail": "@theYGSgroup · not verified; linked from company site · last post 2018-12-04 (inactive)",
       "url": "https://x.com/theYGSgroup",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -44982,7 +45240,7 @@
      "InSite Reveal"
     ]
    },
-   "rank": 145
+   "rank": 147
   },
   {
    "id": "abs-graphics",
@@ -45085,7 +45343,7 @@
       "date": "2026-11-13"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -45152,7 +45410,7 @@
     "proof": null,
     "alt": []
    },
-   "rank": 146
+   "rank": 148
   },
   {
    "id": "american-litho",
@@ -45259,10 +45517,10 @@
       "result": "pass",
       "detail": "@AmericanLitho · not verified; linked from company site · last post 2026-07-02",
       "url": "https://x.com/AmericanLitho",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -45331,7 +45589,7 @@
      "InSite Reveal"
     ]
    },
-   "rank": 147
+   "rank": 149
   },
   {
    "id": "ironmark",
@@ -45433,10 +45691,10 @@
       "result": "pass",
       "detail": "@IronmarkUSA · not verified; linked from company site · last post 2026-11-05",
       "url": "https://x.com/IronmarkUSA",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -45506,7 +45764,7 @@
      "EAGLECELL"
     ]
    },
-   "rank": 148
+   "rank": 150
   },
   {
    "id": "peczuh-printing-paperbox",
@@ -45588,7 +45846,7 @@
       "date": "2026-11-13"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -45658,7 +45916,7 @@
      "EAGLECELL"
     ]
    },
-   "rank": 149
+   "rank": 151
   },
   {
    "id": "repacorp-label-products",
@@ -45746,10 +46004,10 @@
       "result": "partial",
       "detail": "@RepacorpI · not verified; linked from company site · last post 2026-06-19 (inactive)",
       "url": "https://x.com/RepacorpI",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -45819,7 +46077,7 @@
      "EAGLECELL"
     ]
    },
-   "rank": 150
+   "rank": 152
   },
   {
    "id": "the-dot-corp",
@@ -45893,7 +46151,7 @@
       "date": "2026-11-13"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -45963,7 +46221,7 @@
      "Gilco Styrene"
     ]
    },
-   "rank": 151
+   "rank": 153
   },
   {
    "id": "marketing-com",
@@ -46047,10 +46305,10 @@
       "result": "partial",
       "detail": "graphics only: large-format retail signage",
       "url": "https://www.linkedin.com/posts/marketingdotcom-us_seasonal-signage-should-do-more-than-decorateit-activity-7366469585430056960-p793",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -46117,7 +46375,7 @@
     "proof": null,
     "alt": []
    },
-   "rank": 152
+   "rank": 154
   },
   {
    "id": "r-petco",
@@ -46177,7 +46435,7 @@
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "Printer case study / client list",
@@ -46187,7 +46445,7 @@
       "date": ""
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -46247,7 +46505,7 @@
     "proof": null,
     "alt": []
    },
-   "rank": 153
+   "rank": 155
   },
   {
    "id": "graphic-village",
@@ -46346,17 +46604,17 @@
       "result": "partial",
       "detail": "graphics only: large format: dimensional signage, displays, trade-show booths",
       "url": "https://www.graphicvillage.com/our-capabilities/printing-solutions/large-format/",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "Official X account",
       "result": "pass",
       "detail": "@GraphicVillage · not verified; linked from company site · last post 2026-11-11",
       "url": "https://x.com/GraphicVillage",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -46425,7 +46683,7 @@
      "InSite Reveal"
     ]
    },
-   "rank": 154
+   "rank": 156
   },
   {
    "id": "printmailpro",
@@ -46533,10 +46791,10 @@
       "result": "partial",
       "detail": "@printmailpro · not verified; linked from company site · last post 2019-06-18 (inactive)",
       "url": "https://x.com/printmailpro",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -46606,7 +46864,7 @@
      "EAGLECELL"
     ]
    },
-   "rank": 155
+   "rank": 157
   },
   {
    "id": "nextpage",
@@ -46666,7 +46924,7 @@
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "Trade list: Wide-Format Impressions 150 (2025)",
@@ -46680,10 +46938,10 @@
       "result": "pass",
       "detail": "rigid board / PVC signage",
       "url": "https://gonextpage.com/large-format-printing/",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -46752,7 +47010,7 @@
      "InSite Reveal"
     ]
    },
-   "rank": 156
+   "rank": 158
   },
   {
    "id": "visions-inc",
@@ -46803,7 +47061,7 @@
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "Trade list: Wide-Format Impressions 150 (2025)",
@@ -46817,10 +47075,10 @@
       "result": "pass",
       "detail": "acrylic, rigid signage",
       "url": "https://www.visionsfirst.com/",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -46889,7 +47147,7 @@
      "InSite Reveal"
     ]
    },
-   "rank": 157
+   "rank": 159
   },
   {
    "id": "christian-edwards-print-graphics",
@@ -46982,10 +47240,10 @@
       "result": "partial",
       "detail": "graphics only: wide format printing, wide format",
       "url": "https://www.ceprinter.com/home/",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -47052,7 +47310,7 @@
     "proof": null,
     "alt": []
    },
-   "rank": 158
+   "rank": 160
   },
   {
    "id": "robin-enterprises",
@@ -47128,7 +47386,7 @@
       "date": "2026-11-13"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -47195,7 +47453,7 @@
     "proof": null,
     "alt": []
    },
-   "rank": 159
+   "rank": 161
   },
   {
    "id": "the-phoenix-group",
@@ -47283,10 +47541,10 @@
       "result": "partial",
       "detail": "graphics only: wide-format roll printing (60/98/120 in.)",
       "url": "https://www.phoenixlitho.com/services/wide-format-printing/",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -47353,7 +47611,7 @@
     "proof": null,
     "alt": []
    },
-   "rank": 160
+   "rank": 162
   },
   {
    "id": "worth-higgins-associates",
@@ -47439,7 +47697,7 @@
       "date": "2026-11-13"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -47509,7 +47767,7 @@
      "EAGLECELL"
     ]
    },
-   "rank": 161
+   "rank": 163
   },
   {
    "id": "midstates-inc-print-media-solutions",
@@ -47570,7 +47828,7 @@
       "result": "n/a",
       "detail": "no public company page found that links back to the company site",
       "url": "",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      },
      {
       "what": "Trade list: Wide-Format Impressions 150 (2025)",
@@ -47584,10 +47842,10 @@
       "result": "partial",
       "detail": "graphics only: signage via QQP quick-print division",
       "url": "https://www.myqqp.com/signs-banners",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
      }
     ],
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "factors": [
     {
@@ -47654,10 +47912,172 @@
     "proof": null,
     "alt": []
    },
-   "rank": 162
+   "rank": 164
   }
  ],
  "signals": [
+  {
+   "id": "994e0f4413ce",
+   "kind": "news",
+   "date": "2026-12-24",
+   "type": "remodel",
+   "title": "Rebuild My BK: How Burger King’s Remodel Feedback Site Works - Digital Boom",
+   "source": "Digital Boom",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9aSF9NOEhJdlRlcG9RTnV1TWx3bHpZc184WkkwRDlBYURBdHRETXpDOXZXMWZFSlo4QkJNUjRFQnBPczVkR1cyUTljdzlkb2pYNXEyUlE2Sy1nUnJXWGc?oc=5",
+   "companies": [
+    {
+     "id": "r-burger-king",
+     "name": "Burger King"
+    }
+   ],
+   "states": []
+  },
+  {
+   "id": "946456f5fe44",
+   "kind": "news",
+   "date": "2026-12-23",
+   "type": "opening",
+   "title": "Freedom Village: A Holiday Tour That Opens Residents’ Front Doors - NewsBreak: Local News & Alerts",
+   "source": "NewsBreak: Local News & Alerts",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPek5zUWhreXpDT0dQemh4MmM0YnRKTWwxRTc5VFl5bzQzX1QxazBlcXJjeEU5LTlmOXNVd0FtNXRRR1YtRHFRTnFfUnc5cjhqV1Q0LXhTczFkczhkM3hDMUlMc1g2Q21ueVphOGRkTG1mV0RublFpOFJDeFJVQXFhcExmTlRoZWJBYnN3cUk4YWkzVWdxdXdaTU4tVkpCYTdOLU1CQ193bUdLd2syUnNXM2JIV0dsbThZMnlZZnlFWQ?oc=5",
+   "companies": [
+    {
+     "id": "r-holiday",
+     "name": "Holiday"
+    }
+   ],
+   "states": []
+  },
+  {
+   "id": "d03b8ef9f984",
+   "kind": "news",
+   "date": "2026-12-23",
+   "type": "opening",
+   "title": "Which California stores are open Christmas? Save Mart, Winco, Aldi hours - Visalia Times-Delta",
+   "source": "Visalia Times-Delta",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOQlQyUGJmUXVsdkJ0cUpiMTlBcUJjUHpxbkhtam9JMmc5S3VZUUNpQVlvMHU1N3JzTWZPWV83bTgxaHBmTE9Tb194ZWs1M0JEOFlvdFg4M3liTzJjejJxOVdaMjJ1ZDNBZUxpM0VEbnRLVmtMZW1OVEZVNWtDS1RXRUJpblVDUm92UEx0TkpMRFMzeGRGX2E5emJ5Znh3TUZuanVjd1BqODRnSm05eDVBQU1qVHpBdmJQaHRLdGhlNFZnb2t1WUt3?oc=5",
+   "companies": [
+    {
+     "id": "r-aldi",
+     "name": "ALDI"
+    }
+   ],
+   "states": [
+    "CA"
+   ]
+  },
+  {
+   "id": "e917be1ea7ef",
+   "kind": "news",
+   "date": "2026-12-23",
+   "type": "opening",
+   "title": "What grocery stores are open on Christmas Day 2026? Trader Joe's, Aldi and Whole Foods are closed - Nacionale",
+   "source": "Nacionale",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQbDBRNlFiR0U5TFBVVjNUVExnUElOSGhmOTFmTTNfQjZYTjhEN3lEM0RrTmM0NVl0aUduNTJkQVRTQXVoY0IyYWdoa0NNQmVQLWpQWFU2QkpFV3R4ZnZwRzVfOG1zRU84MHI1T2ZwRVQ5M29HdjNPSk80VHF2b0N1TEVMMmtKQjdtaWV1c00xSjl3S1lwWGg1Y29PNGNKbjlXYmlqNl96SUlOLUVwczlNTUlNLWFxYmVvdGJDQnlB?oc=5",
+   "companies": [
+    {
+     "id": "r-aldi",
+     "name": "ALDI"
+    },
+    {
+     "id": "r-trader-joe-s",
+     "name": "Trader Joe's"
+    },
+    {
+     "id": "r-whole-foods",
+     "name": "Whole Foods"
+    }
+   ],
+   "states": []
+  },
+  {
+   "id": "6c7816de927c",
+   "kind": "news",
+   "date": "2026-12-23",
+   "type": "opening",
+   "title": "Love’s celebrates grand opening of Page location with donation to The Circle of Page - Lake Powell Chronicle",
+   "source": "Lake Powell Chronicle",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNalNHOVkySXl3NzgwcUF3WEVDT3Q1V3kyZkV1b2piYkRBU2Nfd04xVFFiLVlnVTZoaTFqb3c1M0pKaUpudEZFa3RlNHctczVaRmpWZkxsNzNkYkt1TmtqNEYydk8yTGUzc2Q2ZV90aWUzQU5kbDUwQkVfZXJldG1LTGQtc0EtS0ZwV3YzMEl6RGVFZGUwTFI0X2JzRFVmeFNDc3U3ZHgzTUlLa2xveW82Szc3TlI2RGpjczZKelJzRmRQeWlGVHJtOFJ3?oc=5",
+   "companies": [
+    {
+     "id": "r-love-s",
+     "name": "Love's"
+    }
+   ],
+   "states": []
+  },
+  {
+   "id": "fbb4dbd05ca4",
+   "kind": "news",
+   "date": "2026-12-23",
+   "type": "opening",
+   "title": "RaceTrac Caps Off 2026 With New Store Push - Convenience Store News",
+   "source": "Convenience Store News",
+   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5tUkN3VndUbXZPLTRqcENkUlktelFiQzh5Zk9rcVJrTWlfV0FIeEpweV9RRGNOeDF2NjJ0Q2N5bTFZU1JQc2NNdWt5aEN0ci13aGk4UnZRLWY3LU9zTV9HRnFn?oc=5",
+   "companies": [
+    {
+     "id": "r-racetrac",
+     "name": "RaceTrac"
+    }
+   ],
+   "states": []
+  },
+  {
+   "id": "1abd212ca8fc",
+   "kind": "news",
+   "date": "2026-12-23",
+   "type": "opening",
+   "title": "Whole Foods Market Opens 3 Stores In Florida, California And New York - The Shelby Report",
+   "source": "The Shelby Report",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOcjAxX0ozaExNQ2ZYNjFrc1BvNXNrTmxCem1VQ2w2WmJBZGJ3MHpjZlAycVRScHNud2VGdm12Rm81Zk1KS2ZqOTNSUVRDUXk0LWVmSlVGdzVZamk5cjZxTktibHZrSGFxalpKU2RaM0VGcWgwRmYyajhZM3RaSXBERXQtTEVrZVc3ZVFPSDkzSkJWZWdpZmltLXIzalRUWVVvbFBoSUw0VTE0V2pt?oc=5",
+   "companies": [
+    {
+     "id": "r-whole-foods",
+     "name": "Whole Foods"
+    }
+   ],
+   "states": [
+    "CA",
+    "FL",
+    "NY"
+   ]
+  },
+  {
+   "id": "7c80ca334da4",
+   "kind": "news",
+   "date": "2026-12-23",
+   "type": "opening",
+   "title": "Texas Roadhouse rival with over 100 restaurants to open 1st location in US state - The Sun",
+   "source": "The Sun",
+   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1zLTNFdndkY3lra01BOUVxZzVDNXR5VDNmVlJLMmFfOEI0d0UzRVZySjlDSG8xVENPX2J0c2ZybkpoalFNODJ5TXZsOTJfNTQ2NEJpbFlURDZFTnBuSE5qc1FLZWxaQmRtb2xqRVROR3JBbGxfVVg0c2piUnJJdlk?oc=5",
+   "companies": [
+    {
+     "id": "r-texas-roadhouse",
+     "name": "Texas Roadhouse"
+    }
+   ],
+   "states": [
+    "TX"
+   ]
+  },
+  {
+   "id": "8f736e0eac61",
+   "kind": "news",
+   "date": "2026-12-23",
+   "type": "opening",
+   "title": "Barnes & Noble to return to Fremont with new store in 2027 - NewsBreak: Local News & Alerts",
+   "source": "NewsBreak: Local News & Alerts",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQV292S0hRU1dkRjRWeTJ0YW4yNDdlQS1fWm9NdTJ5Mm9relYycVUzRmpfc3N0NGdTc3NkQk5LN0M4R1lKcTNPTE91MUtzSnlvTU5xSWZmZGdQUFlkSzdUYWJFOE9tNV9ydlQ0eWJPRjVMZTZ1OTY5LURxSUNmVUdCV0VjMEZPcXJma3d1NnAwN2pxSW10U1JWUEhEbG1Sa25IZm8w?oc=5",
+   "companies": [
+    {
+     "id": "r-barnes-noble",
+     "name": "Barnes & Noble"
+    }
+   ],
+   "states": [
+    "CA"
+   ]
+  },
   {
    "id": "83ba0dcef147",
    "kind": "news",
@@ -50932,154 +51352,6 @@
    "states": [
     "FL"
    ]
-  },
-  {
-   "id": "e9c5690eba76",
-   "kind": "news",
-   "date": "2026-12-07",
-   "type": "opening",
-   "title": "Jersey Mike’s to Open New Location in Sanford, Maine - 92 Moose",
-   "source": "92 Moose",
-   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBrazk5enJmVmEzeDRfT0pRT3lCbHhKREpvV1c5SmRaNmctV0p4b251LW9janVPMC1aNEJkdGNUUU5JcUJ4YkI1bU96eVIxay1pLWZJcDhtRmxaSzh1REpkWHNvd2JFUkluRjdqNkw3WWFjUQ?oc=5",
-   "companies": [
-    {
-     "id": "r-jersey-mike-s",
-     "name": "Jersey Mike's"
-    }
-   ],
-   "states": [
-    "ME"
-   ]
-  },
-  {
-   "id": "5698804447a9",
-   "kind": "news",
-   "date": "2026-12-07",
-   "type": "opening",
-   "title": "Raising Cane’s Celebrates Grand Opening in Watchung with Ribbon Cutting, Giveaways and Community Donations - TAPinto",
-   "source": "TAPinto",
-   "url": "https://news.google.com/rss/articles/CBMixwJBVV95cUxPS3FJdUx2TGpUNmVsOGU5c3R0OWtvOVFDUTdTcTgwLUZwV3c5c3pzeWE5U3E1c2sxeHRPdnI0UER6dFgxRDNWdmtiQWRlczF1R2VqeWRTdExTWURwUlpqQmNpRG83Ul9MbHVQYjQ1d2xzbVUta3Fyd29HZzJkb2RaU1h5VkVkazlmVnhuNlhGb0drS0dvMUtHa0JnbUdXUG8xT0NVVUx5dG9VckV6cU1LOXU4eGZnTjJ6cS1vRzBlWGlSVTZYR29odHJIMXdVXzZVRW5VZ2JBbWVIMW5MWHVxem1RS09MSGRfVjN2UmFjWlh5eVZIRDFLQkluSXI4N0t2QWNjYktGZHFMX3I1QUdZQTNTOU9NUU9vU0t1S0V3UXRfaldJYkxFWmp1R0FiSEt3NXdkRkxDU0w1Q205Z19tRnBIMlU2NW8?oc=5",
-   "companies": [
-    {
-     "id": "r-raising-cane-s",
-     "name": "Raising Cane's"
-    }
-   ],
-   "states": []
-  },
-  {
-   "id": "bd35ad82be91",
-   "kind": "news",
-   "date": "2026-12-07",
-   "type": "opening",
-   "title": "Arby's To Hold Grand Opening In Montgomery County This Month: Report - Patch",
-   "source": "Patch",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQZVdtT09vd01YeEFTdjVVanZ2Q0s3RmpGWEJLZm50c2llQzR5bnltZDNQOXJOQk91cDFPVDF6WURNYk0wZzNCNHRhSWMwSFJTeURIdjVyc0ZERW52MDZDOWpyZzhNOVFFaUpZTk1rSktNbGJkTHpBdktQOVY4TTNPSl9WWDduWTJUZUVnT1BBTVV3ZDlHWkNV0gG3AUFVX3lxTE1mX21WT1E4cXpZdXJXRzdLckpETEtnWUVQeDJJRWhMRTZ1WVBjNjNtcG1tX2pWck54Y3BFd0JxX0VGUG1jUGNBYlNoTDVlR0ZmWWRnSHRLcVZOb0pwbjZlLUlaNlVXNmpyQVlnYWRhMG8zLXJMMmxzd1U0QnZJVldMaHJRRGNvckMxbmhDMk43MmprX2M5TFRxVE93QXBFeXNWclpZRS1JSDU3clhkd2xDV1RsUm5QYw?oc=5",
-   "companies": [
-    {
-     "id": "r-arby-s",
-     "name": "Arby's"
-    }
-   ],
-   "states": [
-    "AL"
-   ]
-  },
-  {
-   "id": "a476ed7a8503",
-   "kind": "news",
-   "date": "2026-12-07",
-   "type": "acquisition",
-   "title": "Duggal Visual Solutions Acquires Design to Print - Wisevoter",
-   "source": "Wisevoter",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPejRqRkIzMGNCMzRXc3lqYzFNdmhKVG43VEJpUDlzWWd5alcyUEtwWG1aLVZxRGpWYjhUQUhZMUd5dm1iYnZsTDJpb3pOTTdab0dCMVNQVWhCR2pBWnNlYmlKc2ZzRGZuUk5tcW9KbTQtX3lhOGJvYVVzY1dIcDhNd1VFNjF5Sy1QYmM5MEhJWEMydkVr?oc=5",
-   "companies": [
-    {
-     "id": "duggal-visual-solutions",
-     "name": "Duggal Visual Solutions"
-    }
-   ],
-   "states": []
-  },
-  {
-   "id": "442776cccffc",
-   "kind": "news",
-   "date": "2026-12-07",
-   "type": "opening",
-   "title": "Culver’s set to open in Bluffton next week. Here’s what to expect - Hilton Head Island Packet",
-   "source": "Hilton Head Island Packet",
-   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBGbVFORl9UbkpiVkFnaTBvQWdwOGotOHA1U3plNnlRLXRqZmk0RGxRNzhVbE5lQTg3ZlN6TU9yWFdXNWlyWndFX2ljZWYzVVBsMkJ4WDNjbXNnQ3pxOHFERTVIbDQwU0JaazdZVWNnTVJnX0w3Y2Mw0gF3QVVfeXFMTWhJUGd0RGJMNk5HZ0ZVa05MREM4U3FnYi1pUmRTVFhWRTdRNmhTZEhaeG54c2NKbmVUMlJmT3VmRXZsSnE1ZmxRRTdhekFEZnFySzVJS090MHVWa2hZUnBTeWFpUVhPdndGSTI0bDF5aExuX2xCblk?oc=5",
-   "companies": [
-    {
-     "id": "r-culver-s",
-     "name": "Culver's"
-    }
-   ],
-   "states": []
-  },
-  {
-   "id": "d3a9001e9b11",
-   "kind": "news",
-   "date": "2026-12-07",
-   "type": "opening",
-   "title": "Raising Cane’s opens in Watchung (photos) - NJBIZ",
-   "source": "NJBIZ",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBFUHVkMkRVNllOWTVsM2I4aG96LTB3MUhsLUhHam52UTNkN3ozRzhtcHY4LWM2cDhjWTVYT010S0JkMVRvWUdLeFZSajJ5SmdrM0psWTFnVnFmdGxyZktIRjdzSGNXeU9Yb3RWR3RHa20?oc=5",
-   "companies": [
-    {
-     "id": "r-raising-cane-s",
-     "name": "Raising Cane's"
-    }
-   ],
-   "states": []
-  },
-  {
-   "id": "e408d33d7569",
-   "kind": "news",
-   "date": "2026-12-07",
-   "type": "expansion",
-   "title": "Food Lion Expands Greater Greenville Footprint With 50th Store in Easley - citybiz",
-   "source": "citybiz",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQdTN4QWZQd0diVFVxTEIxcVBwdlJ2NWdXV1h0TG5sZzBPejM0Yy0taFBEUkE4U0lHVThxbm9uV3lobTlpUWNJdmxWX0x2TWRicmdvd05IU2x5ZFhTTzFTT095eFFxT2oxOUhkUklfRnpLdjVnTGJWMVZ0amFLUmpzN3RzN2lPdFJ6Sk1meXlmMmZCN2lsaTRaVzBWRzJjZmV6RDlXbmpHeWdGLUpod09NYg?oc=5",
-   "companies": [
-    {
-     "id": "r-food-lion",
-     "name": "Food Lion"
-    }
-   ],
-   "states": []
-  },
-  {
-   "id": "5b352fdf8889",
-   "kind": "news",
-   "date": "2026-12-07",
-   "type": "opening",
-   "title": "Harris Teeter opening first of 3 new stores as part of $253M regional investment - The Business Journals",
-   "source": "The Business Journals",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPQ1g0WDdHMm1VY1EwcFZfZG5HWThZLWcteFowZGVkQ3dwWkxFajRXVVlMaWNuQWg0elg5aGNkcDN5VUVXMF9uTFpPZGE1ODQ4Smk1UTVHT19FX1FFZThocG5tWWstRXl2ejNlbHFnLWhtY3FDbVVOODh4OTRUMHE0TW9HVUZsQk1xSElzRndaVEUxVlFtTTVlWldLMGhaaTMxTUNHSEZmaFg?oc=5",
-   "companies": [
-    {
-     "id": "r-harris-teeter",
-     "name": "Harris Teeter"
-    }
-   ],
-   "states": []
-  },
-  {
-   "id": "a3ef10620646",
-   "kind": "news",
-   "date": "2026-12-07",
-   "type": "opening",
-   "title": "New ShopRite Supermarket In Bergen County Announces Grand Opening Date, Celebration - Patch",
-   "source": "Patch",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNeEZGMjctN3lSb0doVHJtb1ZzODJ4VUNVdzFnZE14SFQ2bTVmY3BUamg5RFJhZWJmbUdLaWNUOXBuM2NIeXlnckF6Y09JY3B3bW5DVVNxZTR4SHJJbEJPQjZFSG1mMUlQT2RYaXlYQkNDNjF1aHltcG1HaGFSdWtmNG5QaVBweHo1NUprR3JudVM3R3UySEtaUjRKQ1dPbDh3aEUtMC1jcC1OLWdzZTI1Vm9jaEVNZ9IB2wFBVV95cUxQVzlaNk1XVWlLLVhxaTBMSk5tY3FBcWhjd24wLTF5c2VDVnMwU3BzeFVPVkcxTlgxd0J6X2VNSWJQTE51NlBDOGxUYnlUNXpFdGhPaF9zWmZ5QXlnOHRCZlZ2VlVfYnJMUkFjQzVMeE9QcklHVzVOcXoxMnhqWFBFS3JBLU04UkRmamNzbmdGc0VxYlNsdlBZS3cwa0J5cG84b3RXeV9PTXVCOWNjQU5EVGFDUzY4dDhORzVmclh6YVVpTTRqTktfT09mNVhFNWwwWFZEM0U4UFE5WDg?oc=5",
-   "companies": [
-    {
-     "id": "r-shoprite",
-     "name": "ShopRite"
-    }
-   ],
-   "states": []
   }
  ],
  "removed": [
@@ -51089,7 +51361,7 @@
    "state": "TX",
    "reason": "Business forms, checks and labels sold through distributors; no rigid-board or large-format evidence (3% wide-format)",
    "url": "https://www.sec.gov/Archives/edgar/data/33002/000119312526213764/ebf-20260228.htm",
-   "date": "2026-12-23"
+   "date": "2026-12-24"
   },
   {
    "name": "Big Lots",
@@ -51097,7 +51369,7 @@
    "state": "",
    "reason": "Bankrupt in 2024; the 219 remaining stores under Variety Wholesalers are still closing (Oct 2026): not a growth buyer",
    "url": "https://www.bizjournals.com/triad/news/2026/10/20/roses-variety-wholesalers-closing-big-lots-stores.html",
-   "date": "2026-12-23"
+   "date": "2026-12-24"
   }
  ],
  "scoring": {
@@ -51238,18 +51510,18 @@
   }
  },
  "verification_meta": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-24",
   "counts": {
    "Verified": 112,
    "Partial": 18,
-   "Unverified": 32
+   "Unverified": 34
   },
   "removed": 2,
-  "companies": 162,
+  "companies": 164,
   "by_type": {
    "printer": 64,
    "oem": 7,
-   "retailer": 82,
+   "retailer": 84,
    "equipment_oem": 9
   },
   "method": "Company websites, public LinkedIn company pages (no login; company facts only), official social accounts linked from company sites or verified, Wide-Format Impressions 150 (2025), trade press and OEM case studies.",
