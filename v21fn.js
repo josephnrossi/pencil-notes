@@ -431,34 +431,7 @@
     toast('Quote PDF saved — ' + r.name, 3000);
     return 'download';
   }
-  if (typeof v7OverlayHook === 'function') {
-    const _ov = v7OverlayHook;
-    v7OverlayHook = function (pi) {
-      _ov.apply(this, arguments);
-      try {
-        const n = curNote(), rec = pageEls[pi], pg = n && n.pages[pi]; if (!rec || !rec.ov) return;
-        rec.ov.querySelectorAll('.fn-qsend').forEach(b => b.remove());
-        if (!pg || !pg.qsheet || sealedNote(n) || !window.V21ed) return;
-        const s = S.scale;
-        pg.qsheet.quotes.forEach((q, i) => {
-          const L = V21ed.qLayout(q), b = document.createElement('button');
-          b.type = 'button'; b.className = 'qs-ui fn-qsend'; b.dataset.q = q.id; b.textContent = '📤 Send PDF';
-          b.title = 'Send this quote as a PDF'; b.setAttribute('aria-label', 'Send quote ' + (i + 1) + ' as a PDF');
-          b.style.left = (L.notes.x + L.notes.w - 6) * s + 'px'; b.style.top = (L.notes.y + 4) * s + 'px';
-          rec.ov.append(b);
-        });
-      } catch (err) { console.warn('v21fn quote button', err); }
-    };
-  }
-  const PAGES = document.getElementById('pages');
-  if (PAGES) {
-    PAGES.addEventListener('click', e => {
-      const b = e.target.closest && e.target.closest('.fn-qsend'); if (!b) return;
-      e.stopPropagation(); e.preventDefault();
-      const pi = +b.closest('.page[data-pi]').dataset.pi; sendQuote(pi, b.dataset.q);
-    }, true);
-    PAGES.addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest('.fn-qsend')) e.stopPropagation(); }, true);
-  }
+  // v21gf: the 📤 Send PDF button on each quote was removed (Joseph, Dec 29). quotePdf / sendQuote stay available for the whole-note export paths.
 
   /* ============================== 4. Calculator Board mode ============================== */
   const CB_LS = 'pencil-notes-v21fn-calc-board';

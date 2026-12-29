@@ -463,7 +463,7 @@
       if (bg.date) { ctx.fillStyle = c.ink; ctx.font = `26px ${FONT}`; ctx.fillText(longDate(bg.date), 222, 215 - 10); }
       ctx.fillStyle = c.accent; ctx.font = `700 26px ${FONT}`; ctx.fillText('Notes', 60, MEET.notesTop - 12);
       ctx.strokeStyle = c.line; ctx.lineWidth = 1;
-      for (let y = MEET.notesTop + 44; y <= MEET.notesBottom; y += 44) { ctx.beginPath(); ctx.moveTo(60, y); ctx.lineTo(940, y); ctx.stroke(); }
+      if (!bg.notesOff) for (let y = MEET.notesTop + 44; y <= MEET.notesBottom; y += 44) { ctx.beginPath(); ctx.moveTo(60, y); ctx.lineTo(940, y); ctx.stroke(); }   // v21gf: Lines on/off toggle
     }
     ctx.fillStyle = c.band; ctx.fillRect(40, top - 50, 920, Math.max(70, 50 + nVis * ROW + 30));
     if (!bg.actionContinuation) {
